@@ -1,0 +1,2252 @@
+{
+  "attrition_audit": {
+    "total_sec_firms": 5724,
+    "firms_with_0_post_months": 2009,
+    "firms_with_1_to_17_post_months": 33,
+    "firms_with_ge18_post_months": 3682,
+    "firms_with_ge6_post_months": 3715,
+    "median_assets_M_retained_ge18": 643.8,
+    "median_assets_M_dropped_lt18": 231.2,
+    "median_assets_M_partial_1_17": 10.1,
+    "test_firms_total": 832,
+    "test_firms_ge18": 542,
+    "test_firms_ge6": 548,
+    "firms_with_ff5_pre_betas": 3272,
+    "test_firms_with_ff5_pre_betas": 483
+  },
+  "external_and_sp500_strict_test": {
+    "A0 Qwen3 (1024d)": {
+      "sp500_all": {
+        "n_sp500": 416,
+        "n_sub_valid": 380,
+        "GICS_SubInd_NDCG@10": 59.6,
+        "GICS_SubInd_1NN": 58.95,
+        "GICS_SubInd_Hit@5": 87.11,
+        "GICS_Sector_1NN": 87.98,
+        "GICS_Sector_NDCG@10": 73.58
+      },
+      "sp500_test_only": {
+        "n_sp500": 60,
+        "n_sub_valid": 54,
+        "GICS_SubInd_NDCG@10": 58.65,
+        "GICS_SubInd_1NN": 62.96,
+        "GICS_SubInd_Hit@5": 90.74,
+        "GICS_Sector_1NN": 91.67,
+        "GICS_Sector_NDCG@10": 79.21
+      },
+      "sp500_valtest": {
+        "n_sp500": 99,
+        "n_sub_valid": 91,
+        "GICS_SubInd_NDCG@10": 61.1,
+        "GICS_SubInd_1NN": 63.74,
+        "GICS_SubInd_Hit@5": 89.01,
+        "GICS_Sector_1NN": 91.92,
+        "GICS_Sector_NDCG@10": 77.03
+      }
+    },
+    "A0 Qwen3 (4096d)": {
+      "sp500_all": {
+        "n_sp500": 416,
+        "n_sub_valid": 380,
+        "GICS_SubInd_NDCG@10": 60.85,
+        "GICS_SubInd_1NN": 61.32,
+        "GICS_SubInd_Hit@5": 88.68,
+        "GICS_Sector_1NN": 87.02,
+        "GICS_Sector_NDCG@10": 74.34
+      },
+      "sp500_test_only": {
+        "n_sp500": 60,
+        "n_sub_valid": 54,
+        "GICS_SubInd_NDCG@10": 59.37,
+        "GICS_SubInd_1NN": 64.81,
+        "GICS_SubInd_Hit@5": 94.44,
+        "GICS_Sector_1NN": 91.67,
+        "GICS_Sector_NDCG@10": 80.36
+      },
+      "sp500_valtest": {
+        "n_sp500": 99,
+        "n_sub_valid": 91,
+        "GICS_SubInd_NDCG@10": 61.82,
+        "GICS_SubInd_1NN": 63.74,
+        "GICS_SubInd_Hit@5": 91.21,
+        "GICS_Sector_1NN": 91.92,
+        "GICS_Sector_NDCG@10": 78.39
+      },
+      "finmteb": {
+        "n_splits": 10,
+        "V_measure": 75.74,
+        "V_measure_std": 1.93
+      },
+      "ib_naics6": {
+        "n_queries": 12412,
+        "NDCG@10_graded": 50.47,
+        "MRR@10_exact": 42.7
+      },
+      "ib_sic4": {
+        "n_queries": 12413,
+        "NDCG@10_graded": 43.74,
+        "MRR@10_exact": 42.9
+      }
+    },
+    "A0 Nemo3 (1024d)": {
+      "sp500_all": {
+        "n_sp500": 416,
+        "n_sub_valid": 380,
+        "GICS_SubInd_NDCG@10": 54.5,
+        "GICS_SubInd_1NN": 58.42,
+        "GICS_SubInd_Hit@5": 85.0,
+        "GICS_Sector_1NN": 86.3,
+        "GICS_Sector_NDCG@10": 71.23
+      },
+      "sp500_test_only": {
+        "n_sp500": 60,
+        "n_sub_valid": 54,
+        "GICS_SubInd_NDCG@10": 51.19,
+        "GICS_SubInd_1NN": 51.85,
+        "GICS_SubInd_Hit@5": 90.74,
+        "GICS_Sector_1NN": 85.0,
+        "GICS_Sector_NDCG@10": 75.22
+      },
+      "sp500_valtest": {
+        "n_sp500": 99,
+        "n_sub_valid": 91,
+        "GICS_SubInd_NDCG@10": 56.36,
+        "GICS_SubInd_1NN": 60.44,
+        "GICS_SubInd_Hit@5": 89.01,
+        "GICS_Sector_1NN": 87.88,
+        "GICS_Sector_NDCG@10": 75.19
+      }
+    },
+    "A0 Nemo3 (4096d)": {
+      "sp500_all": {
+        "n_sp500": 416,
+        "n_sub_valid": 380,
+        "GICS_SubInd_NDCG@10": 58.28,
+        "GICS_SubInd_1NN": 59.74,
+        "GICS_SubInd_Hit@5": 86.58,
+        "GICS_Sector_1NN": 86.78,
+        "GICS_Sector_NDCG@10": 74.55
+      },
+      "sp500_test_only": {
+        "n_sp500": 60,
+        "n_sub_valid": 54,
+        "GICS_SubInd_NDCG@10": 57.9,
+        "GICS_SubInd_1NN": 57.41,
+        "GICS_SubInd_Hit@5": 92.59,
+        "GICS_Sector_1NN": 88.33,
+        "GICS_Sector_NDCG@10": 78.31
+      },
+      "sp500_valtest": {
+        "n_sp500": 99,
+        "n_sub_valid": 91,
+        "GICS_SubInd_NDCG@10": 61.0,
+        "GICS_SubInd_1NN": 62.64,
+        "GICS_SubInd_Hit@5": 91.21,
+        "GICS_Sector_1NN": 88.89,
+        "GICS_Sector_NDCG@10": 77.31
+      },
+      "finmteb": {
+        "n_splits": 10,
+        "V_measure": 61.32,
+        "V_measure_std": 2.39
+      },
+      "ib_naics6": {
+        "n_queries": 12412,
+        "NDCG@10_graded": 42.72,
+        "MRR@10_exact": 35.66
+      },
+      "ib_sic4": {
+        "n_queries": 12413,
+        "NDCG@10_graded": 34.55,
+        "MRR@10_exact": 35.45
+      }
+    },
+    "A1 Qwen3-TaxOnly (1024d)": {
+      "sp500_all": {
+        "n_sp500": 416,
+        "n_sub_valid": 380,
+        "GICS_SubInd_NDCG@10": 66.73,
+        "GICS_SubInd_1NN": 70.79,
+        "GICS_SubInd_Hit@5": 89.21,
+        "GICS_Sector_1NN": 88.7,
+        "GICS_Sector_NDCG@10": 78.62
+      },
+      "sp500_test_only": {
+        "n_sp500": 60,
+        "n_sub_valid": 54,
+        "GICS_SubInd_NDCG@10": 67.75,
+        "GICS_SubInd_1NN": 74.07,
+        "GICS_SubInd_Hit@5": 94.44,
+        "GICS_Sector_1NN": 88.33,
+        "GICS_Sector_NDCG@10": 84.61
+      },
+      "sp500_valtest": {
+        "n_sp500": 99,
+        "n_sub_valid": 91,
+        "GICS_SubInd_NDCG@10": 68.32,
+        "GICS_SubInd_1NN": 74.73,
+        "GICS_SubInd_Hit@5": 91.21,
+        "GICS_Sector_1NN": 87.88,
+        "GICS_Sector_NDCG@10": 82.32
+      }
+    },
+    "A3 CompanySim-Qwen3 (1024d)": {
+      "sp500_all": {
+        "n_sp500": 416,
+        "n_sub_valid": 380,
+        "GICS_SubInd_NDCG@10": 68.78,
+        "GICS_SubInd_1NN": 71.32,
+        "GICS_SubInd_Hit@5": 90.0,
+        "GICS_Sector_1NN": 92.07,
+        "GICS_Sector_NDCG@10": 81.63
+      },
+      "sp500_test_only": {
+        "n_sp500": 60,
+        "n_sub_valid": 54,
+        "GICS_SubInd_NDCG@10": 69.68,
+        "GICS_SubInd_1NN": 72.22,
+        "GICS_SubInd_Hit@5": 94.44,
+        "GICS_Sector_1NN": 93.33,
+        "GICS_Sector_NDCG@10": 84.77
+      },
+      "sp500_valtest": {
+        "n_sp500": 99,
+        "n_sub_valid": 91,
+        "GICS_SubInd_NDCG@10": 70.77,
+        "GICS_SubInd_1NN": 72.53,
+        "GICS_SubInd_Hit@5": 92.31,
+        "GICS_Sector_1NN": 93.94,
+        "GICS_Sector_NDCG@10": 85.15
+      }
+    },
+    "A3 CompanySim-Qwen3 (4096d)": {
+      "sp500_all": {
+        "n_sp500": 416,
+        "n_sub_valid": 380,
+        "GICS_SubInd_NDCG@10": 68.94,
+        "GICS_SubInd_1NN": 70.26,
+        "GICS_SubInd_Hit@5": 89.47,
+        "GICS_Sector_1NN": 91.83,
+        "GICS_Sector_NDCG@10": 81.55
+      },
+      "sp500_test_only": {
+        "n_sp500": 60,
+        "n_sub_valid": 54,
+        "GICS_SubInd_NDCG@10": 68.6,
+        "GICS_SubInd_1NN": 72.22,
+        "GICS_SubInd_Hit@5": 96.3,
+        "GICS_Sector_1NN": 93.33,
+        "GICS_Sector_NDCG@10": 84.84
+      },
+      "sp500_valtest": {
+        "n_sp500": 99,
+        "n_sub_valid": 91,
+        "GICS_SubInd_NDCG@10": 70.29,
+        "GICS_SubInd_1NN": 72.53,
+        "GICS_SubInd_Hit@5": 93.41,
+        "GICS_Sector_1NN": 93.94,
+        "GICS_Sector_NDCG@10": 85.01
+      }
+    },
+    "A5 CompanySim-Nemo3 (1024d)": {
+      "sp500_all": {
+        "n_sp500": 416,
+        "n_sub_valid": 380,
+        "GICS_SubInd_NDCG@10": 69.37,
+        "GICS_SubInd_1NN": 71.05,
+        "GICS_SubInd_Hit@5": 91.58,
+        "GICS_Sector_1NN": 92.79,
+        "GICS_Sector_NDCG@10": 82.03
+      },
+      "sp500_test_only": {
+        "n_sp500": 60,
+        "n_sub_valid": 54,
+        "GICS_SubInd_NDCG@10": 71.42,
+        "GICS_SubInd_1NN": 68.52,
+        "GICS_SubInd_Hit@5": 96.3,
+        "GICS_Sector_1NN": 91.67,
+        "GICS_Sector_NDCG@10": 84.45
+      },
+      "sp500_valtest": {
+        "n_sp500": 99,
+        "n_sub_valid": 91,
+        "GICS_SubInd_NDCG@10": 73.53,
+        "GICS_SubInd_1NN": 72.53,
+        "GICS_SubInd_Hit@5": 95.6,
+        "GICS_Sector_1NN": 94.95,
+        "GICS_Sector_NDCG@10": 85.2
+      }
+    },
+    "A5 CompanySim-Nemo3 (4096d)": {
+      "sp500_all": {
+        "n_sp500": 416,
+        "n_sub_valid": 380,
+        "GICS_SubInd_NDCG@10": 70.03,
+        "GICS_SubInd_1NN": 71.32,
+        "GICS_SubInd_Hit@5": 91.05,
+        "GICS_Sector_1NN": 93.03,
+        "GICS_Sector_NDCG@10": 82.3
+      },
+      "sp500_test_only": {
+        "n_sp500": 60,
+        "n_sub_valid": 54,
+        "GICS_SubInd_NDCG@10": 71.65,
+        "GICS_SubInd_1NN": 66.67,
+        "GICS_SubInd_Hit@5": 96.3,
+        "GICS_Sector_1NN": 91.67,
+        "GICS_Sector_NDCG@10": 85.17
+      },
+      "sp500_valtest": {
+        "n_sp500": 99,
+        "n_sub_valid": 91,
+        "GICS_SubInd_NDCG@10": 73.49,
+        "GICS_SubInd_1NN": 71.43,
+        "GICS_SubInd_Hit@5": 95.6,
+        "GICS_Sector_1NN": 94.95,
+        "GICS_Sector_NDCG@10": 85.47
+      }
+    }
+  },
+  "b1_degree_distributions": {
+    "SIC-4 (exact)": {
+      "n_focal": 392,
+      "median_deg": 30.0,
+      "p25_deg": 6.0,
+      "p75_deg": 107.0,
+      "pct_lt_10": 32.1,
+      "pct_lt_3": 12.0,
+      "n_ge_3": 345,
+      "n_ge_1": 385
+    },
+    "SIC-4 + Size": {
+      "n_focal": 392,
+      "median_deg": 30.0,
+      "p25_deg": 6.0,
+      "p75_deg": 107.0,
+      "pct_lt_10": 32.1,
+      "pct_lt_3": 12.0,
+      "n_ge_3": 345,
+      "n_ge_1": 385
+    },
+    "HP TNIC-3": {
+      "n_focal": 392,
+      "median_deg": 26.0,
+      "p25_deg": 7.75,
+      "p75_deg": 224.75,
+      "pct_lt_10": 29.8,
+      "pct_lt_3": 12.2,
+      "n_ge_3": 344,
+      "n_ge_1": 387
+    },
+    "HP ETNIC-3": {
+      "n_focal": 392,
+      "median_deg": 71.0,
+      "p25_deg": 49.0,
+      "p75_deg": 135.25,
+      "pct_lt_10": 0.0,
+      "pct_lt_3": 0.0,
+      "n_ge_3": 392,
+      "n_ge_1": 392
+    }
+  },
+  "b1_common_support": {
+    "SIC-4 (Top-10)": {
+      "n_common": 312,
+      "raw_corr": 28.67,
+      "ew_ex_corr": 17.59,
+      "ew_ex_2021": 19.36,
+      "ew_ex_2022": 15.11,
+      "ff3_res_corr": 12.86,
+      "ff5_res_corr": 12.02,
+      "ff5_inwin_corr": 8.65,
+      "mean_monthly_R2": 5.96,
+      "mean_monthly_FF5_R2": 2.71
+    },
+    "SIC-4 (Full Bucket)": {
+      "n_common": 312,
+      "raw_corr": 28.52,
+      "ew_ex_corr": 18.09,
+      "ew_ex_2021": 20.29,
+      "ew_ex_2022": 15.33,
+      "ff3_res_corr": 12.96,
+      "ff5_res_corr": 12.08,
+      "ff5_inwin_corr": 8.67,
+      "mean_monthly_R2": 8.36,
+      "mean_monthly_FF5_R2": 4.44
+    },
+    "Size-Matched": {
+      "n_common": 301,
+      "raw_corr": 20.62,
+      "ew_ex_corr": 7.15,
+      "ew_ex_2021": 10.68,
+      "ew_ex_2022": 2.75,
+      "ff3_res_corr": 0.93,
+      "ff5_res_corr": 1.77,
+      "ff5_inwin_corr": 1.16,
+      "mean_monthly_R2": 0.37,
+      "mean_monthly_FF5_R2": 0.61
+    },
+    "SIC-4 + Size": {
+      "n_common": 312,
+      "raw_corr": 31.06,
+      "ew_ex_corr": 20.69,
+      "ew_ex_2021": 23.48,
+      "ew_ex_2022": 17.48,
+      "ff3_res_corr": 15.06,
+      "ff5_res_corr": 14.54,
+      "ff5_inwin_corr": 10.16,
+      "mean_monthly_R2": 6.9,
+      "mean_monthly_FF5_R2": 4.01
+    },
+    "BM25": {
+      "n_common": 312,
+      "raw_corr": 32.71,
+      "ew_ex_corr": 22.5,
+      "ew_ex_2021": 24.61,
+      "ew_ex_2022": 18.79,
+      "ff3_res_corr": 16.02,
+      "ff5_res_corr": 15.45,
+      "ff5_inwin_corr": 11.84,
+      "mean_monthly_R2": 11.23,
+      "mean_monthly_FF5_R2": 6.01
+    },
+    "HP TNIC-3 (Top-10)": {
+      "n_common": 312,
+      "raw_corr": 36.05,
+      "ew_ex_corr": 25.6,
+      "ew_ex_2021": 27.5,
+      "ew_ex_2022": 21.87,
+      "ff3_res_corr": 18.96,
+      "ff5_res_corr": 18.0,
+      "ff5_inwin_corr": 14.05,
+      "mean_monthly_R2": 11.71,
+      "mean_monthly_FF5_R2": 6.37
+    },
+    "HP TNIC-3 (Native)": {
+      "n_common": 312,
+      "raw_corr": 32.75,
+      "ew_ex_corr": 21.62,
+      "ew_ex_2021": 24.46,
+      "ew_ex_2022": 17.55,
+      "ff3_res_corr": 15.4,
+      "ff5_res_corr": 14.47,
+      "ff5_inwin_corr": 10.55,
+      "mean_monthly_R2": 11.04,
+      "mean_monthly_FF5_R2": 6.45
+    },
+    "HP ETNIC-3 (Top-10)": {
+      "n_common": 312,
+      "raw_corr": 35.23,
+      "ew_ex_corr": 25.38,
+      "ew_ex_2021": 27.99,
+      "ew_ex_2022": 21.77,
+      "ff3_res_corr": 18.54,
+      "ff5_res_corr": 17.42,
+      "ff5_inwin_corr": 14.18,
+      "mean_monthly_R2": 12.5,
+      "mean_monthly_FF5_R2": 6.51
+    },
+    "HP ETNIC-3 (Native)": {
+      "n_common": 312,
+      "raw_corr": 28.8,
+      "ew_ex_corr": 17.64,
+      "ew_ex_2021": 20.86,
+      "ew_ex_2022": 13.64,
+      "ff3_res_corr": 11.18,
+      "ff5_res_corr": 10.15,
+      "ff5_inwin_corr": 7.18,
+      "mean_monthly_R2": 11.82,
+      "mean_monthly_FF5_R2": 6.65
+    },
+    "A0 Qwen3 (1024d)": {
+      "n_common": 312,
+      "raw_corr": 34.78,
+      "ew_ex_corr": 25.51,
+      "ew_ex_2021": 28.43,
+      "ew_ex_2022": 21.39,
+      "ff3_res_corr": 18.67,
+      "ff5_res_corr": 17.78,
+      "ff5_inwin_corr": 13.84,
+      "mean_monthly_R2": 12.21,
+      "mean_monthly_FF5_R2": 7.7
+    },
+    "A0 Qwen3 (4096d)": {
+      "n_common": 312,
+      "raw_corr": 35.7,
+      "ew_ex_corr": 26.47,
+      "ew_ex_2021": 29.53,
+      "ew_ex_2022": 21.93,
+      "ff3_res_corr": 19.23,
+      "ff5_res_corr": 18.46,
+      "ff5_inwin_corr": 14.78,
+      "mean_monthly_R2": 13.34,
+      "mean_monthly_FF5_R2": 8.66
+    },
+    "A0 Nemo3 (1024d)": {
+      "n_common": 312,
+      "raw_corr": 35.05,
+      "ew_ex_corr": 24.96,
+      "ew_ex_2021": 28.22,
+      "ew_ex_2022": 20.14,
+      "ff3_res_corr": 17.52,
+      "ff5_res_corr": 16.81,
+      "ff5_inwin_corr": 13.04,
+      "mean_monthly_R2": 12.37,
+      "mean_monthly_FF5_R2": 7.22
+    },
+    "A0 Nemo3 (4096d)": {
+      "n_common": 312,
+      "raw_corr": 35.36,
+      "ew_ex_corr": 25.44,
+      "ew_ex_2021": 28.46,
+      "ew_ex_2022": 20.9,
+      "ff3_res_corr": 18.1,
+      "ff5_res_corr": 17.39,
+      "ff5_inwin_corr": 13.76,
+      "mean_monthly_R2": 12.7,
+      "mean_monthly_FF5_R2": 7.76
+    },
+    "A1 TaxOnly (1024d)": {
+      "n_common": 312,
+      "raw_corr": 32.24,
+      "ew_ex_corr": 22.73,
+      "ew_ex_2021": 25.09,
+      "ew_ex_2022": 19.48,
+      "ff3_res_corr": 16.56,
+      "ff5_res_corr": 15.69,
+      "ff5_inwin_corr": 12.63,
+      "mean_monthly_R2": 10.56,
+      "mean_monthly_FF5_R2": 5.55
+    },
+    "A3 CompanySim-Qwen3 (1024d)": {
+      "n_common": 312,
+      "raw_corr": 37.86,
+      "ew_ex_corr": 28.34,
+      "ew_ex_2021": 30.77,
+      "ew_ex_2022": 24.08,
+      "ff3_res_corr": 20.09,
+      "ff5_res_corr": 19.58,
+      "ff5_inwin_corr": 15.82,
+      "mean_monthly_R2": 13.32,
+      "mean_monthly_FF5_R2": 7.65
+    },
+    "A3 CompanySim-Qwen3 (4096d)": {
+      "n_common": 312,
+      "raw_corr": 38.29,
+      "ew_ex_corr": 28.8,
+      "ew_ex_2021": 31.18,
+      "ew_ex_2022": 24.52,
+      "ff3_res_corr": 20.29,
+      "ff5_res_corr": 19.91,
+      "ff5_inwin_corr": 16.31,
+      "mean_monthly_R2": 13.8,
+      "mean_monthly_FF5_R2": 7.67
+    },
+    "A5 CompanySim-Nemo3 (512d)": {
+      "n_common": 312,
+      "raw_corr": 37.43,
+      "ew_ex_corr": 28.52,
+      "ew_ex_2021": 31.3,
+      "ew_ex_2022": 23.74,
+      "ff3_res_corr": 20.38,
+      "ff5_res_corr": 19.75,
+      "ff5_inwin_corr": 16.2,
+      "mean_monthly_R2": 14.11,
+      "mean_monthly_FF5_R2": 8.99
+    },
+    "A5 CompanySim-Nemo3 (1024d)": {
+      "n_common": 312,
+      "raw_corr": 37.54,
+      "ew_ex_corr": 28.58,
+      "ew_ex_2021": 31.32,
+      "ew_ex_2022": 23.91,
+      "ff3_res_corr": 20.74,
+      "ff5_res_corr": 20.14,
+      "ff5_inwin_corr": 16.21,
+      "mean_monthly_R2": 13.79,
+      "mean_monthly_FF5_R2": 8.77
+    },
+    "A5 CompanySim-Nemo3 (4096d)": {
+      "n_common": 312,
+      "raw_corr": 38.03,
+      "ew_ex_corr": 29.05,
+      "ew_ex_2021": 31.23,
+      "ew_ex_2022": 24.85,
+      "ff3_res_corr": 20.95,
+      "ff5_res_corr": 20.4,
+      "ff5_inwin_corr": 16.72,
+      "mean_monthly_R2": 14.77,
+      "mean_monthly_FF5_R2": 9.23
+    }
+  },
+  "b1_attrition_ge6_sensitivity": {
+    "n_firms": 394,
+    "A5_1024d": 27.99,
+    "ETNIC3": 24.49,
+    "A0_Nemo3": 24.41
+  },
+  "b1_dependence_aware_inference": {
+    "EW_ExRet: A5(1024) vs ETNIC-3": {
+      "month_boot_b1": {
+        "n_firms": 312,
+        "mean_a": 28.58,
+        "mean_b": 25.38,
+        "diff": 3.2,
+        "boot_se": 0.42,
+        "ci95": [
+          2.45,
+          4.05
+        ],
+        "p_boot_2s": 0.0,
+        "block_len": 1
+      },
+      "block3_boot": {
+        "n_firms": 312,
+        "mean_a": 28.58,
+        "mean_b": 25.38,
+        "diff": 3.2,
+        "boot_se": 0.32,
+        "ci95": [
+          2.55,
+          3.81
+        ],
+        "p_boot_2s": 0.0,
+        "block_len": 3
+      }
+    },
+    "EW_ExRet: A5(1024) vs TNIC-3": {
+      "month_boot_b1": {
+        "n_firms": 312,
+        "mean_a": 28.58,
+        "mean_b": 25.6,
+        "diff": 2.99,
+        "boot_se": 0.58,
+        "ci95": [
+          1.86,
+          4.12
+        ],
+        "p_boot_2s": 0.0,
+        "block_len": 1
+      },
+      "block3_boot": {
+        "n_firms": 312,
+        "mean_a": 28.58,
+        "mean_b": 25.6,
+        "diff": 2.99,
+        "boot_se": 0.47,
+        "ci95": [
+          2.04,
+          3.87
+        ],
+        "p_boot_2s": 0.0,
+        "block_len": 3
+      }
+    },
+    "EW_ExRet: A5(1024) vs A0 Nemo3(1024)": {
+      "month_boot_b1": {
+        "n_firms": 312,
+        "mean_a": 28.58,
+        "mean_b": 24.96,
+        "diff": 3.63,
+        "boot_se": 0.32,
+        "ci95": [
+          2.99,
+          4.27
+        ],
+        "p_boot_2s": 0.0,
+        "block_len": 1
+      },
+      "block3_boot": {
+        "n_firms": 312,
+        "mean_a": 28.58,
+        "mean_b": 24.96,
+        "diff": 3.63,
+        "boot_se": 0.25,
+        "ci95": [
+          3.11,
+          4.12
+        ],
+        "p_boot_2s": 0.0,
+        "block_len": 3
+      }
+    },
+    "EW_ExRet: A5(1024) vs SIC4+Size": {
+      "month_boot_b1": {
+        "n_firms": 312,
+        "mean_a": 28.58,
+        "mean_b": 20.69,
+        "diff": 7.89,
+        "boot_se": 0.7,
+        "ci95": [
+          6.42,
+          9.2
+        ],
+        "p_boot_2s": 0.0,
+        "block_len": 1
+      },
+      "block3_boot": {
+        "n_firms": 312,
+        "mean_a": 28.58,
+        "mean_b": 20.69,
+        "diff": 7.89,
+        "boot_se": 0.6,
+        "ci95": [
+          6.54,
+          8.93
+        ],
+        "p_boot_2s": 0.0,
+        "block_len": 3
+      }
+    },
+    "FF5_Res: A5(1024) vs ETNIC-3": {
+      "month_boot_b1": {
+        "n_firms": 286,
+        "mean_a": 20.14,
+        "mean_b": 17.42,
+        "diff": 2.72,
+        "boot_se": 0.42,
+        "ci95": [
+          1.92,
+          3.58
+        ],
+        "p_boot_2s": 0.0,
+        "block_len": 1
+      },
+      "block3_boot": {
+        "n_firms": 286,
+        "mean_a": 20.14,
+        "mean_b": 17.42,
+        "diff": 2.72,
+        "boot_se": 0.39,
+        "ci95": [
+          2.04,
+          3.55
+        ],
+        "p_boot_2s": 0.0,
+        "block_len": 3
+      }
+    },
+    "FF5_Res: A5(1024) vs TNIC-3": {
+      "month_boot_b1": {
+        "n_firms": 286,
+        "mean_a": 20.14,
+        "mean_b": 18.0,
+        "diff": 2.14,
+        "boot_se": 0.5,
+        "ci95": [
+          1.23,
+          3.19
+        ],
+        "p_boot_2s": 0.0,
+        "block_len": 1
+      },
+      "block3_boot": {
+        "n_firms": 286,
+        "mean_a": 20.14,
+        "mean_b": 18.0,
+        "diff": 2.14,
+        "boot_se": 0.38,
+        "ci95": [
+          1.51,
+          3.01
+        ],
+        "p_boot_2s": 0.0,
+        "block_len": 3
+      }
+    },
+    "FF5_Res: A5(1024) vs A0 Nemo3(1024)": {
+      "month_boot_b1": {
+        "n_firms": 286,
+        "mean_a": 20.14,
+        "mean_b": 16.81,
+        "diff": 3.33,
+        "boot_se": 0.45,
+        "ci95": [
+          2.45,
+          4.22
+        ],
+        "p_boot_2s": 0.0,
+        "block_len": 1
+      },
+      "block3_boot": {
+        "n_firms": 286,
+        "mean_a": 20.14,
+        "mean_b": 16.81,
+        "diff": 3.33,
+        "boot_se": 0.48,
+        "ci95": [
+          2.45,
+          4.26
+        ],
+        "p_boot_2s": 0.0,
+        "block_len": 3
+      }
+    },
+    "FF5_Res: A5(1024) vs SIC4+Size": {
+      "month_boot_b1": {
+        "n_firms": 286,
+        "mean_a": 20.14,
+        "mean_b": 14.54,
+        "diff": 5.6,
+        "boot_se": 0.69,
+        "ci95": [
+          4.23,
+          6.91
+        ],
+        "p_boot_2s": 0.0,
+        "block_len": 1
+      },
+      "block3_boot": {
+        "n_firms": 286,
+        "mean_a": 20.14,
+        "mean_b": 14.54,
+        "diff": 5.6,
+        "boot_se": 0.62,
+        "ci95": [
+          4.35,
+          6.79
+        ],
+        "p_boot_2s": 0.0,
+        "block_len": 3
+      }
+    }
+  },
+  "b1_monthly_r2_tests": {
+    "A5(1024) vs ETNIC-3": {
+      "mean_a": 13.79,
+      "mean_b": 12.5,
+      "delta_pp": 1.29,
+      "nw_t": 2.17,
+      "nw_p": 0.0403,
+      "paired_t": 1.93,
+      "paired_p": 0.06561,
+      "months_won": 16,
+      "n_months": 24
+    },
+    "A5(4096) vs ETNIC-3": {
+      "mean_a": 14.77,
+      "mean_b": 12.5,
+      "delta_pp": 2.27,
+      "nw_t": 4.9,
+      "nw_p": 6e-05,
+      "paired_t": 3.71,
+      "paired_p": 0.00114,
+      "months_won": 18,
+      "n_months": 24
+    },
+    "A5(1024) vs TNIC-3": {
+      "mean_a": 13.79,
+      "mean_b": 11.71,
+      "delta_pp": 2.08,
+      "nw_t": 1.87,
+      "nw_p": 0.07367,
+      "paired_t": 1.83,
+      "paired_p": 0.08083,
+      "months_won": 15,
+      "n_months": 24
+    },
+    "A5(1024) vs A0 Nemo3(1024)": {
+      "mean_a": 13.79,
+      "mean_b": 12.37,
+      "delta_pp": 1.42,
+      "nw_t": 3.34,
+      "nw_p": 0.00285,
+      "paired_t": 2.78,
+      "paired_p": 0.01075,
+      "months_won": 18,
+      "n_months": 24
+    },
+    "A5(1024) vs SIC4+Size": {
+      "mean_a": 13.79,
+      "mean_b": 6.9,
+      "delta_pp": 6.89,
+      "nw_t": 7.77,
+      "nw_p": 0.0,
+      "paired_t": 5.73,
+      "paired_p": 1e-05,
+      "months_won": 21,
+      "n_months": 24
+    }
+  },
+  "b1_incremental_fm_raw": {
+    "n_months": 24,
+    "mean_n_firms_per_month": 300.8,
+    "R2_SIC4_Size": 7.29,
+    "R2_SIC4_Size_ETNIC3": 14.28,
+    "R2_SIC4_Size_A5": 15.33,
+    "R2_Full_All": 16.93,
+    "delta_R2_adding_A5_to_SIC4_Size_ETNIC3": {
+      "mean_pp": 2.65,
+      "nw_t": 6.81,
+      "p_val": 1e-06
+    },
+    "delta_R2_A5_minus_ETNIC3_given_SIC4_Size": {
+      "mean_pp": 1.05,
+      "nw_t": 1.79,
+      "p_val": 0.085902,
+      "months_a5_wins": 16
+    },
+    "horse_race_slopes_FM": {
+      "gamma_A5": {
+        "mean": 0.427,
+        "nw_t": 13.35,
+        "p_val": 0.0
+      },
+      "gamma_ETNIC3": {
+        "mean": 0.337,
+        "nw_t": 11.69,
+        "p_val": 0.0
+      },
+      "gamma_SIC4": {
+        "mean": 0.118,
+        "nw_t": 4.23,
+        "p_val": 0.00032
+      }
+    }
+  },
+  "b1_incremental_fm_ff5": {
+    "n_months": 24,
+    "mean_n_firms_per_month": 274.9,
+    "R2_SIC4_Size": 4.34,
+    "R2_SIC4_Size_ETNIC3": 8.84,
+    "R2_SIC4_Size_A5": 10.03,
+    "R2_Full_All": 11.49,
+    "delta_R2_adding_A5_to_SIC4_Size_ETNIC3": {
+      "mean_pp": 2.65,
+      "nw_t": 6.97,
+      "p_val": 0.0
+    },
+    "delta_R2_A5_minus_ETNIC3_given_SIC4_Size": {
+      "mean_pp": 1.19,
+      "nw_t": 1.89,
+      "p_val": 0.071096,
+      "months_a5_wins": 15
+    },
+    "horse_race_slopes_FM": {
+      "gamma_A5": {
+        "mean": 0.376,
+        "nw_t": 11.07,
+        "p_val": 0.0
+      },
+      "gamma_ETNIC3": {
+        "mean": 0.27,
+        "nw_t": 7.2,
+        "p_val": 0.0
+      },
+      "gamma_SIC4": {
+        "mean": 0.135,
+        "nw_t": 3.91,
+        "p_val": 0.000709
+      }
+    }
+  },
+  "b2_xbrl_common_support": {
+    "log_EV_Sales": {
+      "n_corpus_valid": 2410,
+      "n_test_all_valid": 353,
+      "n_test_hp_valid": 301,
+      "n_common_support": 226,
+      "common_support_models": {
+        "SIC-4 (exact)": {
+          "n": 226,
+          "R2_pearson": 29.88,
+          "R2_oos": 28.35,
+          "MdAPE": 63.94,
+          "MdALE": 0.796
+        },
+        "Size-Matched": {
+          "n": 226,
+          "R2_pearson": 2.65,
+          "R2_oos": -8.84,
+          "MdAPE": 78.58,
+          "MdALE": 0.996
+        },
+        "SIC-4 + Size": {
+          "n": 226,
+          "R2_pearson": 39.84,
+          "R2_oos": 38.47,
+          "MdAPE": 61.68,
+          "MdALE": 0.709
+        },
+        "BM25 (Okapi 10-K)": {
+          "n": 226,
+          "R2_pearson": 37.09,
+          "R2_oos": 36.38,
+          "MdAPE": 59.53,
+          "MdALE": 0.618
+        },
+        "HP TNIC-3": {
+          "n": 226,
+          "R2_pearson": 43.32,
+          "R2_oos": 41.95,
+          "MdAPE": 62.97,
+          "MdALE": 0.71
+        },
+        "HP ETNIC-3": {
+          "n": 226,
+          "R2_pearson": 43.53,
+          "R2_oos": 43.17,
+          "MdAPE": 57.27,
+          "MdALE": 0.628
+        },
+        "A0 Qwen3 (1024d)": {
+          "n": 226,
+          "R2_pearson": 40.86,
+          "R2_oos": 40.36,
+          "MdAPE": 57.59,
+          "MdALE": 0.701
+        },
+        "A0 Qwen3 (4096d)": {
+          "n": 226,
+          "R2_pearson": 40.68,
+          "R2_oos": 39.53,
+          "MdAPE": 61.28,
+          "MdALE": 0.732
+        },
+        "A0 Nemo3 (1024d)": {
+          "n": 226,
+          "R2_pearson": 43.11,
+          "R2_oos": 42.41,
+          "MdAPE": 59.39,
+          "MdALE": 0.686
+        },
+        "A0 Nemo3 (4096d)": {
+          "n": 226,
+          "R2_pearson": 45.77,
+          "R2_oos": 45.16,
+          "MdAPE": 58.18,
+          "MdALE": 0.698
+        },
+        "A1 Qwen3-TaxOnly (1024d)": {
+          "n": 226,
+          "R2_pearson": 41.75,
+          "R2_oos": 41.27,
+          "MdAPE": 63.03,
+          "MdALE": 0.647
+        },
+        "A3 CompanySim-Qwen3 (1024d)": {
+          "n": 226,
+          "R2_pearson": 53.64,
+          "R2_oos": 53.55,
+          "MdAPE": 55.53,
+          "MdALE": 0.603
+        },
+        "A3 CompanySim-Qwen3 (4096d)": {
+          "n": 226,
+          "R2_pearson": 52.22,
+          "R2_oos": 52.18,
+          "MdAPE": 56.08,
+          "MdALE": 0.6
+        },
+        "A5 CompanySim-Nemo3 (512d)": {
+          "n": 226,
+          "R2_pearson": 52.8,
+          "R2_oos": 52.74,
+          "MdAPE": 55.37,
+          "MdALE": 0.54
+        },
+        "A5 CompanySim-Nemo3 (1024d)": {
+          "n": 226,
+          "R2_pearson": 53.57,
+          "R2_oos": 53.51,
+          "MdAPE": 54.69,
+          "MdALE": 0.524
+        },
+        "A5 CompanySim-Nemo3 (4096d)": {
+          "n": 226,
+          "R2_pearson": 50.29,
+          "R2_oos": 50.22,
+          "MdAPE": 52.31,
+          "MdALE": 0.556
+        }
+      },
+      "subsamples": {
+        "non_financial": {
+          "n": 166,
+          "SIC-4 + Size": {
+            "R2": 45.9,
+            "MdAPE": 58.14
+          },
+          "HP TNIC-3": {
+            "R2": 47.38,
+            "MdAPE": 61.45
+          },
+          "HP ETNIC-3": {
+            "R2": 55.15,
+            "MdAPE": 53.17
+          },
+          "A0 Nemo3 (1024d)": {
+            "R2": 50.02,
+            "MdAPE": 55.28
+          },
+          "A3 CompanySim-Qwen3 (1024d)": {
+            "R2": 61.85,
+            "MdAPE": 53.39
+          },
+          "A5 CompanySim-Nemo3 (1024d)": {
+            "R2": 61.0,
+            "MdAPE": 48.47
+          },
+          "A5 CompanySim-Nemo3 (4096d)": {
+            "R2": 59.44,
+            "MdAPE": 48.32
+          }
+        },
+        "profitable": {
+          "n": 127,
+          "SIC-4 + Size": {
+            "R2": 27.73,
+            "MdAPE": 67.26
+          },
+          "HP TNIC-3": {
+            "R2": 25.15,
+            "MdAPE": 67.52
+          },
+          "HP ETNIC-3": {
+            "R2": 29.65,
+            "MdAPE": 63.12
+          },
+          "A0 Nemo3 (1024d)": {
+            "R2": 28.47,
+            "MdAPE": 60.25
+          },
+          "A3 CompanySim-Qwen3 (1024d)": {
+            "R2": 38.8,
+            "MdAPE": 48.98
+          },
+          "A5 CompanySim-Nemo3 (1024d)": {
+            "R2": 36.89,
+            "MdAPE": 55.25
+          },
+          "A5 CompanySim-Nemo3 (4096d)": {
+            "R2": 32.9,
+            "MdAPE": 54.21
+          }
+        },
+        "loss_making": {
+          "n": 96,
+          "SIC-4 + Size": {
+            "R2": 51.34,
+            "MdAPE": 60.19
+          },
+          "HP TNIC-3": {
+            "R2": 55.89,
+            "MdAPE": 55.84
+          },
+          "HP ETNIC-3": {
+            "R2": 51.94,
+            "MdAPE": 53.01
+          },
+          "A0 Nemo3 (1024d)": {
+            "R2": 52.5,
+            "MdAPE": 57.15
+          },
+          "A3 CompanySim-Qwen3 (1024d)": {
+            "R2": 63.4,
+            "MdAPE": 63.99
+          },
+          "A5 CompanySim-Nemo3 (1024d)": {
+            "R2": 66.99,
+            "MdAPE": 53.95
+          },
+          "A5 CompanySim-Nemo3 (4096d)": {
+            "R2": 63.76,
+            "MdAPE": 51.87
+          }
+        }
+      },
+      "paired_bootstrap": {
+        "A5(1024) vs HP ETNIC-3": {
+          "R2_pearson": {
+            "n": 226,
+            "a": 53.57,
+            "b": 43.53,
+            "diff": 10.04,
+            "ci95": [
+              1.69,
+              18.24
+            ],
+            "p_boot_2s": 0.012
+          },
+          "R2_oos": {
+            "n": 226,
+            "a": 53.51,
+            "b": 43.17,
+            "diff": 10.34,
+            "ci95": [
+              1.92,
+              18.88
+            ],
+            "p_boot_2s": 0.018
+          },
+          "MdAPE": {
+            "n": 226,
+            "a": 54.69,
+            "b": 57.27,
+            "diff": -2.58,
+            "ci95": [
+              -12.87,
+              3.93
+            ],
+            "p_boot_2s": 0.39067
+          }
+        },
+        "A5(1024) vs HP TNIC-3": {
+          "R2_pearson": {
+            "n": 226,
+            "a": 53.57,
+            "b": 43.32,
+            "diff": 10.25,
+            "ci95": [
+              2.41,
+              18.51
+            ],
+            "p_boot_2s": 0.01133
+          },
+          "R2_oos": {
+            "n": 226,
+            "a": 53.51,
+            "b": 41.95,
+            "diff": 11.56,
+            "ci95": [
+              3.01,
+              21.6
+            ],
+            "p_boot_2s": 0.00733
+          },
+          "MdAPE": {
+            "n": 226,
+            "a": 54.69,
+            "b": 62.97,
+            "diff": -8.28,
+            "ci95": [
+              -16.51,
+              -2.22
+            ],
+            "p_boot_2s": 0.00733
+          }
+        },
+        "A5(1024) vs A0 Nemo3 (1024d)": {
+          "R2_pearson": {
+            "n": 226,
+            "a": 53.57,
+            "b": 43.11,
+            "diff": 10.46,
+            "ci95": [
+              2.45,
+              19.02
+            ],
+            "p_boot_2s": 0.01133
+          },
+          "R2_oos": {
+            "n": 226,
+            "a": 53.51,
+            "b": 42.41,
+            "diff": 11.11,
+            "ci95": [
+              2.83,
+              20.1
+            ],
+            "p_boot_2s": 0.00867
+          },
+          "MdAPE": {
+            "n": 226,
+            "a": 54.69,
+            "b": 59.39,
+            "diff": -4.7,
+            "ci95": [
+              -12.62,
+              1.25
+            ],
+            "p_boot_2s": 0.12933
+          }
+        },
+        "A5(1024) vs SIC-4 + Size": {
+          "R2_pearson": {
+            "n": 226,
+            "a": 53.57,
+            "b": 39.84,
+            "diff": 13.73,
+            "ci95": [
+              4.79,
+              22.66
+            ],
+            "p_boot_2s": 0.00267
+          },
+          "R2_oos": {
+            "n": 226,
+            "a": 53.51,
+            "b": 38.47,
+            "diff": 15.04,
+            "ci95": [
+              5.32,
+              25.3
+            ],
+            "p_boot_2s": 0.002
+          },
+          "MdAPE": {
+            "n": 226,
+            "a": 54.69,
+            "b": 61.68,
+            "diff": -6.98,
+            "ci95": [
+              -18.11,
+              1.36
+            ],
+            "p_boot_2s": 0.11333
+          }
+        }
+      }
+    },
+    "log_PB": {
+      "n_corpus_valid": 2504,
+      "n_test_all_valid": 377,
+      "n_test_hp_valid": 325,
+      "n_common_support": 251,
+      "common_support_models": {
+        "SIC-4 (exact)": {
+          "n": 251,
+          "R2_pearson": 34.35,
+          "R2_oos": 33.36,
+          "MdAPE": 52.97,
+          "MdALE": 0.567
+        },
+        "Size-Matched": {
+          "n": 251,
+          "R2_pearson": 9.83,
+          "R2_oos": 4.9,
+          "MdAPE": 70.51,
+          "MdALE": 0.8
+        },
+        "SIC-4 + Size": {
+          "n": 251,
+          "R2_pearson": 40.71,
+          "R2_oos": 39.22,
+          "MdAPE": 50.14,
+          "MdALE": 0.51
+        },
+        "BM25 (Okapi 10-K)": {
+          "n": 251,
+          "R2_pearson": 33.41,
+          "R2_oos": 32.76,
+          "MdAPE": 52.11,
+          "MdALE": 0.536
+        },
+        "HP TNIC-3": {
+          "n": 251,
+          "R2_pearson": 37.1,
+          "R2_oos": 35.42,
+          "MdAPE": 49.44,
+          "MdALE": 0.546
+        },
+        "HP ETNIC-3": {
+          "n": 251,
+          "R2_pearson": 40.58,
+          "R2_oos": 40.32,
+          "MdAPE": 51.67,
+          "MdALE": 0.542
+        },
+        "A0 Qwen3 (1024d)": {
+          "n": 251,
+          "R2_pearson": 37.49,
+          "R2_oos": 37.33,
+          "MdAPE": 50.44,
+          "MdALE": 0.565
+        },
+        "A0 Qwen3 (4096d)": {
+          "n": 251,
+          "R2_pearson": 37.98,
+          "R2_oos": 37.57,
+          "MdAPE": 48.66,
+          "MdALE": 0.553
+        },
+        "A0 Nemo3 (1024d)": {
+          "n": 251,
+          "R2_pearson": 41.82,
+          "R2_oos": 41.48,
+          "MdAPE": 44.39,
+          "MdALE": 0.499
+        },
+        "A0 Nemo3 (4096d)": {
+          "n": 251,
+          "R2_pearson": 40.59,
+          "R2_oos": 40.3,
+          "MdAPE": 45.74,
+          "MdALE": 0.495
+        },
+        "A1 Qwen3-TaxOnly (1024d)": {
+          "n": 251,
+          "R2_pearson": 39.65,
+          "R2_oos": 39.21,
+          "MdAPE": 49.09,
+          "MdALE": 0.493
+        },
+        "A3 CompanySim-Qwen3 (1024d)": {
+          "n": 251,
+          "R2_pearson": 39.98,
+          "R2_oos": 39.72,
+          "MdAPE": 47.42,
+          "MdALE": 0.549
+        },
+        "A3 CompanySim-Qwen3 (4096d)": {
+          "n": 251,
+          "R2_pearson": 39.93,
+          "R2_oos": 39.76,
+          "MdAPE": 50.14,
+          "MdALE": 0.564
+        },
+        "A5 CompanySim-Nemo3 (512d)": {
+          "n": 251,
+          "R2_pearson": 42.73,
+          "R2_oos": 42.66,
+          "MdAPE": 48.58,
+          "MdALE": 0.485
+        },
+        "A5 CompanySim-Nemo3 (1024d)": {
+          "n": 251,
+          "R2_pearson": 43.52,
+          "R2_oos": 43.45,
+          "MdAPE": 47.42,
+          "MdALE": 0.474
+        },
+        "A5 CompanySim-Nemo3 (4096d)": {
+          "n": 251,
+          "R2_pearson": 41.24,
+          "R2_oos": 41.09,
+          "MdAPE": 47.85,
+          "MdALE": 0.517
+        }
+      },
+      "subsamples": {
+        "non_financial": {
+          "n": 173,
+          "SIC-4 + Size": {
+            "R2": 28.34,
+            "MdAPE": 59.08
+          },
+          "HP TNIC-3": {
+            "R2": 23.95,
+            "MdAPE": 60.62
+          },
+          "HP ETNIC-3": {
+            "R2": 27.39,
+            "MdAPE": 60.88
+          },
+          "A0 Nemo3 (1024d)": {
+            "R2": 33.37,
+            "MdAPE": 50.87
+          },
+          "A3 CompanySim-Qwen3 (1024d)": {
+            "R2": 32.12,
+            "MdAPE": 50.14
+          },
+          "A5 CompanySim-Nemo3 (1024d)": {
+            "R2": 36.26,
+            "MdAPE": 51.09
+          },
+          "A5 CompanySim-Nemo3 (4096d)": {
+            "R2": 32.88,
+            "MdAPE": 52.0
+          }
+        },
+        "profitable": {
+          "n": 138,
+          "SIC-4 + Size": {
+            "R2": 49.15,
+            "MdAPE": 39.61
+          },
+          "HP TNIC-3": {
+            "R2": 41.42,
+            "MdAPE": 42.76
+          },
+          "HP ETNIC-3": {
+            "R2": 42.24,
+            "MdAPE": 42.16
+          },
+          "A0 Nemo3 (1024d)": {
+            "R2": 43.57,
+            "MdAPE": 37.33
+          },
+          "A3 CompanySim-Qwen3 (1024d)": {
+            "R2": 42.4,
+            "MdAPE": 42.69
+          },
+          "A5 CompanySim-Nemo3 (1024d)": {
+            "R2": 44.33,
+            "MdAPE": 37.98
+          },
+          "A5 CompanySim-Nemo3 (4096d)": {
+            "R2": 43.2,
+            "MdAPE": 45.58
+          }
+        },
+        "loss_making": {
+          "n": 110,
+          "SIC-4 + Size": {
+            "R2": 31.22,
+            "MdAPE": 65.7
+          },
+          "HP TNIC-3": {
+            "R2": 33.93,
+            "MdAPE": 60.75
+          },
+          "HP ETNIC-3": {
+            "R2": 40.8,
+            "MdAPE": 61.76
+          },
+          "A0 Nemo3 (1024d)": {
+            "R2": 42.68,
+            "MdAPE": 52.4
+          },
+          "A3 CompanySim-Qwen3 (1024d)": {
+            "R2": 40.64,
+            "MdAPE": 60.59
+          },
+          "A5 CompanySim-Nemo3 (1024d)": {
+            "R2": 44.54,
+            "MdAPE": 54.47
+          },
+          "A5 CompanySim-Nemo3 (4096d)": {
+            "R2": 40.97,
+            "MdAPE": 55.31
+          }
+        }
+      },
+      "paired_bootstrap": {
+        "A5(1024) vs HP ETNIC-3": {
+          "R2_pearson": {
+            "n": 251,
+            "a": 43.52,
+            "b": 40.58,
+            "diff": 2.94,
+            "ci95": [
+              -3.0,
+              9.18
+            ],
+            "p_boot_2s": 0.35533
+          },
+          "R2_oos": {
+            "n": 251,
+            "a": 43.45,
+            "b": 40.32,
+            "diff": 3.13,
+            "ci95": [
+              -3.41,
+              9.59
+            ],
+            "p_boot_2s": 0.352
+          },
+          "MdAPE": {
+            "n": 251,
+            "a": 47.42,
+            "b": 51.67,
+            "diff": -4.25,
+            "ci95": [
+              -10.99,
+              4.04
+            ],
+            "p_boot_2s": 0.35467
+          }
+        },
+        "A5(1024) vs HP TNIC-3": {
+          "R2_pearson": {
+            "n": 251,
+            "a": 43.52,
+            "b": 37.1,
+            "diff": 6.42,
+            "ci95": [
+              -0.34,
+              13.14
+            ],
+            "p_boot_2s": 0.06067
+          },
+          "R2_oos": {
+            "n": 251,
+            "a": 43.45,
+            "b": 35.42,
+            "diff": 8.03,
+            "ci95": [
+              0.77,
+              15.54
+            ],
+            "p_boot_2s": 0.03067
+          },
+          "MdAPE": {
+            "n": 251,
+            "a": 47.42,
+            "b": 49.44,
+            "diff": -2.02,
+            "ci95": [
+              -11.86,
+              3.51
+            ],
+            "p_boot_2s": 0.34933
+          }
+        },
+        "A5(1024) vs A0 Nemo3 (1024d)": {
+          "R2_pearson": {
+            "n": 251,
+            "a": 43.52,
+            "b": 41.82,
+            "diff": 1.7,
+            "ci95": [
+              -4.49,
+              8.24
+            ],
+            "p_boot_2s": 0.62467
+          },
+          "R2_oos": {
+            "n": 251,
+            "a": 43.45,
+            "b": 41.48,
+            "diff": 1.97,
+            "ci95": [
+              -4.52,
+              8.71
+            ],
+            "p_boot_2s": 0.57867
+          },
+          "MdAPE": {
+            "n": 251,
+            "a": 47.42,
+            "b": 44.39,
+            "diff": 3.02,
+            "ci95": [
+              -4.42,
+              9.83
+            ],
+            "p_boot_2s": 0.412
+          }
+        },
+        "A5(1024) vs SIC-4 + Size": {
+          "R2_pearson": {
+            "n": 251,
+            "a": 43.52,
+            "b": 40.71,
+            "diff": 2.81,
+            "ci95": [
+              -7.15,
+              12.17
+            ],
+            "p_boot_2s": 0.57733
+          },
+          "R2_oos": {
+            "n": 251,
+            "a": 43.45,
+            "b": 39.22,
+            "diff": 4.23,
+            "ci95": [
+              -6.85,
+              15.24
+            ],
+            "p_boot_2s": 0.46667
+          },
+          "MdAPE": {
+            "n": 251,
+            "a": 47.42,
+            "b": 50.14,
+            "diff": -2.72,
+            "ci95": [
+              -11.99,
+              6.58
+            ],
+            "p_boot_2s": 0.592
+          }
+        }
+      }
+    },
+    "Gross_Margin": {
+      "n_corpus_valid": 1826,
+      "n_test_all_valid": 255,
+      "n_test_hp_valid": 194,
+      "n_common_support": 126,
+      "common_support_models": {
+        "SIC-4 (exact)": {
+          "n": 126,
+          "R2_pearson": 37.26,
+          "R2_oos": 34.65
+        },
+        "Size-Matched": {
+          "n": 95,
+          "R2_pearson": 0.75,
+          "R2_oos": -37.22
+        },
+        "SIC-4 + Size": {
+          "n": 126,
+          "R2_pearson": 33.57,
+          "R2_oos": 29.29
+        },
+        "BM25 (Okapi 10-K)": {
+          "n": 126,
+          "R2_pearson": 32.74,
+          "R2_oos": 29.54
+        },
+        "HP TNIC-3": {
+          "n": 126,
+          "R2_pearson": 51.02,
+          "R2_oos": 47.93
+        },
+        "HP ETNIC-3": {
+          "n": 126,
+          "R2_pearson": 47.75,
+          "R2_oos": 46.99
+        },
+        "A0 Qwen3 (1024d)": {
+          "n": 126,
+          "R2_pearson": 48.09,
+          "R2_oos": 47.44
+        },
+        "A0 Qwen3 (4096d)": {
+          "n": 126,
+          "R2_pearson": 48.07,
+          "R2_oos": 47.13
+        },
+        "A0 Nemo3 (1024d)": {
+          "n": 126,
+          "R2_pearson": 50.04,
+          "R2_oos": 49.09
+        },
+        "A0 Nemo3 (4096d)": {
+          "n": 126,
+          "R2_pearson": 50.2,
+          "R2_oos": 48.77
+        },
+        "A1 Qwen3-TaxOnly (1024d)": {
+          "n": 126,
+          "R2_pearson": 50.4,
+          "R2_oos": 49.07
+        },
+        "A3 CompanySim-Qwen3 (1024d)": {
+          "n": 126,
+          "R2_pearson": 59.63,
+          "R2_oos": 59.05
+        },
+        "A3 CompanySim-Qwen3 (4096d)": {
+          "n": 126,
+          "R2_pearson": 58.32,
+          "R2_oos": 57.78
+        },
+        "A5 CompanySim-Nemo3 (512d)": {
+          "n": 126,
+          "R2_pearson": 59.31,
+          "R2_oos": 58.21
+        },
+        "A5 CompanySim-Nemo3 (1024d)": {
+          "n": 126,
+          "R2_pearson": 55.52,
+          "R2_oos": 54.33
+        },
+        "A5 CompanySim-Nemo3 (4096d)": {
+          "n": 126,
+          "R2_pearson": 56.81,
+          "R2_oos": 56.09
+        }
+      }
+    },
+    "Op_Margin": {
+      "n_corpus_valid": 2887,
+      "n_test_all_valid": 415,
+      "n_test_hp_valid": 327,
+      "n_common_support": 247,
+      "common_support_models": {
+        "SIC-4 (exact)": {
+          "n": 247,
+          "R2_pearson": 1.54,
+          "R2_oos": -18.96
+        },
+        "Size-Matched": {
+          "n": 185,
+          "R2_pearson": 0.75,
+          "R2_oos": -8.63
+        },
+        "SIC-4 + Size": {
+          "n": 247,
+          "R2_pearson": 11.31,
+          "R2_oos": 6.3
+        },
+        "BM25 (Okapi 10-K)": {
+          "n": 247,
+          "R2_pearson": 19.0,
+          "R2_oos": 8.46
+        },
+        "HP TNIC-3": {
+          "n": 247,
+          "R2_pearson": 11.62,
+          "R2_oos": -15.64
+        },
+        "HP ETNIC-3": {
+          "n": 247,
+          "R2_pearson": 16.84,
+          "R2_oos": 3.24
+        },
+        "A0 Qwen3 (1024d)": {
+          "n": 247,
+          "R2_pearson": 23.08,
+          "R2_oos": 19.86
+        },
+        "A0 Qwen3 (4096d)": {
+          "n": 247,
+          "R2_pearson": 27.54,
+          "R2_oos": 24.87
+        },
+        "A0 Nemo3 (1024d)": {
+          "n": 247,
+          "R2_pearson": 23.29,
+          "R2_oos": 17.9
+        },
+        "A0 Nemo3 (4096d)": {
+          "n": 247,
+          "R2_pearson": 23.61,
+          "R2_oos": 17.33
+        },
+        "A1 Qwen3-TaxOnly (1024d)": {
+          "n": 247,
+          "R2_pearson": 25.0,
+          "R2_oos": 23.54
+        },
+        "A3 CompanySim-Qwen3 (1024d)": {
+          "n": 247,
+          "R2_pearson": 47.95,
+          "R2_oos": 46.47
+        },
+        "A3 CompanySim-Qwen3 (4096d)": {
+          "n": 247,
+          "R2_pearson": 46.85,
+          "R2_oos": 45.09
+        },
+        "A5 CompanySim-Nemo3 (512d)": {
+          "n": 247,
+          "R2_pearson": 37.32,
+          "R2_oos": 36.46
+        },
+        "A5 CompanySim-Nemo3 (1024d)": {
+          "n": 247,
+          "R2_pearson": 36.05,
+          "R2_oos": 34.83
+        },
+        "A5 CompanySim-Nemo3 (4096d)": {
+          "n": 247,
+          "R2_pearson": 27.64,
+          "R2_oos": 24.73
+        }
+      }
+    },
+    "ROA": {
+      "n_corpus_valid": 4467,
+      "n_test_all_valid": 638,
+      "n_test_hp_valid": 500,
+      "n_common_support": 421,
+      "common_support_models": {
+        "SIC-4 (exact)": {
+          "n": 421,
+          "R2_pearson": 23.09,
+          "R2_oos": 17.61
+        },
+        "Size-Matched": {
+          "n": 301,
+          "R2_pearson": 0.26,
+          "R2_oos": -15.15
+        },
+        "SIC-4 + Size": {
+          "n": 421,
+          "R2_pearson": 17.45,
+          "R2_oos": 11.99
+        },
+        "BM25 (Okapi 10-K)": {
+          "n": 421,
+          "R2_pearson": 25.06,
+          "R2_oos": 21.14
+        },
+        "HP TNIC-3": {
+          "n": 421,
+          "R2_pearson": 22.09,
+          "R2_oos": 14.02
+        },
+        "HP ETNIC-3": {
+          "n": 421,
+          "R2_pearson": 33.61,
+          "R2_oos": 31.11
+        },
+        "A0 Qwen3 (1024d)": {
+          "n": 421,
+          "R2_pearson": 31.35,
+          "R2_oos": 29.81
+        },
+        "A0 Qwen3 (4096d)": {
+          "n": 421,
+          "R2_pearson": 31.74,
+          "R2_oos": 30.17
+        },
+        "A0 Nemo3 (1024d)": {
+          "n": 421,
+          "R2_pearson": 31.61,
+          "R2_oos": 30.62
+        },
+        "A0 Nemo3 (4096d)": {
+          "n": 421,
+          "R2_pearson": 35.26,
+          "R2_oos": 34.55
+        },
+        "A1 Qwen3-TaxOnly (1024d)": {
+          "n": 421,
+          "R2_pearson": 31.76,
+          "R2_oos": 28.89
+        },
+        "A3 CompanySim-Qwen3 (1024d)": {
+          "n": 421,
+          "R2_pearson": 37.3,
+          "R2_oos": 36.37
+        },
+        "A3 CompanySim-Qwen3 (4096d)": {
+          "n": 421,
+          "R2_pearson": 37.69,
+          "R2_oos": 36.66
+        },
+        "A5 CompanySim-Nemo3 (512d)": {
+          "n": 421,
+          "R2_pearson": 34.64,
+          "R2_oos": 33.2
+        },
+        "A5 CompanySim-Nemo3 (1024d)": {
+          "n": 421,
+          "R2_pearson": 35.3,
+          "R2_oos": 34.16
+        },
+        "A5 CompanySim-Nemo3 (4096d)": {
+          "n": 421,
+          "R2_pearson": 34.75,
+          "R2_oos": 33.73
+        }
+      }
+    },
+    "RnD_Sales": {
+      "n_corpus_valid": 1484,
+      "n_test_all_valid": 224,
+      "n_test_hp_valid": 184,
+      "n_common_support": 126,
+      "common_support_models": {
+        "SIC-4 (exact)": {
+          "n": 126,
+          "R2_pearson": 13.84,
+          "R2_oos": 9.49
+        },
+        "Size-Matched": {
+          "n": 96,
+          "R2_pearson": 1.02,
+          "R2_oos": -32.04
+        },
+        "SIC-4 + Size": {
+          "n": 126,
+          "R2_pearson": 14.12,
+          "R2_oos": 7.48
+        },
+        "BM25 (Okapi 10-K)": {
+          "n": 126,
+          "R2_pearson": 41.31,
+          "R2_oos": 30.73
+        },
+        "HP TNIC-3": {
+          "n": 126,
+          "R2_pearson": 27.21,
+          "R2_oos": -0.26
+        },
+        "HP ETNIC-3": {
+          "n": 126,
+          "R2_pearson": 46.32,
+          "R2_oos": 41.33
+        },
+        "A0 Qwen3 (1024d)": {
+          "n": 126,
+          "R2_pearson": 43.26,
+          "R2_oos": 39.26
+        },
+        "A0 Qwen3 (4096d)": {
+          "n": 126,
+          "R2_pearson": 38.73,
+          "R2_oos": 32.84
+        },
+        "A0 Nemo3 (1024d)": {
+          "n": 126,
+          "R2_pearson": 53.04,
+          "R2_oos": 48.1
+        },
+        "A0 Nemo3 (4096d)": {
+          "n": 126,
+          "R2_pearson": 52.7,
+          "R2_oos": 47.57
+        },
+        "A1 Qwen3-TaxOnly (1024d)": {
+          "n": 126,
+          "R2_pearson": 56.81,
+          "R2_oos": 56.28
+        },
+        "A3 CompanySim-Qwen3 (1024d)": {
+          "n": 126,
+          "R2_pearson": 76.29,
+          "R2_oos": 72.45
+        },
+        "A3 CompanySim-Qwen3 (4096d)": {
+          "n": 126,
+          "R2_pearson": 80.88,
+          "R2_oos": 77.1
+        },
+        "A5 CompanySim-Nemo3 (512d)": {
+          "n": 126,
+          "R2_pearson": 59.88,
+          "R2_oos": 59.43
+        },
+        "A5 CompanySim-Nemo3 (1024d)": {
+          "n": 126,
+          "R2_pearson": 64.3,
+          "R2_oos": 63.7
+        },
+        "A5 CompanySim-Nemo3 (4096d)": {
+          "n": 126,
+          "R2_pearson": 60.4,
+          "R2_oos": 59.55
+        }
+      }
+    },
+    "Rev_Growth_2021": {
+      "n_corpus_valid": 3670,
+      "n_test_all_valid": 522,
+      "n_test_hp_valid": 412,
+      "n_common_support": 331,
+      "common_support_models": {
+        "SIC-4 (exact)": {
+          "n": 331,
+          "R2_pearson": 9.96,
+          "R2_oos": 7.34
+        },
+        "Size-Matched": {
+          "n": 258,
+          "R2_pearson": 0.21,
+          "R2_oos": -6.08
+        },
+        "SIC-4 + Size": {
+          "n": 331,
+          "R2_pearson": 14.08,
+          "R2_oos": 11.9
+        },
+        "BM25 (Okapi 10-K)": {
+          "n": 331,
+          "R2_pearson": 9.27,
+          "R2_oos": 5.87
+        },
+        "HP TNIC-3": {
+          "n": 331,
+          "R2_pearson": 16.0,
+          "R2_oos": 13.86
+        },
+        "HP ETNIC-3": {
+          "n": 331,
+          "R2_pearson": 17.18,
+          "R2_oos": 15.88
+        },
+        "A0 Qwen3 (1024d)": {
+          "n": 331,
+          "R2_pearson": 16.5,
+          "R2_oos": 14.45
+        },
+        "A0 Qwen3 (4096d)": {
+          "n": 331,
+          "R2_pearson": 17.97,
+          "R2_oos": 16.24
+        },
+        "A0 Nemo3 (1024d)": {
+          "n": 331,
+          "R2_pearson": 13.58,
+          "R2_oos": 10.93
+        },
+        "A0 Nemo3 (4096d)": {
+          "n": 331,
+          "R2_pearson": 11.46,
+          "R2_oos": 8.45
+        },
+        "A1 Qwen3-TaxOnly (1024d)": {
+          "n": 331,
+          "R2_pearson": 12.47,
+          "R2_oos": 8.44
+        },
+        "A3 CompanySim-Qwen3 (1024d)": {
+          "n": 331,
+          "R2_pearson": 17.6,
+          "R2_oos": 15.83
+        },
+        "A3 CompanySim-Qwen3 (4096d)": {
+          "n": 331,
+          "R2_pearson": 16.45,
+          "R2_oos": 14.5
+        },
+        "A5 CompanySim-Nemo3 (512d)": {
+          "n": 331,
+          "R2_pearson": 15.03,
+          "R2_oos": 13.29
+        },
+        "A5 CompanySim-Nemo3 (1024d)": {
+          "n": 331,
+          "R2_pearson": 12.84,
+          "R2_oos": 10.38
+        },
+        "A5 CompanySim-Nemo3 (4096d)": {
+          "n": 331,
+          "R2_pearson": 13.1,
+          "R2_oos": 10.77
+        }
+      }
+    }
+  },
+  "b5_13f_common_support": {
+    "table": {
+      "SIC-4 (exact)": {
+        "n_common": 397,
+        "ndcg10_full": 39.56,
+        "ndcg10_excl_gt500": 18.52,
+        "ndcg10_excl_gt250": 15.39
+      },
+      "Size-Matched": {
+        "n_common": 278,
+        "ndcg10_full": 46.25,
+        "ndcg10_excl_gt500": 16.94,
+        "ndcg10_excl_gt250": 11.63
+      },
+      "SIC-4 + Size": {
+        "n_common": 397,
+        "ndcg10_full": 44.62,
+        "ndcg10_excl_gt500": 21.96,
+        "ndcg10_excl_gt250": 18.26
+      },
+      "BM25 (Okapi 10-K)": {
+        "n_common": 397,
+        "ndcg10_full": 49.79
+      },
+      "HP TNIC-3": {
+        "n_common": 397,
+        "ndcg10_full": 48.82,
+        "ndcg10_excl_gt500": 27.9,
+        "ndcg10_excl_gt250": 24.4
+      },
+      "HP ETNIC-3": {
+        "n_common": 397,
+        "ndcg10_full": 50.81,
+        "ndcg10_excl_gt500": 29.05,
+        "ndcg10_excl_gt250": 25.2
+      },
+      "A0 Qwen3 (1024d)": {
+        "n_common": 397,
+        "ndcg10_full": 50.72
+      },
+      "A0 Qwen3 (4096d)": {
+        "n_common": 397,
+        "ndcg10_full": 51.01
+      },
+      "A0 Nemo3 (1024d)": {
+        "n_common": 397,
+        "ndcg10_full": 52.45,
+        "ndcg10_excl_gt500": 29.73,
+        "ndcg10_excl_gt250": 25.74
+      },
+      "A0 Nemo3 (4096d)": {
+        "n_common": 397,
+        "ndcg10_full": 52.21,
+        "ndcg10_excl_gt500": 29.51
+      },
+      "A1 Qwen3-TaxOnly (1024d)": {
+        "n_common": 397,
+        "ndcg10_full": 47.52
+      },
+      "A3 CompanySim-Qwen3 (1024d)": {
+        "n_common": 397,
+        "ndcg10_full": 55.9,
+        "ndcg10_excl_gt500": 33.94
+      },
+      "A3 CompanySim-Qwen3 (4096d)": {
+        "n_common": 397,
+        "ndcg10_full": 56.0
+      },
+      "A5 CompanySim-Nemo3 (512d)": {
+        "n_common": 397,
+        "ndcg10_full": 56.44
+      },
+      "A5 CompanySim-Nemo3 (1024d)": {
+        "n_common": 397,
+        "ndcg10_full": 56.81,
+        "ndcg10_excl_gt500": 34.77,
+        "ndcg10_excl_gt250": 30.4
+      },
+      "A5 CompanySim-Nemo3 (4096d)": {
+        "n_common": 397,
+        "ndcg10_full": 57.03,
+        "ndcg10_excl_gt500": 35.07,
+        "ndcg10_excl_gt250": 30.63
+      }
+    },
+    "paired_tests": {
+      "A5(1024) vs HP ETNIC-3": {
+        "n": 397,
+        "a": 56.81,
+        "b": 50.81,
+        "diff": 6.01,
+        "ci95": [
+          4.78,
+          7.27
+        ],
+        "p_boot_2s": 0.0,
+        "t_stat": 9.55,
+        "p_t": 1.3687146144431903e-19
+      },
+      "A5(1024) vs HP TNIC-3": {
+        "n": 397,
+        "a": 56.81,
+        "b": 48.82,
+        "diff": 7.99,
+        "ci95": [
+          6.56,
+          9.41
+        ],
+        "p_boot_2s": 0.0,
+        "t_stat": 10.9,
+        "p_t": 2.204322842230215e-24
+      },
+      "A5(1024) vs A0 Nemo3 (1024d)": {
+        "n": 397,
+        "a": 56.81,
+        "b": 52.45,
+        "diff": 4.36,
+        "ci95": [
+          3.3,
+          5.46
+        ],
+        "p_boot_2s": 0.0,
+        "t_stat": 7.92,
+        "p_t": 2.380168494722554e-14
+      },
+      "A5(1024) vs SIC-4 + Size": {
+        "n": 397,
+        "a": 56.81,
+        "b": 44.62,
+        "diff": 12.19,
+        "ci95": [
+          10.51,
+          13.89
+        ],
+        "p_boot_2s": 0.0,
+        "t_stat": 13.95,
+        "p_t": 2.9811295197828246e-36
+      },
+      "A5(1024) vs Size-Matched": {
+        "n": 278,
+        "a": 57.83,
+        "b": 46.25,
+        "diff": 11.58,
+        "ci95": [
+          9.81,
+          13.32
+        ],
+        "p_boot_2s": 0.0,
+        "t_stat": 12.54,
+        "p_t": 7.20757700669146e-29
+      }
+    }
+  }
+}

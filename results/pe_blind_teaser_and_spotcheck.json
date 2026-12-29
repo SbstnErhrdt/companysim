@@ -1,0 +1,340 @@
+{
+  "masking_stats": {
+    "ipo_median_subs": 2,
+    "ipo_total_subs": 1973,
+    "dach_median_subs": 3,
+    "dach_total_subs": 226
+  },
+  "ipo_blind_teaser": {
+    "models": {
+      "Base-N": {
+        "ndcg10_all": 16.75,
+        "ndcg10_pe_backed": 17.23,
+        "ndcg10_xsic": 12.45
+      },
+      "CompanySim-N": {
+        "ndcg10_all": 25.79,
+        "ndcg10_pe_backed": 27.12,
+        "ndcg10_xsic": 16.71
+      },
+      "Base-Q": {
+        "ndcg10_all": 16.25,
+        "ndcg10_pe_backed": 17.63,
+        "ndcg10_xsic": 11.17
+      },
+      "TaxOnly-Q": {
+        "ndcg10_all": 16.47,
+        "ndcg10_pe_backed": 18.96,
+        "ndcg10_xsic": 8.99
+      },
+      "CompanySim-Q": {
+        "ndcg10_all": 26.97,
+        "ndcg10_pe_backed": 27.9,
+        "ndcg10_xsic": 17.23
+      }
+    },
+    "sigtests": {
+      "CompanySimN_vs_BaseN_all": {
+        "n": 114,
+        "mean_a": 25.79,
+        "mean_b": 16.75,
+        "delta": 9.04,
+        "ci95": [
+          5.83,
+          12.27
+        ],
+        "t": 5.406,
+        "p": 3.627477947965627e-07
+      },
+      "CompanySimN_vs_BaseN_pe": {
+        "n": 81,
+        "mean_a": 27.12,
+        "mean_b": 17.23,
+        "delta": 9.89,
+        "ci95": [
+          5.68,
+          14.2
+        ],
+        "t": 4.674,
+        "p": 1.1767145914744955e-05
+      },
+      "CompanySimN_vs_TaxOnlyQ_all": {
+        "n": 114,
+        "mean_a": 25.79,
+        "mean_b": 16.47,
+        "delta": 9.32,
+        "ci95": [
+          6.71,
+          12.0
+        ],
+        "t": 6.924,
+        "p": 2.829569608206624e-10
+      },
+      "CompanySimQ_vs_BaseQ_all": {
+        "n": 114,
+        "mean_a": 26.97,
+        "mean_b": 16.25,
+        "delta": 10.72,
+        "ci95": [
+          7.64,
+          14.02
+        ],
+        "t": 6.46,
+        "p": 2.7311734887140313e-09
+      },
+      "TaxOnlyQ_vs_BaseQ_xsic": {
+        "n": 108,
+        "mean_a": 8.99,
+        "mean_b": 11.17,
+        "delta": -2.17,
+        "ci95": [
+          -5.25,
+          0.49
+        ],
+        "t": -1.491,
+        "p": 0.13879197582059413
+      }
+    }
+  },
+  "dach_blind_teaser": {
+    "models": {
+      "Base-N": {
+        "sector_1nn_pct": 58.9,
+        "sector_p5_pct": 62.2
+      },
+      "CompanySim-N": {
+        "sector_1nn_pct": 78.1,
+        "sector_p5_pct": 75.9
+      },
+      "Base-Q": {
+        "sector_1nn_pct": 71.2,
+        "sector_p5_pct": 67.7
+      },
+      "TaxOnly-Q": {
+        "sector_1nn_pct": 71.2,
+        "sector_p5_pct": 69.9
+      },
+      "CompanySim-Q": {
+        "sector_1nn_pct": 67.1,
+        "sector_p5_pct": 71.5
+      }
+    },
+    "sigtests": {
+      "CompanySimN_vs_BaseN_p5": {
+        "n": 73,
+        "mean_a": 75.89,
+        "mean_b": 62.19,
+        "delta": 13.7,
+        "ci95": [
+          7.4,
+          19.73
+        ],
+        "t": 4.326,
+        "p": 4.806090001891296e-05
+      },
+      "CompanySimN_vs_TaxOnlyQ_p5": {
+        "n": 73,
+        "mean_a": 75.89,
+        "mean_b": 69.86,
+        "delta": 6.03,
+        "ci95": [
+          1.1,
+          10.68
+        ],
+        "t": 2.422,
+        "p": 0.01794900636122555
+      }
+    }
+  },
+  "def14a_spotcheck_20": {
+    "n_filings_sampled": 20,
+    "n_filings_fetched": 20,
+    "total_extracted_peers_checked": 297,
+    "total_verbatim_found": 296,
+    "verbatim_rate_pct": 99.66,
+    "details": [
+      {
+        "cik": "0001840856",
+        "ticker": "SOUN",
+        "name": "SOUNDHOUND AI, INC.",
+        "def14a_date": "2026-04-09",
+        "n_peers": 19,
+        "n_verbatim_found": 19,
+        "missing": []
+      },
+      {
+        "cik": "0001834622",
+        "ticker": "HAYW",
+        "name": "Hayward Holdings, Inc.",
+        "def14a_date": "2026-04-02",
+        "n_peers": 15,
+        "n_verbatim_found": 15,
+        "missing": []
+      },
+      {
+        "cik": "0001670076",
+        "ticker": "ULCC",
+        "name": "Frontier Group Holdings, Inc.",
+        "def14a_date": "2026-04-02",
+        "n_peers": 6,
+        "n_verbatim_found": 6,
+        "missing": []
+      },
+      {
+        "cik": "0001831097",
+        "ticker": "AGL",
+        "name": "agilon health, inc.",
+        "def14a_date": "2026-04-22",
+        "n_peers": 16,
+        "n_verbatim_found": 16,
+        "missing": []
+      },
+      {
+        "cik": "0001565687",
+        "ticker": "INTA",
+        "name": "Intapp, Inc.",
+        "def14a_date": "2026-10-06",
+        "n_peers": 21,
+        "n_verbatim_found": 21,
+        "missing": []
+      },
+      {
+        "cik": "0001792781",
+        "ticker": "CURV",
+        "name": "Torrid Holdings Inc.",
+        "def14a_date": "2022-04-21",
+        "n_peers": 19,
+        "n_verbatim_found": 18,
+        "missing": [
+          "Carter’s, Inc."
+        ]
+      },
+      {
+        "cik": "0001843724",
+        "ticker": "LNZA",
+        "name": "LanzaTech Global, Inc.",
+        "def14a_date": "2024-04-29",
+        "n_peers": 18,
+        "n_verbatim_found": 18,
+        "missing": []
+      },
+      {
+        "cik": "0001823529",
+        "ticker": "ACT",
+        "name": "Enact Holdings, Inc.",
+        "def14a_date": "2026-03-25",
+        "n_peers": 14,
+        "n_verbatim_found": 14,
+        "missing": []
+      },
+      {
+        "cik": "0001544522",
+        "ticker": "FRSH",
+        "name": "Freshworks Inc.",
+        "def14a_date": "2026-04-09",
+        "n_peers": 18,
+        "n_verbatim_found": 18,
+        "missing": []
+      },
+      {
+        "cik": "0001482981",
+        "ticker": "COCO",
+        "name": "Vita Coco Company, Inc.",
+        "def14a_date": "2026-04-22",
+        "n_peers": 16,
+        "n_verbatim_found": 16,
+        "missing": []
+      },
+      {
+        "cik": "0001144879",
+        "ticker": "APLD",
+        "name": "Applied Digital Corp.",
+        "def14a_date": "2022-09-27",
+        "n_peers": 22,
+        "n_verbatim_found": 22,
+        "missing": []
+      },
+      {
+        "cik": "0001889539",
+        "ticker": "CRBG",
+        "name": "Corebridge Financial, Inc.",
+        "def14a_date": "2026-08-05",
+        "n_peers": 13,
+        "n_verbatim_found": 13,
+        "missing": []
+      },
+      {
+        "cik": "0001944048",
+        "ticker": "KVUE",
+        "name": "Kenvue Inc.",
+        "def14a_date": "2026-04-08",
+        "n_peers": 17,
+        "n_verbatim_found": 17,
+        "missing": []
+      },
+      {
+        "cik": "0001883313",
+        "ticker": "SVV",
+        "name": "Savers Value Village, Inc.",
+        "def14a_date": "2026-04-27",
+        "n_peers": 14,
+        "n_verbatim_found": 14,
+        "missing": []
+      },
+      {
+        "cik": "0001593275",
+        "ticker": "HG",
+        "name": "Hamilton Insurance Group, Ltd.",
+        "def14a_date": "2026-03-24",
+        "n_peers": 15,
+        "n_verbatim_found": 15,
+        "missing": []
+      },
+      {
+        "cik": "0001991792",
+        "ticker": "CGON",
+        "name": "CG Oncology, Inc.",
+        "def14a_date": "2026-04-24",
+        "n_peers": 7,
+        "n_verbatim_found": 7,
+        "missing": []
+      },
+      {
+        "cik": "0001943896",
+        "ticker": "RBRK",
+        "name": "Rubrik, Inc.",
+        "def14a_date": "2026-04-15",
+        "n_peers": 20,
+        "n_verbatim_found": 20,
+        "missing": []
+      },
+      {
+        "cik": "0001756655",
+        "ticker": "ARDT",
+        "name": "Ardent Health, Inc.",
+        "def14a_date": "2026-04-08",
+        "n_peers": 10,
+        "n_verbatim_found": 10,
+        "missing": []
+      },
+      {
+        "cik": "0002035149",
+        "ticker": "FLOC",
+        "name": "Flowco Holdings Inc.",
+        "def14a_date": "2026-03-27",
+        "n_peers": 13,
+        "n_verbatim_found": 13,
+        "missing": []
+      },
+      {
+        "cik": "0001438472",
+        "ticker": "MIAX",
+        "name": "MIAMI INTERNATIONAL HOLDINGS, INC.",
+        "def14a_date": "2026-04-27",
+        "n_peers": 4,
+        "n_verbatim_found": 4,
+        "missing": []
+      }
+    ]
+  }
+}

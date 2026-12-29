@@ -1,0 +1,1364 @@
+{
+  "return_panels": {
+    "panel_24m_2021_2022": {
+      "N_test_common_support": 292,
+      "T_months": 24,
+      "pairwise_block_bootstraps_10k": {
+        "FF5_pairwise_CompanySimN_vs_ETNIC3": {
+          "N_firms": 292,
+          "T_months": 24,
+          "model_pct": 19.69,
+          "base_pct": 16.85,
+          "delta_pp": 2.85,
+          "ci95_pp": [
+            2.26,
+            3.55
+          ],
+          "n_opposite_draws": 0,
+          "n_draws": 10000,
+          "p_mc": 0.00019998000199980003
+        },
+        "FF5_pairwise_CompanySimN_vs_TNIC3": {
+          "N_firms": 292,
+          "T_months": 24,
+          "model_pct": 19.69,
+          "base_pct": 17.57,
+          "delta_pp": 2.12,
+          "ci95_pp": [
+            1.61,
+            2.86
+          ],
+          "n_opposite_draws": 0,
+          "n_draws": 10000,
+          "p_mc": 0.00019998000199980003
+        },
+        "FF5_pairwise_CompanySimN_vs_OpenAI3L": {
+          "N_firms": 292,
+          "T_months": 24,
+          "model_pct": 19.69,
+          "base_pct": 15.81,
+          "delta_pp": 3.89,
+          "ci95_pp": [
+            3.01,
+            4.85
+          ],
+          "n_opposite_draws": 0,
+          "n_draws": 10000,
+          "p_mc": 0.00019998000199980003
+        },
+        "FF5_pairwise_CompanySimN_vs_BaseN": {
+          "N_firms": 292,
+          "T_months": 24,
+          "model_pct": 19.69,
+          "base_pct": 16.19,
+          "delta_pp": 3.5,
+          "ci95_pp": [
+            2.72,
+            4.35
+          ],
+          "n_opposite_draws": 0,
+          "n_draws": 10000,
+          "p_mc": 0.00019998000199980003
+        },
+        "FF5_pairwise_TaxOnlyQ_vs_BaseQ": {
+          "N_firms": 292,
+          "T_months": 24,
+          "model_pct": 15.09,
+          "base_pct": 17.08,
+          "delta_pp": -1.99,
+          "ci95_pp": [
+            -2.57,
+            -1.28
+          ],
+          "n_opposite_draws": 0,
+          "n_draws": 10000,
+          "p_mc": 0.00019998000199980003
+        },
+        "EW_pairwise_CompanySimN_vs_ETNIC3": {
+          "N_firms": 292,
+          "T_months": 24,
+          "model_pct": 29.36,
+          "base_pct": 25.69,
+          "delta_pp": 3.68,
+          "ci95_pp": [
+            2.93,
+            4.3
+          ],
+          "n_opposite_draws": 0,
+          "n_draws": 10000,
+          "p_mc": 0.00019998000199980003
+        },
+        "EW_pairwise_CompanySimN_vs_OpenAI3L": {
+          "N_firms": 292,
+          "T_months": 24,
+          "model_pct": 29.36,
+          "base_pct": 24.0,
+          "delta_pp": 5.36,
+          "ci95_pp": [
+            4.49,
+            5.92
+          ],
+          "n_opposite_draws": 0,
+          "n_draws": 10000,
+          "p_mc": 0.00019998000199980003
+        }
+      },
+      "portfolio_block_bootstraps_10k": {
+        "FF5_portfolio_CompanySimN_vs_ETNIC3": {
+          "N_firms": 292,
+          "T_months": 24,
+          "model_pct": 34.88,
+          "base_pct": 30.98,
+          "delta_pp": 3.9,
+          "ci95_pp": [
+            2.3,
+            5.43
+          ],
+          "n_opposite_draws": 0,
+          "n_draws": 10000,
+          "p_mc": 0.00019998000199980003
+        },
+        "FF5_portfolio_CompanySimN_vs_OpenAI3L": {
+          "N_firms": 292,
+          "T_months": 24,
+          "model_pct": 34.88,
+          "base_pct": 29.05,
+          "delta_pp": 5.83,
+          "ci95_pp": [
+            4.24,
+            7.65
+          ],
+          "n_opposite_draws": 0,
+          "n_draws": 10000,
+          "p_mc": 0.00019998000199980003
+        }
+      },
+      "fama_macbeth_basic_controls": {
+        "controls": [
+          "SIC4_Size",
+          "log_MCap"
+        ],
+        "specs": {
+          "controls_only": {
+            "months": 24,
+            "mean_n_per_mo": 291.8,
+            "mean_r2_pct": 4.46,
+            "mean_adj_r2_pct": 3.8,
+            "mean_cv5_oos_r2_pct": 2.15,
+            "slopes": {
+              "SIC4_Size": {
+                "beta": 0.3737,
+                "nw_t": 12.33,
+                "p": 1.2858603071208563e-11
+              }
+            }
+          },
+          "controls_plus_ETNIC3": {
+            "months": 24,
+            "mean_n_per_mo": 291.8,
+            "mean_r2_pct": 8.53,
+            "mean_adj_r2_pct": 7.58,
+            "mean_cv5_oos_r2_pct": 5.23,
+            "slopes": {
+              "SIC4_Size": {
+                "beta": 0.1967,
+                "nw_t": 5.82,
+                "p": 6.228951033193653e-06
+              },
+              "ETNIC-3": {
+                "beta": 0.4694,
+                "nw_t": 14.18,
+                "p": 7.380762667708041e-13
+              }
+            }
+          },
+          "controls_plus_OpenAI3L": {
+            "months": 24,
+            "mean_n_per_mo": 291.8,
+            "mean_r2_pct": 8.91,
+            "mean_adj_r2_pct": 7.97,
+            "mean_cv5_oos_r2_pct": 5.5,
+            "slopes": {
+              "SIC4_Size": {
+                "beta": 0.1965,
+                "nw_t": 6.39,
+                "p": 1.5902244463461557e-06
+              },
+              "OpenAI-3-L": {
+                "beta": 0.4717,
+                "nw_t": 15.98,
+                "p": 6.039613253960852e-14
+              }
+            }
+          },
+          "controls_plus_CompanySimN": {
+            "months": 24,
+            "mean_n_per_mo": 291.8,
+            "mean_r2_pct": 9.95,
+            "mean_adj_r2_pct": 9.01,
+            "mean_cv5_oos_r2_pct": 6.53,
+            "slopes": {
+              "SIC4_Size": {
+                "beta": 0.1583,
+                "nw_t": 5.34,
+                "p": 2.033239154242139e-05
+              },
+              "CompanySim-N": {
+                "beta": 0.544,
+                "nw_t": 18.26,
+                "p": 3.552713678800501e-15
+              }
+            }
+          },
+          "joint_ETNIC3_plus_CompanySimN": {
+            "months": 24,
+            "mean_n_per_mo": 291.8,
+            "mean_r2_pct": 11.08,
+            "mean_adj_r2_pct": 9.84,
+            "mean_cv5_oos_r2_pct": 6.73,
+            "slopes": {
+              "SIC4_Size": {
+                "beta": 0.1161,
+                "nw_t": 3.4,
+                "p": 0.0024520105693643934
+              },
+              "ETNIC-3": {
+                "beta": 0.2632,
+                "nw_t": 7.25,
+                "p": 2.207088698469306e-07
+              },
+              "CompanySim-N": {
+                "beta": 0.4059,
+                "nw_t": 11.57,
+                "p": 4.587841218040012e-11
+              }
+            }
+          },
+          "joint_OpenAI3L_plus_CompanySimN": {
+            "months": 24,
+            "mean_n_per_mo": 291.8,
+            "mean_r2_pct": 11.36,
+            "mean_adj_r2_pct": 10.12,
+            "mean_cv5_oos_r2_pct": 7.13,
+            "slopes": {
+              "SIC4_Size": {
+                "beta": 0.1155,
+                "nw_t": 3.78,
+                "p": 0.0009667565282969193
+              },
+              "OpenAI-3-L": {
+                "beta": 0.2698,
+                "nw_t": 8.04,
+                "p": 3.940075710140434e-08
+              },
+              "CompanySim-N": {
+                "beta": 0.3978,
+                "nw_t": 11.67,
+                "p": 3.84836607025818e-11
+              }
+            }
+          }
+        },
+        "tests": {
+          "direct_sub_CompanySimN_vs_ETNIC3_adjR2": {
+            "delta_pp": 1.43,
+            "nw_t": 2.68,
+            "p": 0.013256616712163494,
+            "months_positive": 17,
+            "months": 24
+          },
+          "direct_sub_CompanySimN_vs_ETNIC3_oosR2": {
+            "delta_pp": 1.3,
+            "nw_t": 2.08,
+            "p": 0.04855942196565399,
+            "months_positive": 16,
+            "months": 24
+          },
+          "direct_sub_CompanySimN_vs_OpenAI3L_adjR2": {
+            "delta_pp": 1.05,
+            "nw_t": 2.05,
+            "p": 0.05190373105942947,
+            "months_positive": 14,
+            "months": 24
+          },
+          "direct_sub_CompanySimN_vs_OpenAI3L_oosR2": {
+            "delta_pp": 1.03,
+            "nw_t": 1.78,
+            "p": 0.08775576548220831,
+            "months_positive": 15,
+            "months": 24
+          },
+          "nested_add_CompanySimN_over_ETNIC3_adjR2": {
+            "delta_pp": 2.26,
+            "nw_t": 6.53,
+            "p": 1.1625043134788626e-06,
+            "months_positive": 20,
+            "months": 24
+          },
+          "nested_add_CompanySimN_over_ETNIC3_oosR2": {
+            "delta_pp": 1.5,
+            "nw_t": 3.3,
+            "p": 0.003123956126005467,
+            "months_positive": 18,
+            "months": 24
+          },
+          "nested_add_CompanySimN_over_OpenAI3L_adjR2": {
+            "delta_pp": 2.16,
+            "nw_t": 6.58,
+            "p": 1.032288533986403e-06,
+            "months_positive": 19,
+            "months": 24
+          },
+          "nested_add_CompanySimN_over_OpenAI3L_oosR2": {
+            "delta_pp": 1.63,
+            "nw_t": 4.15,
+            "p": 0.000391044197333823,
+            "months_positive": 16,
+            "months": 24
+          },
+          "joint_slope_diff_CompanySimN_minus_ETNIC3": {
+            "diff": 0.1427,
+            "nw_t": 2.34,
+            "p": 0.028078494917772145
+          },
+          "joint_slope_diff_CompanySimN_minus_OpenAI3L": {
+            "diff": 0.1281,
+            "nw_t": 2.2,
+            "p": 0.03835205711842171
+          }
+        }
+      },
+      "fama_macbeth_full_fundamental_controls": {
+        "controls": [
+          "SIC4_Size",
+          "log_MCap",
+          "OpMargin",
+          "RevGrowth",
+          "Leverage",
+          "log_EV_Sales"
+        ],
+        "specs": {
+          "controls_only": {
+            "months": 24,
+            "mean_n_per_mo": 291.8,
+            "mean_r2_pct": 6.59,
+            "mean_adj_r2_pct": 4.62,
+            "mean_cv5_oos_r2_pct": -0.31,
+            "slopes": {
+              "SIC4_Size": {
+                "beta": 0.3715,
+                "nw_t": 11.91,
+                "p": 2.5733859487786503e-11
+              }
+            }
+          },
+          "controls_plus_ETNIC3": {
+            "months": 24,
+            "mean_n_per_mo": 291.8,
+            "mean_r2_pct": 10.45,
+            "mean_adj_r2_pct": 8.24,
+            "mean_cv5_oos_r2_pct": 2.85,
+            "slopes": {
+              "SIC4_Size": {
+                "beta": 0.2042,
+                "nw_t": 6.29,
+                "p": 2.0455684721643053e-06
+              },
+              "ETNIC-3": {
+                "beta": 0.4617,
+                "nw_t": 12.8,
+                "p": 5.986988682593619e-12
+              }
+            }
+          },
+          "controls_plus_OpenAI3L": {
+            "months": 24,
+            "mean_n_per_mo": 291.8,
+            "mean_r2_pct": 10.78,
+            "mean_adj_r2_pct": 8.58,
+            "mean_cv5_oos_r2_pct": 3.22,
+            "slopes": {
+              "SIC4_Size": {
+                "beta": 0.2016,
+                "nw_t": 6.51,
+                "p": 1.2099635295914624e-06
+              },
+              "OpenAI-3-L": {
+                "beta": 0.4626,
+                "nw_t": 15.23,
+                "p": 1.6564527527407336e-13
+              }
+            }
+          },
+          "controls_plus_CompanySimN": {
+            "months": 24,
+            "mean_n_per_mo": 291.8,
+            "mean_r2_pct": 11.92,
+            "mean_adj_r2_pct": 9.75,
+            "mean_cv5_oos_r2_pct": 4.24,
+            "slopes": {
+              "SIC4_Size": {
+                "beta": 0.1616,
+                "nw_t": 5.38,
+                "p": 1.8267246546965765e-05
+              },
+              "CompanySim-N": {
+                "beta": 0.5438,
+                "nw_t": 17.62,
+                "p": 7.549516567451064e-15
+              }
+            }
+          },
+          "joint_ETNIC3_plus_CompanySimN": {
+            "months": 24,
+            "mean_n_per_mo": 291.8,
+            "mean_r2_pct": 13.0,
+            "mean_adj_r2_pct": 10.54,
+            "mean_cv5_oos_r2_pct": 4.41,
+            "slopes": {
+              "SIC4_Size": {
+                "beta": 0.1224,
+                "nw_t": 3.69,
+                "p": 0.001223364283505779
+              },
+              "ETNIC-3": {
+                "beta": 0.2542,
+                "nw_t": 6.6,
+                "p": 9.846681372494004e-07
+              },
+              "CompanySim-N": {
+                "beta": 0.4116,
+                "nw_t": 11.66,
+                "p": 3.9188652323218776e-11
+              }
+            }
+          },
+          "joint_OpenAI3L_plus_CompanySimN": {
+            "months": 24,
+            "mean_n_per_mo": 291.8,
+            "mean_r2_pct": 13.27,
+            "mean_adj_r2_pct": 10.82,
+            "mean_cv5_oos_r2_pct": 4.88,
+            "slopes": {
+              "SIC4_Size": {
+                "beta": 0.1204,
+                "nw_t": 3.89,
+                "p": 0.0007299730170240437
+              },
+              "OpenAI-3-L": {
+                "beta": 0.2579,
+                "nw_t": 7.85,
+                "p": 5.963396576547098e-08
+              },
+              "CompanySim-N": {
+                "beta": 0.4067,
+                "nw_t": 12.17,
+                "p": 1.6656231949241374e-11
+              }
+            }
+          }
+        },
+        "tests": {
+          "direct_sub_CompanySimN_vs_ETNIC3_adjR2": {
+            "delta_pp": 1.51,
+            "nw_t": 2.87,
+            "p": 0.008604860080965615,
+            "months_positive": 17,
+            "months": 24
+          },
+          "direct_sub_CompanySimN_vs_ETNIC3_oosR2": {
+            "delta_pp": 1.39,
+            "nw_t": 2.46,
+            "p": 0.021777722392754217,
+            "months_positive": 16,
+            "months": 24
+          },
+          "direct_sub_CompanySimN_vs_OpenAI3L_adjR2": {
+            "delta_pp": 1.17,
+            "nw_t": 2.26,
+            "p": 0.03364890225850092,
+            "months_positive": 16,
+            "months": 24
+          },
+          "direct_sub_CompanySimN_vs_OpenAI3L_oosR2": {
+            "delta_pp": 1.02,
+            "nw_t": 1.8,
+            "p": 0.08526757379041361,
+            "months_positive": 12,
+            "months": 24
+          },
+          "nested_add_CompanySimN_over_ETNIC3_adjR2": {
+            "delta_pp": 2.3,
+            "nw_t": 6.72,
+            "p": 7.365818430749016e-07,
+            "months_positive": 19,
+            "months": 24
+          },
+          "nested_add_CompanySimN_over_ETNIC3_oosR2": {
+            "delta_pp": 1.57,
+            "nw_t": 4.08,
+            "p": 0.00046671394556296875,
+            "months_positive": 17,
+            "months": 24
+          },
+          "nested_add_CompanySimN_over_OpenAI3L_adjR2": {
+            "delta_pp": 2.23,
+            "nw_t": 6.56,
+            "p": 1.0800405085831244e-06,
+            "months_positive": 20,
+            "months": 24
+          },
+          "nested_add_CompanySimN_over_OpenAI3L_oosR2": {
+            "delta_pp": 1.66,
+            "nw_t": 4.41,
+            "p": 0.00020059477387923685,
+            "months_positive": 17,
+            "months": 24
+          },
+          "joint_slope_diff_CompanySimN_minus_ETNIC3": {
+            "diff": 0.1574,
+            "nw_t": 2.56,
+            "p": 0.01752995517580369
+          },
+          "joint_slope_diff_CompanySimN_minus_OpenAI3L": {
+            "diff": 0.1487,
+            "nw_t": 2.71,
+            "p": 0.012606888021719831
+          }
+        }
+      }
+    },
+    "panel_60m_2021_2025": {
+      "N_test_common_support": 292,
+      "T_months": 60,
+      "pairwise_block_bootstraps_10k": {
+        "FF5_pairwise_CompanySimN_vs_ETNIC3": {
+          "N_firms": 292,
+          "T_months": 60,
+          "model_pct": 18.85,
+          "base_pct": 16.79,
+          "delta_pp": 2.06,
+          "ci95_pp": [
+            1.52,
+            2.61
+          ],
+          "n_opposite_draws": 0,
+          "n_draws": 10000,
+          "p_mc": 0.00019998000199980003
+        },
+        "FF5_pairwise_CompanySimN_vs_TNIC3": {
+          "N_firms": 292,
+          "T_months": 60,
+          "model_pct": 18.85,
+          "base_pct": 17.73,
+          "delta_pp": 1.11,
+          "ci95_pp": [
+            0.56,
+            1.71
+          ],
+          "n_opposite_draws": 1,
+          "n_draws": 10000,
+          "p_mc": 0.00039996000399960006
+        },
+        "FF5_pairwise_CompanySimN_vs_OpenAI3L": {
+          "N_firms": 292,
+          "T_months": 60,
+          "model_pct": 18.85,
+          "base_pct": 15.47,
+          "delta_pp": 3.38,
+          "ci95_pp": [
+            2.8,
+            3.96
+          ],
+          "n_opposite_draws": 0,
+          "n_draws": 10000,
+          "p_mc": 0.00019998000199980003
+        },
+        "FF5_pairwise_CompanySimN_vs_BaseN": {
+          "N_firms": 292,
+          "T_months": 60,
+          "model_pct": 18.85,
+          "base_pct": 16.15,
+          "delta_pp": 2.69,
+          "ci95_pp": [
+            2.13,
+            3.27
+          ],
+          "n_opposite_draws": 0,
+          "n_draws": 10000,
+          "p_mc": 0.00019998000199980003
+        },
+        "FF5_pairwise_TaxOnlyQ_vs_BaseQ": {
+          "N_firms": 292,
+          "T_months": 60,
+          "model_pct": 15.26,
+          "base_pct": 16.87,
+          "delta_pp": -1.61,
+          "ci95_pp": [
+            -2.01,
+            -1.15
+          ],
+          "n_opposite_draws": 0,
+          "n_draws": 10000,
+          "p_mc": 0.00019998000199980003
+        },
+        "EW_pairwise_CompanySimN_vs_ETNIC3": {
+          "N_firms": 292,
+          "T_months": 60,
+          "model_pct": 25.91,
+          "base_pct": 23.45,
+          "delta_pp": 2.45,
+          "ci95_pp": [
+            1.78,
+            3.15
+          ],
+          "n_opposite_draws": 0,
+          "n_draws": 10000,
+          "p_mc": 0.00019998000199980003
+        },
+        "EW_pairwise_CompanySimN_vs_OpenAI3L": {
+          "N_firms": 292,
+          "T_months": 60,
+          "model_pct": 25.91,
+          "base_pct": 21.47,
+          "delta_pp": 4.44,
+          "ci95_pp": [
+            3.71,
+            5.11
+          ],
+          "n_opposite_draws": 0,
+          "n_draws": 10000,
+          "p_mc": 0.00019998000199980003
+        }
+      },
+      "portfolio_block_bootstraps_10k": {
+        "FF5_portfolio_CompanySimN_vs_ETNIC3": {
+          "N_firms": 292,
+          "T_months": 60,
+          "model_pct": 33.28,
+          "base_pct": 30.08,
+          "delta_pp": 3.21,
+          "ci95_pp": [
+            1.68,
+            4.58
+          ],
+          "n_opposite_draws": 0,
+          "n_draws": 10000,
+          "p_mc": 0.00019998000199980003
+        },
+        "FF5_portfolio_CompanySimN_vs_OpenAI3L": {
+          "N_firms": 292,
+          "T_months": 60,
+          "model_pct": 33.28,
+          "base_pct": 28.21,
+          "delta_pp": 5.07,
+          "ci95_pp": [
+            3.75,
+            6.42
+          ],
+          "n_opposite_draws": 0,
+          "n_draws": 10000,
+          "p_mc": 0.00019998000199980003
+        }
+      },
+      "fama_macbeth_basic_controls": {
+        "controls": [
+          "SIC4_Size",
+          "log_MCap"
+        ],
+        "specs": {
+          "controls_only": {
+            "months": 60,
+            "mean_n_per_mo": 292.0,
+            "mean_r2_pct": 3.87,
+            "mean_adj_r2_pct": 3.2,
+            "mean_cv5_oos_r2_pct": 1.15,
+            "slopes": {
+              "SIC4_Size": {
+                "beta": 0.3201,
+                "nw_t": 13.02,
+                "p": 0.0
+              }
+            }
+          },
+          "controls_plus_ETNIC3": {
+            "months": 60,
+            "mean_n_per_mo": 292.0,
+            "mean_r2_pct": 7.23,
+            "mean_adj_r2_pct": 6.26,
+            "mean_cv5_oos_r2_pct": 3.39,
+            "slopes": {
+              "SIC4_Size": {
+                "beta": 0.183,
+                "nw_t": 9.18,
+                "p": 5.708766792622555e-13
+              },
+              "ETNIC-3": {
+                "beta": 0.4064,
+                "nw_t": 17.54,
+                "p": 0.0
+              }
+            }
+          },
+          "controls_plus_OpenAI3L": {
+            "months": 60,
+            "mean_n_per_mo": 292.0,
+            "mean_r2_pct": 7.42,
+            "mean_adj_r2_pct": 6.46,
+            "mean_cv5_oos_r2_pct": 3.57,
+            "slopes": {
+              "SIC4_Size": {
+                "beta": 0.1893,
+                "nw_t": 9.01,
+                "p": 1.1044498648971057e-12
+              },
+              "OpenAI-3-L": {
+                "beta": 0.4099,
+                "nw_t": 18.38,
+                "p": 0.0
+              }
+            }
+          },
+          "controls_plus_CompanySimN": {
+            "months": 60,
+            "mean_n_per_mo": 292.0,
+            "mean_r2_pct": 8.21,
+            "mean_adj_r2_pct": 7.26,
+            "mean_cv5_oos_r2_pct": 4.31,
+            "slopes": {
+              "SIC4_Size": {
+                "beta": 0.1613,
+                "nw_t": 8.15,
+                "p": 3.1001645695027946e-11
+              },
+              "CompanySim-N": {
+                "beta": 0.4571,
+                "nw_t": 13.53,
+                "p": 0.0
+              }
+            }
+          },
+          "joint_ETNIC3_plus_CompanySimN": {
+            "months": 60,
+            "mean_n_per_mo": 292.0,
+            "mean_r2_pct": 9.46,
+            "mean_adj_r2_pct": 8.2,
+            "mean_cv5_oos_r2_pct": 4.54,
+            "slopes": {
+              "SIC4_Size": {
+                "beta": 0.1233,
+                "nw_t": 6.27,
+                "p": 4.611375148400043e-08
+              },
+              "ETNIC-3": {
+                "beta": 0.2357,
+                "nw_t": 9.48,
+                "p": 1.8607337892717624e-13
+              },
+              "CompanySim-N": {
+                "beta": 0.3403,
+                "nw_t": 9.65,
+                "p": 9.703349235223868e-14
+              }
+            }
+          },
+          "joint_OpenAI3L_plus_CompanySimN": {
+            "months": 60,
+            "mean_n_per_mo": 292.0,
+            "mean_r2_pct": 9.5,
+            "mean_adj_r2_pct": 8.24,
+            "mean_cv5_oos_r2_pct": 4.73,
+            "slopes": {
+              "SIC4_Size": {
+                "beta": 0.1267,
+                "nw_t": 6.22,
+                "p": 5.596274199604068e-08
+              },
+              "OpenAI-3-L": {
+                "beta": 0.2463,
+                "nw_t": 13.08,
+                "p": 0.0
+              },
+              "CompanySim-N": {
+                "beta": 0.3337,
+                "nw_t": 10.01,
+                "p": 2.4646951146678475e-14
+              }
+            }
+          }
+        },
+        "tests": {
+          "direct_sub_CompanySimN_vs_ETNIC3_adjR2": {
+            "delta_pp": 1.0,
+            "nw_t": 2.57,
+            "p": 0.012644786139534903,
+            "months_positive": 35,
+            "months": 60
+          },
+          "direct_sub_CompanySimN_vs_ETNIC3_oosR2": {
+            "delta_pp": 0.92,
+            "nw_t": 2.01,
+            "p": 0.0490932679013818,
+            "months_positive": 35,
+            "months": 60
+          },
+          "direct_sub_CompanySimN_vs_OpenAI3L_adjR2": {
+            "delta_pp": 0.8,
+            "nw_t": 2.45,
+            "p": 0.017256562499675665,
+            "months_positive": 36,
+            "months": 60
+          },
+          "direct_sub_CompanySimN_vs_OpenAI3L_oosR2": {
+            "delta_pp": 0.75,
+            "nw_t": 1.78,
+            "p": 0.08081468264828695,
+            "months_positive": 36,
+            "months": 60
+          },
+          "nested_add_CompanySimN_over_ETNIC3_adjR2": {
+            "delta_pp": 1.94,
+            "nw_t": 6.81,
+            "p": 5.605858222068605e-09,
+            "months_positive": 44,
+            "months": 60
+          },
+          "nested_add_CompanySimN_over_ETNIC3_oosR2": {
+            "delta_pp": 1.15,
+            "nw_t": 3.47,
+            "p": 0.0009850728984277524,
+            "months_positive": 36,
+            "months": 60
+          },
+          "nested_add_CompanySimN_over_OpenAI3L_adjR2": {
+            "delta_pp": 1.78,
+            "nw_t": 7.45,
+            "p": 4.700047018246778e-10,
+            "months_positive": 43,
+            "months": 60
+          },
+          "nested_add_CompanySimN_over_OpenAI3L_oosR2": {
+            "delta_pp": 1.16,
+            "nw_t": 3.66,
+            "p": 0.0005333681843631144,
+            "months_positive": 37,
+            "months": 60
+          },
+          "joint_slope_diff_CompanySimN_minus_ETNIC3": {
+            "diff": 0.1046,
+            "nw_t": 2.02,
+            "p": 0.04792870014605133
+          },
+          "joint_slope_diff_CompanySimN_minus_OpenAI3L": {
+            "diff": 0.0874,
+            "nw_t": 1.99,
+            "p": 0.050740344975391594
+          }
+        }
+      },
+      "fama_macbeth_full_fundamental_controls": {
+        "controls": [
+          "SIC4_Size",
+          "log_MCap",
+          "OpMargin",
+          "RevGrowth",
+          "Leverage",
+          "log_EV_Sales"
+        ],
+        "specs": {
+          "controls_only": {
+            "months": 60,
+            "mean_n_per_mo": 292.0,
+            "mean_r2_pct": 6.56,
+            "mean_adj_r2_pct": 4.59,
+            "mean_cv5_oos_r2_pct": -0.57,
+            "slopes": {
+              "SIC4_Size": {
+                "beta": 0.3013,
+                "nw_t": 11.85,
+                "p": 0.0
+              }
+            }
+          },
+          "controls_plus_ETNIC3": {
+            "months": 60,
+            "mean_n_per_mo": 292.0,
+            "mean_r2_pct": 9.51,
+            "mean_adj_r2_pct": 7.28,
+            "mean_cv5_oos_r2_pct": 1.42,
+            "slopes": {
+              "SIC4_Size": {
+                "beta": 0.1768,
+                "nw_t": 8.58,
+                "p": 5.700551142240329e-12
+              },
+              "ETNIC-3": {
+                "beta": 0.3869,
+                "nw_t": 15.72,
+                "p": 0.0
+              }
+            }
+          },
+          "controls_plus_OpenAI3L": {
+            "months": 60,
+            "mean_n_per_mo": 292.0,
+            "mean_r2_pct": 9.77,
+            "mean_adj_r2_pct": 7.54,
+            "mean_cv5_oos_r2_pct": 1.76,
+            "slopes": {
+              "SIC4_Size": {
+                "beta": 0.1802,
+                "nw_t": 8.58,
+                "p": 5.870637309612903e-12
+              },
+              "OpenAI-3-L": {
+                "beta": 0.3928,
+                "nw_t": 17.32,
+                "p": 0.0
+              }
+            }
+          },
+          "controls_plus_CompanySimN": {
+            "months": 60,
+            "mean_n_per_mo": 292.0,
+            "mean_r2_pct": 10.65,
+            "mean_adj_r2_pct": 8.45,
+            "mean_cv5_oos_r2_pct": 2.53,
+            "slopes": {
+              "SIC4_Size": {
+                "beta": 0.1505,
+                "nw_t": 7.76,
+                "p": 1.3751155769625711e-10
+              },
+              "CompanySim-N": {
+                "beta": 0.4454,
+                "nw_t": 12.85,
+                "p": 0.0
+              }
+            }
+          },
+          "joint_ETNIC3_plus_CompanySimN": {
+            "months": 60,
+            "mean_n_per_mo": 292.0,
+            "mean_r2_pct": 11.71,
+            "mean_adj_r2_pct": 9.22,
+            "mean_cv5_oos_r2_pct": 2.58,
+            "slopes": {
+              "SIC4_Size": {
+                "beta": 0.1169,
+                "nw_t": 5.94,
+                "p": 1.6427183613387797e-07
+              },
+              "ETNIC-3": {
+                "beta": 0.2163,
+                "nw_t": 8.69,
+                "p": 3.8264946766730645e-12
+              },
+              "CompanySim-N": {
+                "beta": 0.3402,
+                "nw_t": 9.69,
+                "p": 8.149037000748649e-14
+              }
+            }
+          },
+          "joint_OpenAI3L_plus_CompanySimN": {
+            "months": 60,
+            "mean_n_per_mo": 292.0,
+            "mean_r2_pct": 11.83,
+            "mean_adj_r2_pct": 9.34,
+            "mean_cv5_oos_r2_pct": 2.86,
+            "slopes": {
+              "SIC4_Size": {
+                "beta": 0.1187,
+                "nw_t": 5.92,
+                "p": 1.732788696973131e-07
+              },
+              "OpenAI-3-L": {
+                "beta": 0.2303,
+                "nw_t": 11.91,
+                "p": 0.0
+              },
+              "CompanySim-N": {
+                "beta": 0.3327,
+                "nw_t": 9.72,
+                "p": 7.260858581048524e-14
+              }
+            }
+          }
+        },
+        "tests": {
+          "direct_sub_CompanySimN_vs_ETNIC3_adjR2": {
+            "delta_pp": 1.16,
+            "nw_t": 3.21,
+            "p": 0.0021688723797068654,
+            "months_positive": 35,
+            "months": 60
+          },
+          "direct_sub_CompanySimN_vs_ETNIC3_oosR2": {
+            "delta_pp": 1.11,
+            "nw_t": 2.47,
+            "p": 0.016472635241588707,
+            "months_positive": 34,
+            "months": 60
+          },
+          "direct_sub_CompanySimN_vs_OpenAI3L_adjR2": {
+            "delta_pp": 0.9,
+            "nw_t": 2.88,
+            "p": 0.005547711635635499,
+            "months_positive": 37,
+            "months": 60
+          },
+          "direct_sub_CompanySimN_vs_OpenAI3L_oosR2": {
+            "delta_pp": 0.77,
+            "nw_t": 1.86,
+            "p": 0.06718744493051432,
+            "months_positive": 32,
+            "months": 60
+          },
+          "nested_add_CompanySimN_over_ETNIC3_adjR2": {
+            "delta_pp": 1.93,
+            "nw_t": 6.87,
+            "p": 4.483551307998823e-09,
+            "months_positive": 41,
+            "months": 60
+          },
+          "nested_add_CompanySimN_over_ETNIC3_oosR2": {
+            "delta_pp": 1.16,
+            "nw_t": 3.55,
+            "p": 0.0007610175200927216,
+            "months_positive": 36,
+            "months": 60
+          },
+          "nested_add_CompanySimN_over_OpenAI3L_adjR2": {
+            "delta_pp": 1.79,
+            "nw_t": 7.74,
+            "p": 1.4898948741404183e-10,
+            "months_positive": 43,
+            "months": 60
+          },
+          "nested_add_CompanySimN_over_OpenAI3L_oosR2": {
+            "delta_pp": 1.1,
+            "nw_t": 3.59,
+            "p": 0.0006661643067020773,
+            "months_positive": 34,
+            "months": 60
+          },
+          "joint_slope_diff_CompanySimN_minus_ETNIC3": {
+            "diff": 0.1239,
+            "nw_t": 2.48,
+            "p": 0.015857417159647946
+          },
+          "joint_slope_diff_CompanySimN_minus_OpenAI3L": {
+            "diff": 0.1024,
+            "nw_t": 2.3,
+            "p": 0.02479165790689919
+          }
+        }
+      }
+    }
+  },
+  "text_plus_fundamentals_valuation": {
+    "EV_Sales": {
+      "N_train": 1985,
+      "N_test_common_support": 227,
+      "models": {
+        "pure_ETNIC3_median": {
+          "r2_oos_pct": 42.71,
+          "mdape_pct": 58.17
+        },
+        "pure_CompanySimN_median": {
+          "r2_oos_pct": 53.63,
+          "mdape_pct": 54.73
+        },
+        "Fundamentals_only": {
+          "r2_oos_pct": 48.79,
+          "mdape_pct": 63.34
+        },
+        "Fundamentals_plus_ETNIC3": {
+          "r2_oos_pct": 54.27,
+          "mdape_pct": 57.78
+        },
+        "Fundamentals_plus_OpenAI3L": {
+          "r2_oos_pct": 53.71,
+          "mdape_pct": 58.81
+        },
+        "Fundamentals_plus_CompanySimN": {
+          "r2_oos_pct": 58.9,
+          "mdape_pct": 53.47
+        },
+        "Fundamentals_plus_ETNIC3_plus_CompanySimN": {
+          "r2_oos_pct": 58.85,
+          "mdape_pct": 55.33
+        }
+      },
+      "boot_contrasts_10k": {
+        "Fund+CSimN_vs_FundOnly": {
+          "r2_delta_pp": 10.11,
+          "r2_ci95": [
+            5.16,
+            15.0
+          ],
+          "r2_p": 0.00019998000199980003,
+          "mdape_delta_pp": -9.86,
+          "mdape_ci95": [
+            -15.19,
+            -3.55
+          ],
+          "mdape_p": 0.004199580041995801
+        },
+        "Fund+CSimN_vs_Fund+ETNIC3": {
+          "r2_delta_pp": 4.63,
+          "r2_ci95": [
+            0.62,
+            8.66
+          ],
+          "r2_p": 0.025197480251974803,
+          "mdape_delta_pp": -4.3,
+          "mdape_ci95": [
+            -11.99,
+            1.83
+          ],
+          "mdape_p": 0.18498150184981502
+        },
+        "Fund+CSimN_vs_Fund+OpenAI3L": {
+          "r2_delta_pp": 5.19,
+          "r2_ci95": [
+            1.4,
+            9.17
+          ],
+          "r2_p": 0.006999300069993001,
+          "mdape_delta_pp": -5.34,
+          "mdape_ci95": [
+            -11.49,
+            1.07
+          ],
+          "mdape_p": 0.0999900009999
+        },
+        "Fund+ETNIC+CSimN_vs_Fund+ETNIC": {
+          "r2_delta_pp": 4.58,
+          "r2_ci95": [
+            1.24,
+            7.89
+          ],
+          "r2_p": 0.010198980101989802,
+          "mdape_delta_pp": -2.45,
+          "mdape_ci95": [
+            -10.32,
+            2.68
+          ],
+          "mdape_p": 0.3261673832616738
+        }
+      }
+    },
+    "PB": {
+      "N_train": 2072,
+      "N_test_common_support": 251,
+      "models": {
+        "pure_ETNIC3_median": {
+          "r2_oos_pct": 40.31,
+          "mdape_pct": 51.67
+        },
+        "pure_CompanySimN_median": {
+          "r2_oos_pct": 43.45,
+          "mdape_pct": 47.42
+        },
+        "Fundamentals_only": {
+          "r2_oos_pct": 47.8,
+          "mdape_pct": 52.58
+        },
+        "Fundamentals_plus_ETNIC3": {
+          "r2_oos_pct": 52.16,
+          "mdape_pct": 52.62
+        },
+        "Fundamentals_plus_OpenAI3L": {
+          "r2_oos_pct": 51.36,
+          "mdape_pct": 50.08
+        },
+        "Fundamentals_plus_CompanySimN": {
+          "r2_oos_pct": 52.19,
+          "mdape_pct": 48.83
+        },
+        "Fundamentals_plus_ETNIC3_plus_CompanySimN": {
+          "r2_oos_pct": 53.27,
+          "mdape_pct": 49.54
+        }
+      },
+      "boot_contrasts_10k": {
+        "Fund+CSimN_vs_FundOnly": {
+          "r2_delta_pp": 4.39,
+          "r2_ci95": [
+            0.96,
+            7.96
+          ],
+          "r2_p": 0.012798720127987202,
+          "mdape_delta_pp": -3.74,
+          "mdape_ci95": [
+            -7.89,
+            1.79
+          ],
+          "mdape_p": 0.21937806219378062
+        },
+        "Fund+CSimN_vs_Fund+ETNIC3": {
+          "r2_delta_pp": 0.03,
+          "r2_ci95": [
+            -2.42,
+            2.58
+          ],
+          "r2_p": 0.9725027497250275,
+          "mdape_delta_pp": -3.78,
+          "mdape_ci95": [
+            -8.45,
+            1.12
+          ],
+          "mdape_p": 0.1381861813818618
+        },
+        "Fund+CSimN_vs_Fund+OpenAI3L": {
+          "r2_delta_pp": 0.83,
+          "r2_ci95": [
+            -1.67,
+            3.44
+          ],
+          "r2_p": 0.5295470452954705,
+          "mdape_delta_pp": -1.25,
+          "mdape_ci95": [
+            -6.37,
+            3.51
+          ],
+          "mdape_p": 0.5363463653634637
+        },
+        "Fund+ETNIC+CSimN_vs_Fund+ETNIC": {
+          "r2_delta_pp": 1.11,
+          "r2_ci95": [
+            -0.57,
+            2.84
+          ],
+          "r2_p": 0.20277972202779723,
+          "mdape_delta_pp": -3.07,
+          "mdape_ci95": [
+            -5.86,
+            2.82
+          ],
+          "mdape_p": 0.39436056394360564
+        }
+      }
+    }
+  },
+  "form13f_manager_cluster_bootstrap": {
+    "full_all_managers": {
+      "N_firms": 398,
+      "M_manager_quarters": 10924,
+      "means": {
+        "CompanySim-N": 56.74,
+        "ETNIC-3": 50.74,
+        "OpenAI-3-L": 49.64,
+        "Base-N": 52.38
+      },
+      "manager_cluster_vs_ETNIC3": {
+        "obs_delta_pp": 5.99,
+        "cluster_se": 0.168,
+        "cluster_z": 35.69,
+        "ci95_pp": [
+          5.47,
+          6.13
+        ],
+        "n_opposite_draws": 0,
+        "n_draws": 500,
+        "p_mc": 0.003992015968063872
+      },
+      "manager_cluster_vs_OpenAI3L": {
+        "obs_delta_pp": 7.1,
+        "cluster_se": 0.19,
+        "cluster_z": 37.37,
+        "ci95_pp": [
+          6.54,
+          7.27
+        ],
+        "n_opposite_draws": 0,
+        "n_draws": 500,
+        "p_mc": 0.003992015968063872
+      },
+      "twoway_firm_x_mgr_vs_ETNIC3": {
+        "obs_delta_pp": 5.99,
+        "cluster_se": 0.625,
+        "cluster_z": 9.59,
+        "ci95_pp": [
+          4.67,
+          7.13
+        ],
+        "n_opposite_draws": 0,
+        "n_draws": 500,
+        "p_mc": 0.003992015968063872
+      },
+      "twoway_firm_x_mgr_vs_OpenAI3L": {
+        "obs_delta_pp": 7.1,
+        "cluster_se": 0.632,
+        "cluster_z": 11.24,
+        "ci95_pp": [
+          5.73,
+          8.22
+        ],
+        "n_opposite_draws": 0,
+        "n_draws": 500,
+        "p_mc": 0.003992015968063872
+      }
+    },
+    "breadth_le_250": {
+      "N_firms": 398,
+      "M_manager_quarters": 9429,
+      "means": {
+        "CompanySim-N": 30.34,
+        "ETNIC-3": 25.16,
+        "OpenAI-3-L": 23.36,
+        "Base-N": 25.68
+      },
+      "manager_cluster_vs_ETNIC3": {
+        "obs_delta_pp": 5.18,
+        "cluster_se": 0.253,
+        "cluster_z": 20.44,
+        "ci95_pp": [
+          4.26,
+          5.26
+        ],
+        "n_opposite_draws": 0,
+        "n_draws": 500,
+        "p_mc": 0.003992015968063872
+      },
+      "manager_cluster_vs_OpenAI3L": {
+        "obs_delta_pp": 6.97,
+        "cluster_se": 0.243,
+        "cluster_z": 28.7,
+        "ci95_pp": [
+          5.94,
+          6.89
+        ],
+        "n_opposite_draws": 0,
+        "n_draws": 500,
+        "p_mc": 0.003992015968063872
+      },
+      "twoway_firm_x_mgr_vs_ETNIC3": {
+        "obs_delta_pp": 5.18,
+        "cluster_se": 0.682,
+        "cluster_z": 7.59,
+        "ci95_pp": [
+          3.48,
+          6.09
+        ],
+        "n_opposite_draws": 0,
+        "n_draws": 500,
+        "p_mc": 0.003992015968063872
+      },
+      "twoway_firm_x_mgr_vs_OpenAI3L": {
+        "obs_delta_pp": 6.97,
+        "cluster_se": 0.712,
+        "cluster_z": 9.79,
+        "ci95_pp": [
+          4.96,
+          7.75
+        ],
+        "n_opposite_draws": 0,
+        "n_draws": 500,
+        "p_mc": 0.003992015968063872
+      }
+    }
+  }
+}

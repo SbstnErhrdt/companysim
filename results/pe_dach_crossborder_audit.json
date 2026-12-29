@@ -1,0 +1,7239 @@
+{
+  "n_total": 77,
+  "n_dbag": 35,
+  "n_indus": 42,
+  "overlap_audit": {
+    "hr_name_hits": 3,
+    "wikidata_de_name_hits": 0,
+    "sec_2020_hits": 0
+  },
+  "models": {
+    "bge-m3": {
+      "sector_1nn_pct": 61.6,
+      "sector_p5_pct": 63.0,
+      "sector_p10_pct": 61.0,
+      "intra_peer_ff5_corr_pct": 2.62,
+      "ev_sales_log_iqr_median": 1.365,
+      "ev_sales_log_iqr_mean": 1.458,
+      "op_margin_iqr_median_pp": 11.6,
+      "top1_cos_mean": 0.579,
+      "n_sector_scorable": 73,
+      "n_ff5_valid": 77
+    },
+    "Base-Q (1024d)": {
+      "sector_1nn_pct": 69.9,
+      "sector_p5_pct": 69.0,
+      "sector_p10_pct": 64.8,
+      "intra_peer_ff5_corr_pct": 7.65,
+      "ev_sales_log_iqr_median": 1.06,
+      "ev_sales_log_iqr_mean": 1.217,
+      "op_margin_iqr_median_pp": 10.0,
+      "top1_cos_mean": 0.445,
+      "n_sector_scorable": 73,
+      "n_ff5_valid": 77
+    },
+    "TaxOnly-Q (1024d)": {
+      "sector_1nn_pct": 71.2,
+      "sector_p5_pct": 69.3,
+      "sector_p10_pct": 69.5,
+      "intra_peer_ff5_corr_pct": 4.85,
+      "ev_sales_log_iqr_median": 1.15,
+      "ev_sales_log_iqr_mean": 1.287,
+      "op_margin_iqr_median_pp": 13.0,
+      "top1_cos_mean": 0.528,
+      "n_sector_scorable": 73,
+      "n_ff5_valid": 77
+    },
+    "CompanySim-Q (1024d)": {
+      "sector_1nn_pct": 69.9,
+      "sector_p5_pct": 71.8,
+      "sector_p10_pct": 72.2,
+      "intra_peer_ff5_corr_pct": 5.7,
+      "ev_sales_log_iqr_median": 0.987,
+      "ev_sales_log_iqr_mean": 1.068,
+      "op_margin_iqr_median_pp": 10.6,
+      "top1_cos_mean": 0.589,
+      "n_sector_scorable": 73,
+      "n_ff5_valid": 77
+    },
+    "Base-N (1024d)": {
+      "sector_1nn_pct": 65.8,
+      "sector_p5_pct": 61.6,
+      "sector_p10_pct": 60.7,
+      "intra_peer_ff5_corr_pct": 5.89,
+      "ev_sales_log_iqr_median": 1.11,
+      "ev_sales_log_iqr_mean": 1.203,
+      "op_margin_iqr_median_pp": 8.9,
+      "top1_cos_mean": 0.446,
+      "n_sector_scorable": 73,
+      "n_ff5_valid": 77
+    },
+    "CompanySim-N (512d)": {
+      "sector_1nn_pct": 79.5,
+      "sector_p5_pct": 74.2,
+      "sector_p10_pct": 74.1,
+      "intra_peer_ff5_corr_pct": 7.32,
+      "ev_sales_log_iqr_median": 0.859,
+      "ev_sales_log_iqr_mean": 0.963,
+      "op_margin_iqr_median_pp": 13.8,
+      "top1_cos_mean": 0.484,
+      "n_sector_scorable": 73,
+      "n_ff5_valid": 74
+    },
+    "CompanySim-N (1024d)": {
+      "sector_1nn_pct": 78.1,
+      "sector_p5_pct": 75.9,
+      "sector_p10_pct": 75.8,
+      "intra_peer_ff5_corr_pct": 7.76,
+      "ev_sales_log_iqr_median": 0.922,
+      "ev_sales_log_iqr_mean": 1.018,
+      "op_margin_iqr_median_pp": 12.6,
+      "top1_cos_mean": 0.474,
+      "n_sector_scorable": 73,
+      "n_ff5_valid": 76
+    },
+    "CompanySim-N (4096d)": {
+      "sector_1nn_pct": 84.9,
+      "sector_p5_pct": 75.9,
+      "sector_p10_pct": 74.0,
+      "intra_peer_ff5_corr_pct": 6.46,
+      "ev_sales_log_iqr_median": 0.912,
+      "ev_sales_log_iqr_mean": 1.063,
+      "op_margin_iqr_median_pp": 12.2,
+      "top1_cos_mean": 0.446,
+      "n_sector_scorable": 73,
+      "n_ff5_valid": 76
+    }
+  },
+  "sigtests": {
+    "CompanySimN_vs_BaseN_p5": {
+      "n": 73,
+      "mean_a": 75.89,
+      "mean_b": 61.64,
+      "delta": 14.25,
+      "ci95": [
+        8.22,
+        20.27
+      ],
+      "t": 4.657,
+      "p": 1.4282777501895565e-05
+    },
+    "CompanySimN_vs_BaseN_p10": {
+      "n": 73,
+      "mean_a": 75.75,
+      "mean_b": 60.68,
+      "delta": 15.07,
+      "ci95": [
+        10.41,
+        19.73
+      ],
+      "t": 6.326,
+      "p": 1.885227548647851e-08
+    },
+    "CompanySimN_vs_BaseN_ff5": {
+      "n": 76,
+      "mean_a": 7.76,
+      "mean_b": 5.95,
+      "delta": 1.81,
+      "ci95": [
+        -0.81,
+        4.42
+      ],
+      "t": 1.356,
+      "p": 0.1793240593167602
+    },
+    "CompanySimN_vs_TaxOnlyQ_p5": {
+      "n": 73,
+      "mean_a": 75.89,
+      "mean_b": 69.32,
+      "delta": 6.58,
+      "ci95": [
+        1.92,
+        11.23
+      ],
+      "t": 2.697,
+      "p": 0.008710128769304623
+    },
+    "CompanySimN_vs_TaxOnlyQ_ff5": {
+      "n": 76,
+      "mean_a": 7.76,
+      "mean_b": 4.86,
+      "delta": 2.9,
+      "ci95": [
+        0.78,
+        5.06
+      ],
+      "t": 2.624,
+      "p": 0.010537640640985484
+    },
+    "TaxOnlyQ_vs_BaseQ_p5": {
+      "n": 73,
+      "mean_a": 69.32,
+      "mean_b": 69.04,
+      "delta": 0.27,
+      "ci95": [
+        -4.93,
+        5.48
+      ],
+      "t": 0.102,
+      "p": 0.9191192797388017
+    },
+    "TaxOnlyQ_vs_BaseQ_ff5": {
+      "n": 77,
+      "mean_a": 4.85,
+      "mean_b": 7.65,
+      "delta": -2.8,
+      "ci95": [
+        -4.58,
+        -1.09
+      ],
+      "t": -3.186,
+      "p": 0.0020921674005292454
+    },
+    "CompanySimQ_vs_BaseQ_ff5": {
+      "n": 77,
+      "mean_a": 5.7,
+      "mean_b": 7.65,
+      "delta": -1.95,
+      "ci95": [
+        -3.92,
+        0.0
+      ],
+      "t": -1.989,
+      "p": 0.050299924857765646
+    },
+    "CompanySimN_vs_bge_ff5": {
+      "n": 76,
+      "mean_a": 7.76,
+      "mean_b": 2.55,
+      "delta": 5.21,
+      "ci95": [
+        2.83,
+        7.68
+      ],
+      "t": 4.166,
+      "p": 8.208214601458079e-05
+    },
+    "CompanySimN_vs_BaseN_ev_iqr": {
+      "n": 76,
+      "mean_a": 1.02,
+      "mean_b": 1.18,
+      "delta": -0.16,
+      "ci95": [
+        -0.29,
+        -0.04
+      ],
+      "t": -2.464,
+      "p": 0.01604659725558121
+    }
+  },
+  "cases": [
+    {
+      "pe_house": "DBAG",
+      "name": "Cartonplast",
+      "pe_sector": "Business Services",
+      "desc_de": "Pool-System für wiederverwendbare Kunststoff-Zwischenlagen Cartonplast vermietet in erster Linie wieder verwendbare und recycelbare Kunststoff-Zwischenlagen, die beim Transport von Flaschen oder Behältern aus Glas für Getränke und sonstige Nahrungsmittel genut",
+      "implied_ev_sales_median_csn": 1.47,
+      "intra_ff5_csn_pct": -5.0,
+      "CompanySim-N_top5": [
+        {
+          "name": "Ranpak Holdings Corp.",
+          "ticker": "PACK",
+          "sic4": "2670",
+          "cos": 0.465,
+          "ev_sales": 4.48
+        },
+        {
+          "name": "GREYSTONE LOGISTICS, INC.",
+          "ticker": "GLGI",
+          "sic4": "3559",
+          "cos": 0.455,
+          "ev_sales": 0.58
+        },
+        {
+          "name": "Veritiv Corp",
+          "ticker": "",
+          "sic4": "5110",
+          "cos": 0.435,
+          "ev_sales": null
+        },
+        {
+          "name": "Pactiv Evergreen Inc.",
+          "ticker": "",
+          "sic4": "2673",
+          "cos": 0.413,
+          "ev_sales": null
+        },
+        {
+          "name": "Cryoport, Inc.",
+          "ticker": "CYRX",
+          "sic4": "2834",
+          "cos": 0.413,
+          "ev_sales": 20.52
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "Ranpak Holdings Corp.",
+          "ticker": "PACK",
+          "sic4": "2670",
+          "cos": 0.497,
+          "ev_sales": 4.48
+        },
+        {
+          "name": "BERRY GLOBAL GROUP, INC.",
+          "ticker": "",
+          "sic4": "3089",
+          "cos": 0.465,
+          "ev_sales": null
+        },
+        {
+          "name": "CIMG Inc.",
+          "ticker": "CIMG",
+          "sic4": "5900",
+          "cos": 0.441,
+          "ev_sales": null
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "Ranpak Holdings Corp.",
+          "ticker": "PACK",
+          "sic4": "2670",
+          "cos": 0.54,
+          "ev_sales": 4.48
+        },
+        {
+          "name": "GREYSTONE LOGISTICS, INC.",
+          "ticker": "GLGI",
+          "sic4": "3559",
+          "cos": 0.512,
+          "ev_sales": 0.58
+        },
+        {
+          "name": "Daseke, Inc.",
+          "ticker": "",
+          "sic4": "4700",
+          "cos": 0.503,
+          "ev_sales": null
+        }
+      ]
+    },
+    {
+      "pe_house": "DBAG",
+      "name": "Cloudflight",
+      "pe_sector": "IT-Services und Software",
+      "desc_de": "Maßgeschneiderte Dienstleistungen für cloud-first, digitale Produktentwicklung und digitale Transformation Cloudflight ist einer der führenden Full-Service-Provider für industrielle digitale Transformation in Europa. Mit mehr als 1.000 qualifizierten Mitarbeit",
+      "implied_ev_sales_median_csn": 12.41,
+      "intra_ff5_csn_pct": 20.0,
+      "CompanySim-N_top5": [
+        {
+          "name": "BENTLEY SYSTEMS INC",
+          "ticker": "BSY",
+          "sic4": "7372",
+          "cos": 0.519,
+          "ev_sales": 15.28
+        },
+        {
+          "name": "GRID DYNAMICS HOLDINGS, INC.",
+          "ticker": "GDYN",
+          "sic4": "7372",
+          "cos": 0.517,
+          "ev_sales": 4.75
+        },
+        {
+          "name": "Dynatrace, Inc.",
+          "ticker": "DT",
+          "sic4": "7372",
+          "cos": 0.514,
+          "ev_sales": 22.81
+        },
+        {
+          "name": "Altair Engineering Inc.",
+          "ticker": "",
+          "sic4": "7372",
+          "cos": 0.513,
+          "ev_sales": null
+        },
+        {
+          "name": "Anaplan, Inc.",
+          "ticker": "",
+          "sic4": "7372",
+          "cos": 0.504,
+          "ev_sales": null
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "EPAM Systems, Inc.",
+          "ticker": "EPAM",
+          "sic4": "7371",
+          "cos": 0.527,
+          "ev_sales": 6.96
+        },
+        {
+          "name": "Rackspace Technology, Inc.",
+          "ticker": "RXT",
+          "sic4": "7370",
+          "cos": 0.526,
+          "ev_sales": 2.61
+        },
+        {
+          "name": "Genpact LTD",
+          "ticker": "G",
+          "sic4": "8742",
+          "cos": 0.518,
+          "ev_sales": 2.29
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "LOGIQ, INC.",
+          "ticker": "",
+          "sic4": "7389",
+          "cos": 0.528,
+          "ev_sales": 43.04
+        },
+        {
+          "name": "QXO, Inc.",
+          "ticker": "QXO,QXO-PB",
+          "sic4": "5030",
+          "cos": 0.523,
+          "ev_sales": 2.35
+        },
+        {
+          "name": "GRID DYNAMICS HOLDINGS, INC.",
+          "ticker": "GDYN",
+          "sic4": "7372",
+          "cos": 0.517,
+          "ev_sales": 4.75
+        }
+      ]
+    },
+    {
+      "pe_house": "DBAG",
+      "name": "congatec",
+      "pe_sector": "Industrie und IndustryTech",
+      "desc_de": "Computermodule congatec ist ein stark wachsendes Technologieunternehmen im Bereich Embedded-Computing mit Fokus auf leistungsstarken sogenannten Computer-on-Modules (CoM) und industriellen Single-Board-Computern (SBC). congatec konzentriert sich auf das Hardwa",
+      "implied_ev_sales_median_csn": 5.18,
+      "intra_ff5_csn_pct": 14.3,
+      "CompanySim-N_top5": [
+        {
+          "name": "ONE STOP SYSTEMS, INC.",
+          "ticker": "OSS",
+          "sic4": "3571",
+          "cos": 0.559,
+          "ev_sales": 1.19
+        },
+        {
+          "name": "NATIONAL INSTRUMENTS CORP",
+          "ticker": "",
+          "sic4": "7372",
+          "cos": 0.517,
+          "ev_sales": null
+        },
+        {
+          "name": "PERCEPTRON INC/MI",
+          "ticker": "",
+          "sic4": "3827",
+          "cos": 0.503,
+          "ev_sales": null
+        },
+        {
+          "name": "VICOR CORP",
+          "ticker": "VICR",
+          "sic4": "3679",
+          "cos": 0.502,
+          "ev_sales": 13.1
+        },
+        {
+          "name": "COGNEX CORP",
+          "ticker": "CGNX",
+          "sic4": "3823",
+          "cos": 0.502,
+          "ev_sales": 16.76
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "ONE STOP SYSTEMS, INC.",
+          "ticker": "OSS",
+          "sic4": "3571",
+          "cos": 0.535,
+          "ev_sales": 1.19
+        },
+        {
+          "name": "CEVA INC",
+          "ticker": "CEVA",
+          "sic4": "7370",
+          "cos": 0.475,
+          "ev_sales": 9.85
+        },
+        {
+          "name": "NATIONAL INSTRUMENTS CORP",
+          "ticker": "",
+          "sic4": "7372",
+          "cos": 0.474,
+          "ev_sales": null
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "Penguin Solutions, Inc.",
+          "ticker": "PENG",
+          "sic4": "3674",
+          "cos": 0.616,
+          "ev_sales": 0.45
+        },
+        {
+          "name": "ONE STOP SYSTEMS, INC.",
+          "ticker": "OSS",
+          "sic4": "3571",
+          "cos": 0.608,
+          "ev_sales": 1.19
+        },
+        {
+          "name": "CEVA INC",
+          "ticker": "CEVA",
+          "sic4": "7370",
+          "cos": 0.588,
+          "ev_sales": 9.85
+        }
+      ]
+    },
+    {
+      "pe_house": "DBAG",
+      "name": "Dantherm",
+      "pe_sector": "Industrie und IndustryTech",
+      "desc_de": "Heizungs-, Kühlungs-, Trocknungs-, Lüftungs- und Luftreinigungstechnik Dantherm ist einer der führenden Anbieter auf dem Markt für transportable und stationäre Geräte für Heizung, Lüftung, Kühlung, Trocknung und Luftreinigung (HLK), dessen Wachstum unter ander",
+      "implied_ev_sales_median_csn": 2.88,
+      "intra_ff5_csn_pct": 9.1,
+      "CompanySim-N_top5": [
+        {
+          "name": "PEREGRINE INDUSTRIES INC",
+          "ticker": "",
+          "sic4": "3569",
+          "cos": 0.499,
+          "ev_sales": null
+        },
+        {
+          "name": "SMITH A O CORP",
+          "ticker": "AOS",
+          "sic4": "3630",
+          "cos": 0.488,
+          "ev_sales": 2.92
+        },
+        {
+          "name": "AAON, INC.",
+          "ticker": "AAON",
+          "sic4": "3585",
+          "cos": 0.486,
+          "ev_sales": 4.34
+        },
+        {
+          "name": "Trane Technologies plc",
+          "ticker": "TT",
+          "sic4": "3822",
+          "cos": 0.473,
+          "ev_sales": 2.88
+        },
+        {
+          "name": "TECOGEN INC.",
+          "ticker": "TGEN",
+          "sic4": "3585",
+          "cos": 0.467,
+          "ev_sales": 1.02
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "Johnson Controls International plc",
+          "ticker": "JCI",
+          "sic4": "3585",
+          "cos": 0.479,
+          "ev_sales": 1.76
+        },
+        {
+          "name": "LENNOX INTERNATIONAL INC",
+          "ticker": "LII",
+          "sic4": "3585",
+          "cos": 0.463,
+          "ev_sales": 3.14
+        },
+        {
+          "name": "WATSCO INC",
+          "ticker": "WSO,WSO-B",
+          "sic4": "5070",
+          "cos": 0.458,
+          "ev_sales": 1.58
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "LENNOX INTERNATIONAL INC",
+          "ticker": "LII",
+          "sic4": "3585",
+          "cos": 0.59,
+          "ev_sales": 3.14
+        },
+        {
+          "name": "GENCOR INDUSTRIES INC",
+          "ticker": "GENC",
+          "sic4": "3531",
+          "cos": 0.549,
+          "ev_sales": 1.88
+        },
+        {
+          "name": "BNB Standard Corp",
+          "ticker": "BNC,BNCWW,BNCWZ",
+          "sic4": "6199",
+          "cos": 0.545,
+          "ev_sales": null
+        }
+      ]
+    },
+    {
+      "pe_house": "DBAG",
+      "name": "freiheit.com",
+      "pe_sector": "IT-Services und Software",
+      "desc_de": "Software Engineering freiheit.com technologies wurde 1999 von Claudia Dietze und Stefan Richter in Hamburg gegründet. Das Unternehmen ist ein Pionier in der Entwicklung sehr großer Software-Systeme auf Basis von Internettechnologien. freiheit.com ist bekannt f",
+      "implied_ev_sales_median_csn": 15.28,
+      "intra_ff5_csn_pct": 8.2,
+      "CompanySim-N_top5": [
+        {
+          "name": "Dynatrace, Inc.",
+          "ticker": "DT",
+          "sic4": "7372",
+          "cos": 0.453,
+          "ev_sales": 22.81
+        },
+        {
+          "name": "BENTLEY SYSTEMS INC",
+          "ticker": "BSY",
+          "sic4": "7372",
+          "cos": 0.448,
+          "ev_sales": 15.28
+        },
+        {
+          "name": "GRID DYNAMICS HOLDINGS, INC.",
+          "ticker": "GDYN",
+          "sic4": "7372",
+          "cos": 0.447,
+          "ev_sales": 4.75
+        },
+        {
+          "name": "JFrog Ltd",
+          "ticker": "FROG",
+          "sic4": "7372",
+          "cos": 0.442,
+          "ev_sales": 37.28
+        },
+        {
+          "name": "Bridgeline Digital, Inc.",
+          "ticker": "BLIN",
+          "sic4": "7372",
+          "cos": 0.44,
+          "ev_sales": 0.97
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "EPAM Systems, Inc.",
+          "ticker": "EPAM",
+          "sic4": "7371",
+          "cos": 0.502,
+          "ev_sales": 6.96
+        },
+        {
+          "name": "Rackspace Technology, Inc.",
+          "ticker": "RXT",
+          "sic4": "7370",
+          "cos": 0.487,
+          "ev_sales": 2.61
+        },
+        {
+          "name": "Health Catalyst, Inc.",
+          "ticker": "HCAT",
+          "sic4": "7370",
+          "cos": 0.486,
+          "ev_sales": 9.0
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "QXO, Inc.",
+          "ticker": "QXO,QXO-PB",
+          "sic4": "5030",
+          "cos": 0.537,
+          "ev_sales": 2.35
+        },
+        {
+          "name": "PROGRESS SOFTWARE CORP /MA",
+          "ticker": "PRGS",
+          "sic4": "7372",
+          "cos": 0.533,
+          "ev_sales": 5.21
+        },
+        {
+          "name": "EPAM Systems, Inc.",
+          "ticker": "EPAM",
+          "sic4": "7371",
+          "cos": 0.532,
+          "ev_sales": 6.96
+        }
+      ]
+    },
+    {
+      "pe_house": "DBAG",
+      "name": "Hausheld",
+      "pe_sector": "Umwelt, Energie und Infrastruktur",
+      "desc_de": "Entwicklung intelligenter Zählerlösungen für Stromnetzwerke Die Digitalisierung der Energiewirtschaft ist ein zentraler Treiber der Energiewende wobei die Umstellung auf intelligente Stromzähler und Messsysteme einen wesentlichen Bestandteil darstellt. In Deut",
+      "implied_ev_sales_median_csn": 8.99,
+      "intra_ff5_csn_pct": 9.7,
+      "CompanySim-N_top5": [
+        {
+          "name": "ITRON, INC.",
+          "ticker": "ITRI",
+          "sic4": "3825",
+          "cos": 0.528,
+          "ev_sales": 2.08
+        },
+        {
+          "name": "SOLAREDGE TECHNOLOGIES, INC.",
+          "ticker": "SEDG",
+          "sic4": "3674",
+          "cos": 0.511,
+          "ev_sales": 10.2
+        },
+        {
+          "name": "Enphase Energy, Inc.",
+          "ticker": "ENPH",
+          "sic4": "3674",
+          "cos": 0.494,
+          "ev_sales": 27.04
+        },
+        {
+          "name": "AMERICAN SUPERCONDUCTOR CORP /DE/",
+          "ticker": "AMSC",
+          "sic4": "3621",
+          "cos": 0.48,
+          "ev_sales": 7.92
+        },
+        {
+          "name": "Bloom Energy Corp",
+          "ticker": "BE",
+          "sic4": "3620",
+          "cos": 0.474,
+          "ev_sales": 5.47
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "ITRON, INC.",
+          "ticker": "ITRI",
+          "sic4": "3825",
+          "cos": 0.481,
+          "ev_sales": 2.08
+        },
+        {
+          "name": "CLEANSPARK, INC.",
+          "ticker": "CLSK,CLSKW",
+          "sic4": "6199",
+          "cos": 0.445,
+          "ev_sales": 55.04
+        },
+        {
+          "name": "Bloom Energy Corp",
+          "ticker": "BE",
+          "sic4": "3620",
+          "cos": 0.423,
+          "ev_sales": 5.47
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "BADGER METER INC",
+          "ticker": "BMI",
+          "sic4": "3824",
+          "cos": 0.562,
+          "ev_sales": 6.27
+        },
+        {
+          "name": "SCHMITT INDUSTRIES INC",
+          "ticker": "",
+          "sic4": "3823",
+          "cos": 0.551,
+          "ev_sales": 2.31
+        },
+        {
+          "name": "ITRON, INC.",
+          "ticker": "ITRI",
+          "sic4": "3825",
+          "cos": 0.539,
+          "ev_sales": 2.08
+        }
+      ]
+    },
+    {
+      "pe_house": "DBAG",
+      "name": "Itelyum",
+      "pe_sector": "Umwelt, Energie und Infrastruktur",
+      "desc_de": "Recycling komplexer Industrieabfälle Itelyum wurde 1963 gegründet und ist auf das Recycling komplexer flüssiger Industrieabfälle spezialisiert. Dabei kann es auf einzigartige chemische Verfahren zurückgreifen. In den meisten seiner Tätigkeitsbereiche ist das U",
+      "implied_ev_sales_median_csn": 1.78,
+      "intra_ff5_csn_pct": 0.2,
+      "CompanySim-N_top5": [
+        {
+          "name": "Vertex Energy Inc.",
+          "ticker": "",
+          "sic4": "2911",
+          "cos": 0.524,
+          "ev_sales": null
+        },
+        {
+          "name": "CLEAN HARBORS INC",
+          "ticker": "CLH",
+          "sic4": "4955",
+          "cos": 0.483,
+          "ev_sales": 1.68
+        },
+        {
+          "name": "INNOSPEC INC.",
+          "ticker": "IOSP",
+          "sic4": "2800",
+          "cos": 0.47,
+          "ev_sales": 1.78
+        },
+        {
+          "name": "Renewable Energy Group, Inc.",
+          "ticker": "",
+          "sic4": "2860",
+          "cos": 0.466,
+          "ev_sales": null
+        },
+        {
+          "name": "US Ecology, Inc.",
+          "ticker": "",
+          "sic4": "4953",
+          "cos": 0.461,
+          "ev_sales": null
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "CECO ENVIRONMENTAL CORP",
+          "ticker": "CECO",
+          "sic4": "3564",
+          "cos": 0.405,
+          "ev_sales": 0.88
+        },
+        {
+          "name": "ASPENTECH Corp",
+          "ticker": "",
+          "sic4": "7371",
+          "cos": 0.403,
+          "ev_sales": null
+        },
+        {
+          "name": "Quest Resource Holding Corp",
+          "ticker": "QRHC",
+          "sic4": "4953",
+          "cos": 0.399,
+          "ev_sales": 0.44
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "Deep Green Waste & Recycling, Inc.",
+          "ticker": "",
+          "sic4": "4955",
+          "cos": 0.554,
+          "ev_sales": null
+        },
+        {
+          "name": "Quest Resource Holding Corp",
+          "ticker": "QRHC",
+          "sic4": "4953",
+          "cos": 0.552,
+          "ev_sales": 0.44
+        },
+        {
+          "name": "Smart Powerr Corp.",
+          "ticker": "CREG",
+          "sic4": "7389",
+          "cos": 0.551,
+          "ev_sales": null
+        }
+      ]
+    },
+    {
+      "pe_house": "DBAG",
+      "name": "JCK",
+      "pe_sector": "Sonstige",
+      "desc_de": "Textilhandel und Vertrieb von Werbeartikeln JCK, mit Sitz in Quakenbrück, ist aus einem Textileinzelhandelsgeschäft hervorgegangen, das sich seit seiner Gründung im Familienbesitz befindet. Das Unternehmen hat sich durch internes und externes Wachstum zu einer",
+      "implied_ev_sales_median_csn": 0.63,
+      "intra_ff5_csn_pct": 6.3,
+      "CompanySim-N_top5": [
+        {
+          "name": "SUPERIOR GROUP OF COMPANIES, INC.",
+          "ticker": "SGC",
+          "sic4": "2300",
+          "cos": 0.471,
+          "ev_sales": 0.8
+        },
+        {
+          "name": "TANDY LEATHER FACTORY INC",
+          "ticker": "TLF",
+          "sic4": "3100",
+          "cos": 0.46,
+          "ev_sales": 0.3
+        },
+        {
+          "name": "CULP INC",
+          "ticker": "CULP",
+          "sic4": "2211",
+          "cos": 0.438,
+          "ev_sales": 0.49
+        },
+        {
+          "name": "LAKELAND INDUSTRIES INC",
+          "ticker": "LAKE",
+          "sic4": "3842",
+          "cos": 0.433,
+          "ev_sales": 1.88
+        },
+        {
+          "name": "Jerash Holdings (US), Inc.",
+          "ticker": "JRSH",
+          "sic4": "2300",
+          "cos": 0.433,
+          "ev_sales": 0.43
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "Advantage Solutions Inc.",
+          "ticker": "ADV",
+          "sic4": "7389",
+          "cos": 0.427,
+          "ev_sales": 33.8
+        },
+        {
+          "name": "COLUMBIA SPORTSWEAR CO",
+          "ticker": "COLM",
+          "sic4": "2300",
+          "cos": 0.421,
+          "ev_sales": 2.04
+        },
+        {
+          "name": "JOHNSON OUTDOORS INC",
+          "ticker": "JOUT",
+          "sic4": "3949",
+          "cos": 0.418,
+          "ev_sales": 1.55
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "Ever-Glory International Group, Inc.",
+          "ticker": "",
+          "sic4": "2300",
+          "cos": 0.564,
+          "ev_sales": null
+        },
+        {
+          "name": "Jerash Holdings (US), Inc.",
+          "ticker": "JRSH",
+          "sic4": "2300",
+          "cos": 0.547,
+          "ev_sales": 0.43
+        },
+        {
+          "name": "ADDENTAX GROUP CORP.",
+          "ticker": "ATXG",
+          "sic4": "7330",
+          "cos": 0.544,
+          "ev_sales": null
+        }
+      ]
+    },
+    {
+      "pe_house": "DBAG",
+      "name": "Oechsler",
+      "pe_sector": "Industrie und IndustryTech",
+      "desc_de": "Kunststofftechnik für Zukunftsindustrien Mit der Tradition aus mehr als 150 Jahren ist Oechsler heute gesuchter Ansprechpartner für zukunftsweisende Lösungen in der Kunststofftechnik und beliefert weltweit Kunden aus den Branchen Automobil, Healthcare sowie Sp",
+      "implied_ev_sales_median_csn": 2.63,
+      "intra_ff5_csn_pct": 16.9,
+      "CompanySim-N_top5": [
+        {
+          "name": "Cooper-Standard Holdings Inc.",
+          "ticker": "CPS",
+          "sic4": "3714",
+          "cos": 0.457,
+          "ev_sales": null
+        },
+        {
+          "name": "AUTOLIV INC",
+          "ticker": "ALV",
+          "sic4": "3714",
+          "cos": 0.448,
+          "ev_sales": 1.2
+        },
+        {
+          "name": "Sensata Technologies Holding plc",
+          "ticker": "ST",
+          "sic4": "3823",
+          "cos": 0.43,
+          "ev_sales": 3.18
+        },
+        {
+          "name": "Gentherm Inc",
+          "ticker": "THRM",
+          "sic4": "3714",
+          "cos": 0.427,
+          "ev_sales": 2.26
+        },
+        {
+          "name": "Arriver Holdco, Inc.",
+          "ticker": "",
+          "sic4": "3714",
+          "cos": 0.426,
+          "ev_sales": null
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "VISHAY INTERTECHNOLOGY INC",
+          "ticker": "VSH",
+          "sic4": "3670",
+          "cos": 0.429,
+          "ev_sales": 1.11
+        },
+        {
+          "name": "Adient plc",
+          "ticker": "ADNT",
+          "sic4": "3714",
+          "cos": 0.42,
+          "ev_sales": 0.45
+        },
+        {
+          "name": "Altra Industrial Motion Corp.",
+          "ticker": "",
+          "sic4": "3569",
+          "cos": 0.419,
+          "ev_sales": null
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "CORE MOLDING TECHNOLOGIES INC",
+          "ticker": "CMT",
+          "sic4": "3089",
+          "cos": 0.516,
+          "ev_sales": 0.62
+        },
+        {
+          "name": "Unique Fabricating, Inc.",
+          "ticker": "",
+          "sic4": "3714",
+          "cos": 0.491,
+          "ev_sales": null
+        },
+        {
+          "name": "CHINA AUTOMOTIVE SYSTEMS INC/2",
+          "ticker": "",
+          "sic4": "3714",
+          "cos": 0.49,
+          "ev_sales": 0.23
+        }
+      ]
+    },
+    {
+      "pe_house": "DBAG",
+      "name": "operasan",
+      "pe_sector": "Healthcare",
+      "desc_de": "Nephrologie und Dialyse operasan behandelt Patienten in der Nephrologie (Nierenheilkunde) inklusive Dialyse. Dies erfolgt in Kooperation mit niedergelassenen Ärzten und in eigenen Medizinischen Versorgungszentren. Das Ziel ist die qualitativ hochwertige Sicher",
+      "implied_ev_sales_median_csn": 1.73,
+      "intra_ff5_csn_pct": -6.0,
+      "CompanySim-N_top5": [
+        {
+          "name": "DAVITA INC.",
+          "ticker": "DVA",
+          "sic4": "8090",
+          "cos": 0.475,
+          "ev_sales": 1.93
+        },
+        {
+          "name": "Astrana Health, Inc.",
+          "ticker": "ASTH",
+          "sic4": "8742",
+          "cos": 0.448,
+          "ev_sales": 1.46
+        },
+        {
+          "name": "Option Care Health, Inc.",
+          "ticker": "OPCH",
+          "sic4": "8082",
+          "cos": 0.442,
+          "ev_sales": 1.25
+        },
+        {
+          "name": "Oak Street Health, Inc.",
+          "ticker": "",
+          "sic4": "8000",
+          "cos": 0.441,
+          "ev_sales": null
+        },
+        {
+          "name": "Elite Health Systems Inc.",
+          "ticker": "EHSI",
+          "sic4": "8093",
+          "cos": 0.431,
+          "ev_sales": null
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "DAVITA INC.",
+          "ticker": "DVA",
+          "sic4": "8090",
+          "cos": 0.462,
+          "ev_sales": 1.93
+        },
+        {
+          "name": "Outset Medical, Inc.",
+          "ticker": "OM",
+          "sic4": "3845",
+          "cos": 0.427,
+          "ev_sales": null
+        },
+        {
+          "name": "AMEDISYS INC",
+          "ticker": "",
+          "sic4": "8082",
+          "cos": 0.392,
+          "ev_sales": null
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "Outset Medical, Inc.",
+          "ticker": "OM",
+          "sic4": "3845",
+          "cos": 0.599,
+          "ev_sales": null
+        },
+        {
+          "name": "DAVITA INC.",
+          "ticker": "DVA",
+          "sic4": "8090",
+          "cos": 0.568,
+          "ev_sales": 1.93
+        },
+        {
+          "name": "IMAC Holdings, Inc.",
+          "ticker": "",
+          "sic4": "8093",
+          "cos": 0.56,
+          "ev_sales": 35.32
+        }
+      ]
+    },
+    {
+      "pe_house": "DBAG",
+      "name": "Polytech Health & Aesthetics",
+      "pe_sector": "Healthcare",
+      "desc_de": "Hochwertige Silikonimplantate Polytech Health & Aesthetics ist der einzige unabhängige europäische Premiumhersteller von Brust- und Körperimplantaten mit Sitz in Deutschland. Seit fast 40 Jahren steht das Unternehmen für Innovation, Sicherheit und Präzision „M",
+      "implied_ev_sales_median_csn": 5.15,
+      "intra_ff5_csn_pct": 12.7,
+      "CompanySim-N_top5": [
+        {
+          "name": "ESTABLISHMENT LABS HOLDINGS INC.",
+          "ticker": "ESTA",
+          "sic4": "3842",
+          "cos": 0.603,
+          "ev_sales": 9.37
+        },
+        {
+          "name": "STAAR SURGICAL CO",
+          "ticker": "STAA",
+          "sic4": "3851",
+          "cos": 0.601,
+          "ev_sales": null
+        },
+        {
+          "name": "PROJECT SAGE OLDCO, INC.",
+          "ticker": "",
+          "sic4": "3842",
+          "cos": 0.601,
+          "ev_sales": null
+        },
+        {
+          "name": "COOPER COMPANIES, INC.",
+          "ticker": "COO",
+          "sic4": "3851",
+          "cos": 0.569,
+          "ev_sales": 2.36
+        },
+        {
+          "name": "INTEGRA LIFESCIENCES HOLDINGS CORP",
+          "ticker": "IART",
+          "sic4": "3841",
+          "cos": 0.56,
+          "ev_sales": 4.29
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "ESTABLISHMENT LABS HOLDINGS INC.",
+          "ticker": "ESTA",
+          "sic4": "3842",
+          "cos": 0.486,
+          "ev_sales": 9.37
+        },
+        {
+          "name": "STAAR SURGICAL CO",
+          "ticker": "STAA",
+          "sic4": "3851",
+          "cos": 0.458,
+          "ev_sales": null
+        },
+        {
+          "name": "INTEGRA LIFESCIENCES HOLDINGS CORP",
+          "ticker": "IART",
+          "sic4": "3841",
+          "cos": 0.457,
+          "ev_sales": 4.29
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "ESTABLISHMENT LABS HOLDINGS INC.",
+          "ticker": "ESTA",
+          "sic4": "3842",
+          "cos": 0.608,
+          "ev_sales": 9.37
+        },
+        {
+          "name": "PROJECT SAGE OLDCO, INC.",
+          "ticker": "",
+          "sic4": "3842",
+          "cos": 0.58,
+          "ev_sales": null
+        },
+        {
+          "name": "Sintx Technologies, Inc.",
+          "ticker": "SINT",
+          "sic4": "3841",
+          "cos": 0.558,
+          "ev_sales": null
+        }
+      ]
+    },
+    {
+      "pe_house": "DBAG",
+      "name": "Sero",
+      "pe_sector": "Business Services",
+      "desc_de": "Entwicklungs- und Fertigungsdienstleister für elektronische Komponenten Sero ist ein Dienstleister im Bereich Electronic Manufacturing Services (EMS). Das Unternehmen konzentriert sich auf die Entwicklung, das Co-Engineering, die Bestückung, die Kalibrierung u",
+      "implied_ev_sales_median_csn": 0.31,
+      "intra_ff5_csn_pct": 30.2,
+      "CompanySim-N_top5": [
+        {
+          "name": "PLEXUS CORP",
+          "ticker": "PLXS",
+          "sic4": "3672",
+          "cos": 0.494,
+          "ev_sales": 0.53
+        },
+        {
+          "name": "NORTECH SYSTEMS INC",
+          "ticker": "NSYS",
+          "sic4": "3679",
+          "cos": 0.481,
+          "ev_sales": 0.24
+        },
+        {
+          "name": "IEC ELECTRONICS CORP",
+          "ticker": "",
+          "sic4": "3672",
+          "cos": 0.479,
+          "ev_sales": null
+        },
+        {
+          "name": "FLEX LTD.",
+          "ticker": "FLEX",
+          "sic4": "3672",
+          "cos": 0.479,
+          "ev_sales": 0.31
+        },
+        {
+          "name": "SANMINA CORP",
+          "ticker": "SANM",
+          "sic4": "3672",
+          "cos": 0.469,
+          "ev_sales": 0.28
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "Sotera Health Co",
+          "ticker": "SHC",
+          "sic4": "8090",
+          "cos": 0.483,
+          "ev_sales": 9.9
+        },
+        {
+          "name": "LEAR CORP",
+          "ticker": "LEA",
+          "sic4": "3714",
+          "cos": 0.465,
+          "ev_sales": 0.62
+        },
+        {
+          "name": "AVNET INC",
+          "ticker": "AVT",
+          "sic4": "5065",
+          "cos": 0.454,
+          "ev_sales": 0.25
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "SIGMATRON INTERNATIONAL INC",
+          "ticker": "",
+          "sic4": "3672",
+          "cos": 0.637,
+          "ev_sales": null
+        },
+        {
+          "name": "IEC ELECTRONICS CORP",
+          "ticker": "",
+          "sic4": "3672",
+          "cos": 0.609,
+          "ev_sales": null
+        },
+        {
+          "name": "KULICKE & SOFFA INDUSTRIES INC",
+          "ticker": "KLIC",
+          "sic4": "3674",
+          "cos": 0.578,
+          "ev_sales": 2.86
+        }
+      ]
+    },
+    {
+      "pe_house": "DBAG",
+      "name": "Solvares",
+      "pe_sector": "IT-Services und Software",
+      "desc_de": "Software zur Ressourcenplanung und Tourenplanung Solvares ist ein führender Anbieter von Appointment-Centric Field-Service-Management-(FSM)-Software für mittelständische und Enterprise-Kunden in der DACH-Region und im Vereinigten Königreich und bietet zudem So",
+      "implied_ev_sales_median_csn": null,
+      "intra_ff5_csn_pct": null,
+      "CompanySim-N_top5": [
+        {
+          "name": "Anaplan, Inc.",
+          "ticker": "",
+          "sic4": "7372",
+          "cos": 0.478,
+          "ev_sales": null
+        },
+        {
+          "name": "ASPENTECH Corp",
+          "ticker": "",
+          "sic4": "7371",
+          "cos": 0.463,
+          "ev_sales": null
+        },
+        {
+          "name": "EVERBRIDGE, INC.",
+          "ticker": "",
+          "sic4": "7372",
+          "cos": 0.461,
+          "ev_sales": null
+        },
+        {
+          "name": "BENTLEY SYSTEMS INC",
+          "ticker": "BSY",
+          "sic4": "7372",
+          "cos": 0.46,
+          "ev_sales": 15.28
+        },
+        {
+          "name": "MARIN SOFTWARE INC",
+          "ticker": "",
+          "sic4": "7374",
+          "cos": 0.453,
+          "ev_sales": null
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "Altair Engineering Inc.",
+          "ticker": "",
+          "sic4": "7372",
+          "cos": 0.447,
+          "ev_sales": null
+        },
+        {
+          "name": "EPAM Systems, Inc.",
+          "ticker": "EPAM",
+          "sic4": "7371",
+          "cos": 0.445,
+          "ev_sales": 6.96
+        },
+        {
+          "name": "TRIMBLE INC.",
+          "ticker": "TRMB",
+          "sic4": "3829",
+          "cos": 0.44,
+          "ev_sales": 5.56
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "QXO, Inc.",
+          "ticker": "QXO,QXO-PB",
+          "sic4": "5030",
+          "cos": 0.599,
+          "ev_sales": 2.35
+        },
+        {
+          "name": "Zendesk, Inc.",
+          "ticker": "",
+          "sic4": "7374",
+          "cos": 0.597,
+          "ev_sales": null
+        },
+        {
+          "name": "ASPENTECH Corp",
+          "ticker": "",
+          "sic4": "7371",
+          "cos": 0.578,
+          "ev_sales": null
+        }
+      ]
+    },
+    {
+      "pe_house": "DBAG",
+      "name": "Telio",
+      "pe_sector": "Sonstige",
+      "desc_de": "Kommunikations- und Mediensysteme für den Justizvollzug Telio entwickelt, installiert und betreibt Kommunikations- und Mediensysteme für den Justizvollzug. Das Unternehmen installiert in Gefängnissen Telefone und die dazugehörenden Systeme, über die Gefangene ",
+      "implied_ev_sales_median_csn": 2.75,
+      "intra_ff5_csn_pct": 7.1,
+      "CompanySim-N_top5": [
+        {
+          "name": "COMTECH TELECOMMUNICATIONS CORP /DE/",
+          "ticker": "CMTL",
+          "sic4": "3663",
+          "cos": 0.517,
+          "ev_sales": 1.0
+        },
+        {
+          "name": "BK Technologies Corp",
+          "ticker": "BKTI",
+          "sic4": "3663",
+          "cos": 0.516,
+          "ev_sales": 4.15
+        },
+        {
+          "name": "Genasys Inc.",
+          "ticker": "GNSS",
+          "sic4": "3651",
+          "cos": 0.515,
+          "ev_sales": 4.55
+        },
+        {
+          "name": "TELKONET INC",
+          "ticker": "",
+          "sic4": "3822",
+          "cos": 0.515,
+          "ev_sales": null
+        },
+        {
+          "name": "SUNation Energy, Inc.",
+          "ticker": "SUNE",
+          "sic4": "3674",
+          "cos": 0.513,
+          "ev_sales": null
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "DATA I/O CORP",
+          "ticker": "DAIO",
+          "sic4": "3825",
+          "cos": 0.373,
+          "ev_sales": 0.97
+        },
+        {
+          "name": "Motorola Solutions, Inc.",
+          "ticker": "MSI",
+          "sic4": "3663",
+          "cos": 0.371,
+          "ev_sales": 4.44
+        },
+        {
+          "name": "SONIC FOUNDRY INC",
+          "ticker": "",
+          "sic4": "3663",
+          "cos": 0.369,
+          "ev_sales": 0.72
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "TELKONET INC",
+          "ticker": "",
+          "sic4": "3822",
+          "cos": 0.573,
+          "ev_sales": null
+        },
+        {
+          "name": "BrewBilt Brewing Co",
+          "ticker": "",
+          "sic4": "2082",
+          "cos": 0.565,
+          "ev_sales": null
+        },
+        {
+          "name": "INTERNET SCIENCES INC.",
+          "ticker": "",
+          "sic4": "4899",
+          "cos": 0.561,
+          "ev_sales": null
+        }
+      ]
+    },
+    {
+      "pe_house": "DBAG",
+      "name": "von Poll Immobilien",
+      "pe_sector": "Sonstige",
+      "desc_de": "Maklerunternehmen Die von Poll Immobilien GmbH mit Sitz in Frankfurt am Main ist eine führende hybride Real‑Estate‑Plattform mit europäischer Reichweite. Das Unternehmen hat sich von einem klassischen Maklernetzwerk zu einer technologisch getriebenen Plattform",
+      "implied_ev_sales_median_csn": 1.25,
+      "intra_ff5_csn_pct": 9.8,
+      "CompanySim-N_top5": [
+        {
+          "name": "Marcus & Millichap, Inc.",
+          "ticker": "MMI",
+          "sic4": "6531",
+          "cos": 0.449,
+          "ev_sales": 1.7
+        },
+        {
+          "name": "NEWMARK GROUP, INC.",
+          "ticker": "NMRK",
+          "sic4": "6531",
+          "cos": 0.444,
+          "ev_sales": 1.25
+        },
+        {
+          "name": "AGNT, Inc.",
+          "ticker": "AGNT",
+          "sic4": "6531",
+          "cos": 0.444,
+          "ev_sales": 1.1
+        },
+        {
+          "name": "Opendoor Technologies Inc.",
+          "ticker": "OPEN,OPENL,OPENW,OPENZ",
+          "sic4": "6531",
+          "cos": 0.432,
+          "ev_sales": 4.26
+        },
+        {
+          "name": "ZILLOW GROUP, INC.",
+          "ticker": "ZG,Z",
+          "sic4": "7389",
+          "cos": 0.423,
+          "ev_sales": 19.32
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "Tradeweb Markets Inc.",
+          "ticker": "TW",
+          "sic4": "6200",
+          "cos": 0.478,
+          "ev_sales": 12.28
+        },
+        {
+          "name": "COSTAR GROUP, INC.",
+          "ticker": "CSGP",
+          "sic4": "7389",
+          "cos": 0.433,
+          "ev_sales": 0.41
+        },
+        {
+          "name": "NEWMARK GROUP, INC.",
+          "ticker": "NMRK",
+          "sic4": "6531",
+          "cos": 0.424,
+          "ev_sales": 1.25
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "Marcus & Millichap, Inc.",
+          "ticker": "MMI",
+          "sic4": "6531",
+          "cos": 0.522,
+          "ev_sales": 1.7
+        },
+        {
+          "name": "RE/MAX Holdings, Inc.",
+          "ticker": "",
+          "sic4": "6531",
+          "cos": 0.52,
+          "ev_sales": null
+        },
+        {
+          "name": "Fathom Holdings Inc.",
+          "ticker": "FTHM",
+          "sic4": "6531",
+          "cos": 0.509,
+          "ev_sales": 2.66
+        }
+      ]
+    },
+    {
+      "pe_house": "DBAG",
+      "name": "akquinet",
+      "pe_sector": "IT-Services und Software",
+      "desc_de": "IT-Dienstleistungen akquinet wurde 2002 gegründet und hat sich seitdem durch organisches Wachstum und Unternehmenszukäufe zu einer Gruppe mit einem breiten Portfolio an IT-Dienstleistungen entwickelt. Das Unternehmen hat sich auf die Einführung von ERP-Systeme",
+      "implied_ev_sales_median_csn": 2.35,
+      "intra_ff5_csn_pct": 4.9,
+      "CompanySim-N_top5": [
+        {
+          "name": "QXO, Inc.",
+          "ticker": "QXO,QXO-PB",
+          "sic4": "5030",
+          "cos": 0.492,
+          "ev_sales": 2.35
+        },
+        {
+          "name": "VIRTUSA CORP",
+          "ticker": "",
+          "sic4": "7371",
+          "cos": 0.491,
+          "ev_sales": 0.54
+        },
+        {
+          "name": "UNISYS CORP",
+          "ticker": "UIS",
+          "sic4": "7373",
+          "cos": 0.485,
+          "ev_sales": 0.56
+        },
+        {
+          "name": "Rimini Street, Inc.",
+          "ticker": "RMNI",
+          "sic4": "7389",
+          "cos": 0.48,
+          "ev_sales": 0.65
+        },
+        {
+          "name": "EPAM Systems, Inc.",
+          "ticker": "EPAM",
+          "sic4": "7371",
+          "cos": 0.475,
+          "ev_sales": 6.96
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "QXO, Inc.",
+          "ticker": "QXO,QXO-PB",
+          "sic4": "5030",
+          "cos": 0.494,
+          "ev_sales": 2.35
+        },
+        {
+          "name": "EPAM Systems, Inc.",
+          "ticker": "EPAM",
+          "sic4": "7371",
+          "cos": 0.493,
+          "ev_sales": 6.96
+        },
+        {
+          "name": "Perspecta Inc.",
+          "ticker": "",
+          "sic4": "7374",
+          "cos": 0.483,
+          "ev_sales": null
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "QXO, Inc.",
+          "ticker": "QXO,QXO-PB",
+          "sic4": "5030",
+          "cos": 0.562,
+          "ev_sales": 2.35
+        },
+        {
+          "name": "CERNER Corp",
+          "ticker": "",
+          "sic4": "7373",
+          "cos": 0.512,
+          "ev_sales": null
+        },
+        {
+          "name": "NETSOL TECHNOLOGIES INC",
+          "ticker": "NTWK",
+          "sic4": "7372",
+          "cos": 0.509,
+          "ev_sales": 0.47
+        }
+      ]
+    },
+    {
+      "pe_house": "DBAG",
+      "name": "AOE",
+      "pe_sector": "IT-Services und Software",
+      "desc_de": "Agile Softwareentwicklung AOE ist ein spezialisierter Anbieter für komplexe Individualsoftware, digitale Plattformen und KI‑basierte Lösungen mit Sitz in Wiesbaden und rund 200 Mitarbeitenden. Der strategische Fokus des Unternehmens liegt auf Connected Industr",
+      "implied_ev_sales_median_csn": 15.28,
+      "intra_ff5_csn_pct": 4.8,
+      "CompanySim-N_top5": [
+        {
+          "name": "Dynatrace, Inc.",
+          "ticker": "DT",
+          "sic4": "7372",
+          "cos": 0.491,
+          "ev_sales": 22.81
+        },
+        {
+          "name": "GRID DYNAMICS HOLDINGS, INC.",
+          "ticker": "GDYN",
+          "sic4": "7372",
+          "cos": 0.489,
+          "ev_sales": 4.75
+        },
+        {
+          "name": "NEW RELIC, INC.",
+          "ticker": "",
+          "sic4": "7372",
+          "cos": 0.478,
+          "ev_sales": null
+        },
+        {
+          "name": "VERINT SYSTEMS INC",
+          "ticker": "",
+          "sic4": "7373",
+          "cos": 0.477,
+          "ev_sales": null
+        },
+        {
+          "name": "BENTLEY SYSTEMS INC",
+          "ticker": "BSY",
+          "sic4": "7372",
+          "cos": 0.476,
+          "ev_sales": 15.28
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "VIRTUSA CORP",
+          "ticker": "",
+          "sic4": "7371",
+          "cos": 0.526,
+          "ev_sales": 0.54
+        },
+        {
+          "name": "MANTECH INTERNATIONAL CORP",
+          "ticker": "",
+          "sic4": "8741",
+          "cos": 0.509,
+          "ev_sales": null
+        },
+        {
+          "name": "EPAM Systems, Inc.",
+          "ticker": "EPAM",
+          "sic4": "7371",
+          "cos": 0.508,
+          "ev_sales": 6.96
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "QXO, Inc.",
+          "ticker": "QXO,QXO-PB",
+          "sic4": "5030",
+          "cos": 0.543,
+          "ev_sales": 2.35
+        },
+        {
+          "name": "LOGIQ, INC.",
+          "ticker": "",
+          "sic4": "7389",
+          "cos": 0.536,
+          "ev_sales": 43.04
+        },
+        {
+          "name": "APPIAN CORP",
+          "ticker": "APPN",
+          "sic4": "7372",
+          "cos": 0.533,
+          "ev_sales": 36.38
+        }
+      ]
+    },
+    {
+      "pe_house": "DBAG",
+      "name": "Avrio Energie",
+      "pe_sector": "Umwelt, Energie und Infrastruktur",
+      "desc_de": "Biogas-Plattform Avrio Energie erzeugt mit ihrem Anlagenportfolio erneuerbare Energie aus Biomasse. Das Biogasanlagenportfolio fokussiert auf die Einspeisung von Biomethan (erneuerbares Erdgas) in das deutsche Erdgasnetz und leistet damit einen Beitrag zur Dek",
+      "implied_ev_sales_median_csn": 7.99,
+      "intra_ff5_csn_pct": 14.7,
+      "CompanySim-N_top5": [
+        {
+          "name": "Montauk Renewables, Inc.",
+          "ticker": "MNTK",
+          "sic4": "4932",
+          "cos": 0.518,
+          "ev_sales": 14.46
+        },
+        {
+          "name": "SusGlobal Energy Corp.",
+          "ticker": "SNRG",
+          "sic4": "4953",
+          "cos": 0.517,
+          "ev_sales": 12.86
+        },
+        {
+          "name": "South East Asia Development, Corp.",
+          "ticker": "",
+          "sic4": "2800",
+          "cos": 0.474,
+          "ev_sales": null
+        },
+        {
+          "name": "TRANSACT ENERGY CORP",
+          "ticker": "",
+          "sic4": "1389",
+          "cos": 0.463,
+          "ev_sales": null
+        },
+        {
+          "name": "AEMETIS, INC",
+          "ticker": "AMTX",
+          "sic4": "2860",
+          "cos": 0.446,
+          "ev_sales": 1.33
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "Montauk Renewables, Inc.",
+          "ticker": "MNTK",
+          "sic4": "4932",
+          "cos": 0.533,
+          "ev_sales": 14.46
+        },
+        {
+          "name": "Gevo, Inc.",
+          "ticker": "GEVO",
+          "sic4": "2860",
+          "cos": 0.506,
+          "ev_sales": null
+        },
+        {
+          "name": "Clean Energy Fuels Corp.",
+          "ticker": "CLNE",
+          "sic4": "4932",
+          "cos": 0.499,
+          "ev_sales": 5.45
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "Montauk Renewables, Inc.",
+          "ticker": "MNTK",
+          "sic4": "4932",
+          "cos": 0.535,
+          "ev_sales": 14.46
+        },
+        {
+          "name": "AEMETIS, INC",
+          "ticker": "AMTX",
+          "sic4": "2860",
+          "cos": 0.531,
+          "ev_sales": 1.33
+        },
+        {
+          "name": "COVANTA HOLDING CORP",
+          "ticker": "",
+          "sic4": "4991",
+          "cos": 0.522,
+          "ev_sales": 1.51
+        }
+      ]
+    },
+    {
+      "pe_house": "DBAG",
+      "name": "evidia",
+      "pe_sector": "Healthcare",
+      "desc_de": "Radiologie und Nuklearmedizin Durch die Zusammenführung von radiologischen, nuklearmedizinischen sowie strahlentherapeutischen Praxen leistet evidia (zuvor \"blikk\") einen wichtigen Beitrag zu einer hochwertigen medizinischen Versorgung. Die Praxen sind innovat",
+      "implied_ev_sales_median_csn": 1.46,
+      "intra_ff5_csn_pct": 4.4,
+      "CompanySim-N_top5": [
+        {
+          "name": "Elite Health Systems Inc.",
+          "ticker": "EHSI",
+          "sic4": "8093",
+          "cos": 0.442,
+          "ev_sales": null
+        },
+        {
+          "name": "AMERICAN SHARED HOSPITAL SERVICES",
+          "ticker": "AMS",
+          "sic4": "8071",
+          "cos": 0.397,
+          "ev_sales": 0.69
+        },
+        {
+          "name": "HealthLynked Corp",
+          "ticker": "HLYK",
+          "sic4": "8011",
+          "cos": 0.378,
+          "ev_sales": null
+        },
+        {
+          "name": "SOC Telemed, Inc.",
+          "ticker": "",
+          "sic4": "8090",
+          "cos": 0.373,
+          "ev_sales": null
+        },
+        {
+          "name": "JRSIS HEALTH CARE Corp",
+          "ticker": "JRSS",
+          "sic4": "8060",
+          "cos": 0.372,
+          "ev_sales": 0.58
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "SOC Telemed, Inc.",
+          "ticker": "",
+          "sic4": "8090",
+          "cos": 0.392,
+          "ev_sales": null
+        },
+        {
+          "name": "ACCURAY INC",
+          "ticker": "ARAY",
+          "sic4": "3841",
+          "cos": 0.391,
+          "ev_sales": 39.94
+        },
+        {
+          "name": "CROSS COUNTRY HEALTHCARE INC",
+          "ticker": "",
+          "sic4": "7363",
+          "cos": 0.387,
+          "ev_sales": null
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "FONAR CORP",
+          "ticker": "",
+          "sic4": "3845",
+          "cos": 0.549,
+          "ev_sales": null
+        },
+        {
+          "name": "Lantheus Holdings, Inc.",
+          "ticker": "LNTH",
+          "sic4": "2835",
+          "cos": 0.541,
+          "ev_sales": 1.91
+        },
+        {
+          "name": "STAR OPERATING COMPANIES, INC.",
+          "ticker": "",
+          "sic4": "3845",
+          "cos": 0.54,
+          "ev_sales": 0.28
+        }
+      ]
+    },
+    {
+      "pe_house": "DBAG",
+      "name": "FinMatch",
+      "pe_sector": "Business Services",
+      "desc_de": "Finanzierungsplattform FinMatch ist die führende unabhängige, technologiegetriebene Finanzierungsplattform für den Mittelstand in der DACH‑Region. Über seine digitale Plattform verbindet FinMatch Unternehmen strukturiert mit mehr als 1.000 Finanzierungspartner",
+      "implied_ev_sales_median_csn": 8.85,
+      "intra_ff5_csn_pct": 30.0,
+      "CompanySim-N_top5": [
+        {
+          "name": "MARKETAXESS HOLDINGS INC",
+          "ticker": "MKTX",
+          "sic4": "6211",
+          "cos": 0.41,
+          "ev_sales": 30.73
+        },
+        {
+          "name": "BorrowMoney.com, Inc.",
+          "ticker": "",
+          "sic4": "7389",
+          "cos": 0.408,
+          "ev_sales": null
+        },
+        {
+          "name": "Tradeweb Markets Inc.",
+          "ticker": "TW",
+          "sic4": "6200",
+          "cos": 0.406,
+          "ev_sales": 12.28
+        },
+        {
+          "name": "AssetMark Financial Holdings, Inc.",
+          "ticker": "",
+          "sic4": "6282",
+          "cos": 0.405,
+          "ev_sales": null
+        },
+        {
+          "name": "Netcapital Inc.",
+          "ticker": "NCPL,NCPLW",
+          "sic4": "6199",
+          "cos": 0.399,
+          "ev_sales": null
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "Investindustrial Acquisition Corp.",
+          "ticker": "",
+          "sic4": "6770",
+          "cos": 0.389,
+          "ev_sales": null
+        },
+        {
+          "name": "NATIONAL INSTRUMENTS CORP",
+          "ticker": "",
+          "sic4": "7372",
+          "cos": 0.368,
+          "ev_sales": null
+        },
+        {
+          "name": "EPLUS INC",
+          "ticker": "PLUS",
+          "sic4": "5045",
+          "cos": 0.358,
+          "ev_sales": 0.32
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "PJT Partners Inc.",
+          "ticker": "PJT",
+          "sic4": "6282",
+          "cos": 0.582,
+          "ev_sales": null
+        },
+        {
+          "name": "ADMIRAL FINANCIAL CORP",
+          "ticker": "",
+          "sic4": "6035",
+          "cos": 0.553,
+          "ev_sales": null
+        },
+        {
+          "name": "HOULIHAN LOKEY, INC.",
+          "ticker": "HLI",
+          "sic4": "6282",
+          "cos": 0.548,
+          "ev_sales": 3.51
+        }
+      ]
+    },
+    {
+      "pe_house": "DBAG",
+      "name": "Firian",
+      "pe_sector": "Business Services",
+      "desc_de": "Brandschutzsysteme Mit 40 Standorten in zwölf Ländern ist Firian ein führender Komplettanbieter im aktiven Brandschutz. Die Gruppe projektiert und realisiert schlüsselfertige Brandmelde- und Löschanlagen (u. a. Sprinkler, Gas, Hochdruck-Wassernebel und Schaum)",
+      "implied_ev_sales_median_csn": 1.76,
+      "intra_ff5_csn_pct": -5.2,
+      "CompanySim-N_top5": [
+        {
+          "name": "Otis Worldwide Corp",
+          "ticker": "OTIS",
+          "sic4": "3600",
+          "cos": 0.415,
+          "ev_sales": 2.57
+        },
+        {
+          "name": "Johnson Controls International plc",
+          "ticker": "JCI",
+          "sic4": "3585",
+          "cos": 0.398,
+          "ev_sales": 1.76
+        },
+        {
+          "name": "CECO ENVIRONMENTAL CORP",
+          "ticker": "CECO",
+          "sic4": "3564",
+          "cos": 0.395,
+          "ev_sales": 0.88
+        },
+        {
+          "name": "CARRIER GLOBAL Corp",
+          "ticker": "CARR",
+          "sic4": "3585",
+          "cos": 0.39,
+          "ev_sales": 2.27
+        },
+        {
+          "name": "BARNES GROUP INC",
+          "ticker": "",
+          "sic4": "3490",
+          "cos": 0.381,
+          "ev_sales": 0.96
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "Johnson Controls International plc",
+          "ticker": "JCI",
+          "sic4": "3585",
+          "cos": 0.454,
+          "ev_sales": 1.76
+        },
+        {
+          "name": "APi Group Corp",
+          "ticker": "APG",
+          "sic4": "7340",
+          "cos": 0.452,
+          "ev_sales": 0.82
+        },
+        {
+          "name": "nVent Electric plc",
+          "ticker": "NVT",
+          "sic4": "3550",
+          "cos": 0.449,
+          "ev_sales": 2.36
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "PROFIRE ENERGY INC",
+          "ticker": "",
+          "sic4": "3533",
+          "cos": 0.534,
+          "ev_sales": null
+        },
+        {
+          "name": "GSE SYSTEMS INC",
+          "ticker": "",
+          "sic4": "7372",
+          "cos": 0.531,
+          "ev_sales": null
+        },
+        {
+          "name": "COMFORT SYSTEMS USA INC",
+          "ticker": "FIX",
+          "sic4": "1731",
+          "cos": 0.523,
+          "ev_sales": 0.74
+        }
+      ]
+    },
+    {
+      "pe_house": "DBAG",
+      "name": "Fischer TireTech",
+      "pe_sector": "Industrie und IndustryTech",
+      "desc_de": "Maschinenbau für die Reifenindustrie Fischer TireTech (zuvor: Karl Eugen Fischer) ist der weltweit führende Hersteller und Entwickler von Schneid- und Extrusionsanlagen für die Reifenindustrie. Mit den Maschinen von Fischer TireTech konfektionieren Reifenherst",
+      "implied_ev_sales_median_csn": 1.03,
+      "intra_ff5_csn_pct": -5.3,
+      "CompanySim-N_top5": [
+        {
+          "name": "TITAN INTERNATIONAL INC",
+          "ticker": "TWI",
+          "sic4": "3312",
+          "cos": 0.453,
+          "ev_sales": 0.51
+        },
+        {
+          "name": "COOPER TIRE & RUBBER CO",
+          "ticker": "",
+          "sic4": "3011",
+          "cos": 0.451,
+          "ev_sales": null
+        },
+        {
+          "name": "HURCO COMPANIES INC",
+          "ticker": "HURC",
+          "sic4": "3823",
+          "cos": 0.446,
+          "ev_sales": 0.82
+        },
+        {
+          "name": "PERCEPTRON INC/MI",
+          "ticker": "",
+          "sic4": "3827",
+          "cos": 0.445,
+          "ev_sales": null
+        },
+        {
+          "name": "INTERNATIONAL BALER CORP",
+          "ticker": "",
+          "sic4": "3569",
+          "cos": 0.444,
+          "ev_sales": null
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "TIMKEN CO",
+          "ticker": "TKR",
+          "sic4": "3562",
+          "cos": 0.45,
+          "ev_sales": 2.0
+        },
+        {
+          "name": "SONO TEK CORP",
+          "ticker": "SOTK",
+          "sic4": "3559",
+          "cos": 0.448,
+          "ev_sales": 4.31
+        },
+        {
+          "name": "JBT MAREL Corp",
+          "ticker": "JBTM",
+          "sic4": "3550",
+          "cos": 0.446,
+          "ev_sales": 2.36
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "GENCOR INDUSTRIES INC",
+          "ticker": "GENC",
+          "sic4": "3531",
+          "cos": 0.505,
+          "ev_sales": 1.88
+        },
+        {
+          "name": "Mayville Engineering Company, Inc.",
+          "ticker": "MEC",
+          "sic4": "3460",
+          "cos": 0.497,
+          "ev_sales": 0.73
+        },
+        {
+          "name": "ASTEC INDUSTRIES INC",
+          "ticker": "ASTE",
+          "sic4": "3531",
+          "cos": 0.484,
+          "ev_sales": 1.12
+        }
+      ]
+    },
+    {
+      "pe_house": "DBAG",
+      "name": "Great Lengths",
+      "pe_sector": "Sonstige",
+      "desc_de": "Premium Haar-Extensions Great Lengths wurde 1992 in Nepi bei Rom gegründet und steht für eine langjährige Erfolgsgeschichte in Familienbesitz. Die Gruppe ist auf die Herstellung und den Vertrieb hochwertiger Echthaarverlängerungen für professionelle Friseursal",
+      "implied_ev_sales_median_csn": 5.69,
+      "intra_ff5_csn_pct": 3.4,
+      "CompanySim-N_top5": [
+        {
+          "name": "Axil Brands, Inc.",
+          "ticker": "AXIL",
+          "sic4": "2844",
+          "cos": 0.543,
+          "ev_sales": null
+        },
+        {
+          "name": "NU SKIN ENTERPRISES, INC.",
+          "ticker": "NUS",
+          "sic4": "5122",
+          "cos": 0.51,
+          "ev_sales": 1.14
+        },
+        {
+          "name": "AVON PRODUCTS INC",
+          "ticker": "",
+          "sic4": "2844",
+          "cos": 0.506,
+          "ev_sales": null
+        },
+        {
+          "name": "e.l.f. Beauty, Inc.",
+          "ticker": "ELF",
+          "sic4": "2844",
+          "cos": 0.504,
+          "ev_sales": 4.74
+        },
+        {
+          "name": "REVLON CONSUMER PRODUCTS CORP",
+          "ticker": "",
+          "sic4": "2844",
+          "cos": 0.503,
+          "ev_sales": null
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "NewAge, Inc.",
+          "ticker": "",
+          "sic4": "2082",
+          "cos": 0.446,
+          "ev_sales": null
+        },
+        {
+          "name": "DIXIE GROUP INC",
+          "ticker": "DXYN",
+          "sic4": "2273",
+          "cos": 0.445,
+          "ev_sales": 0.44
+        },
+        {
+          "name": "Capri Holdings Ltd",
+          "ticker": "CPRI",
+          "sic4": "3100",
+          "cos": 0.444,
+          "ev_sales": 1.39
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "Axil Brands, Inc.",
+          "ticker": "AXIL",
+          "sic4": "2844",
+          "cos": 0.553,
+          "ev_sales": null
+        },
+        {
+          "name": "NU SKIN ENTERPRISES, INC.",
+          "ticker": "NUS",
+          "sic4": "5122",
+          "cos": 0.527,
+          "ev_sales": 1.14
+        },
+        {
+          "name": "Karbon-X Corp.",
+          "ticker": "KARX",
+          "sic4": "2844",
+          "cos": 0.517,
+          "ev_sales": null
+        }
+      ]
+    },
+    {
+      "pe_house": "DBAG",
+      "name": "Hipp Technology",
+      "pe_sector": "Healthcare",
+      "desc_de": "Entwicklungs- und Fertigungspartner der Medizintechnik 1993 begann Markus Hipp mit der Arbeit an Prototypen und Konstruktionen für medizinische Implantate und Instrumente und gründete die HIPP Präzisionstechnik. Das Unternehmen entwickelte sich sukzessive zu e",
+      "implied_ev_sales_median_csn": 5.0,
+      "intra_ff5_csn_pct": 0.4,
+      "CompanySim-N_top5": [
+        {
+          "name": "Conformis Inc",
+          "ticker": "",
+          "sic4": "3842",
+          "cos": 0.581,
+          "ev_sales": null
+        },
+        {
+          "name": "NUVASIVE INC",
+          "ticker": "",
+          "sic4": "3841",
+          "cos": 0.579,
+          "ev_sales": null
+        },
+        {
+          "name": "INTEGRA LIFESCIENCES HOLDINGS CORP",
+          "ticker": "IART",
+          "sic4": "3841",
+          "cos": 0.571,
+          "ev_sales": 4.29
+        },
+        {
+          "name": "STAAR SURGICAL CO",
+          "ticker": "STAA",
+          "sic4": "3851",
+          "cos": 0.571,
+          "ev_sales": null
+        },
+        {
+          "name": "Acutus Medical, Inc.",
+          "ticker": "",
+          "sic4": "3841",
+          "cos": 0.571,
+          "ev_sales": 55.04
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "Anika Therapeutics, Inc.",
+          "ticker": "ANIK",
+          "sic4": "3841",
+          "cos": 0.499,
+          "ev_sales": 4.18
+        },
+        {
+          "name": "INTEGRA LIFESCIENCES HOLDINGS CORP",
+          "ticker": "IART",
+          "sic4": "3841",
+          "cos": 0.49,
+          "ev_sales": 4.29
+        },
+        {
+          "name": "GSG GROUP INC.",
+          "ticker": "",
+          "sic4": "2750",
+          "cos": 0.479,
+          "ev_sales": null
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "Sintx Technologies, Inc.",
+          "ticker": "SINT",
+          "sic4": "3841",
+          "cos": 0.526,
+          "ev_sales": null
+        },
+        {
+          "name": "Conformis Inc",
+          "ticker": "",
+          "sic4": "3842",
+          "cos": 0.521,
+          "ev_sales": null
+        },
+        {
+          "name": "INTRICON CORP",
+          "ticker": "",
+          "sic4": "3670",
+          "cos": 0.52,
+          "ev_sales": 0.41
+        }
+      ]
+    },
+    {
+      "pe_house": "DBAG",
+      "name": "MAIT",
+      "pe_sector": "IT-Services und Software",
+      "desc_de": "IT-Beratungs- und Softwareintegrationsunternehmen Die MAIT Germany GmbH mit Hauptsitz in Rottweil ist die deutsche Landesgesellschaft der MAIT-Gruppe . Die MAIT-Gruppe ist mit mehr als 200 Millionen Euro Umsatz und über 7.000 Kunden der Partner für innovative ",
+      "implied_ev_sales_median_csn": 8.37,
+      "intra_ff5_csn_pct": -7.0,
+      "CompanySim-N_top5": [
+        {
+          "name": "BENTLEY SYSTEMS INC",
+          "ticker": "BSY",
+          "sic4": "7372",
+          "cos": 0.47,
+          "ev_sales": 15.28
+        },
+        {
+          "name": "PTC INC.",
+          "ticker": "PTC",
+          "sic4": "7372",
+          "cos": 0.467,
+          "ev_sales": 10.07
+        },
+        {
+          "name": "Altair Engineering Inc.",
+          "ticker": "",
+          "sic4": "7372",
+          "cos": 0.462,
+          "ev_sales": null
+        },
+        {
+          "name": "ASPENTECH Corp",
+          "ticker": "",
+          "sic4": "7371",
+          "cos": 0.461,
+          "ev_sales": null
+        },
+        {
+          "name": "EPAM Systems, Inc.",
+          "ticker": "EPAM",
+          "sic4": "7371",
+          "cos": 0.46,
+          "ev_sales": 6.96
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "EPAM Systems, Inc.",
+          "ticker": "EPAM",
+          "sic4": "7371",
+          "cos": 0.466,
+          "ev_sales": 6.96
+        },
+        {
+          "name": "NATIONAL INSTRUMENTS CORP",
+          "ticker": "",
+          "sic4": "7372",
+          "cos": 0.449,
+          "ev_sales": null
+        },
+        {
+          "name": "PTC INC.",
+          "ticker": "PTC",
+          "sic4": "7372",
+          "cos": 0.443,
+          "ev_sales": 10.07
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "ASPENTECH Corp",
+          "ticker": "",
+          "sic4": "7371",
+          "cos": 0.522,
+          "ev_sales": null
+        },
+        {
+          "name": "QXO, Inc.",
+          "ticker": "QXO,QXO-PB",
+          "sic4": "5030",
+          "cos": 0.51,
+          "ev_sales": 2.35
+        },
+        {
+          "name": "GSE SYSTEMS INC",
+          "ticker": "",
+          "sic4": "7372",
+          "cos": 0.497,
+          "ev_sales": null
+        }
+      ]
+    },
+    {
+      "pe_house": "DBAG",
+      "name": "MTWH",
+      "pe_sector": "Industrie und IndustryTech",
+      "desc_de": "Hersteller von Metallapplikationen für die Luxusgüter-Industrie Die 2018 in Castelli Calepio in der Nähe von Bergamo gegründete MTW Holding entwirft und fertigt hochwertige Metall-Accessoires für große, ikonische Luxusmodemarken. Das Angebot umfasst Gürtelschn",
+      "implied_ev_sales_median_csn": 1.34,
+      "intra_ff5_csn_pct": 5.1,
+      "CompanySim-N_top5": [
+        {
+          "name": "MOVADO GROUP INC",
+          "ticker": "MOV,MOVAA",
+          "sic4": "3873",
+          "cos": 0.504,
+          "ev_sales": 0.29
+        },
+        {
+          "name": "STARRETT L S CO",
+          "ticker": "",
+          "sic4": "3420",
+          "cos": 0.502,
+          "ev_sales": null
+        },
+        {
+          "name": "SUPERIOR INDUSTRIES INTERNATIONAL INC",
+          "ticker": "",
+          "sic4": "3714",
+          "cos": 0.492,
+          "ev_sales": null
+        },
+        {
+          "name": "Evil Empire Designs, Inc.",
+          "ticker": "",
+          "sic4": "3751",
+          "cos": 0.485,
+          "ev_sales": null
+        },
+        {
+          "name": "Horizon Global Corp",
+          "ticker": "",
+          "sic4": "3714",
+          "cos": 0.482,
+          "ev_sales": 2.67
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "MOVADO GROUP INC",
+          "ticker": "MOV,MOVAA",
+          "sic4": "3873",
+          "cos": 0.468,
+          "ev_sales": 0.29
+        },
+        {
+          "name": "Bergio International, Inc.",
+          "ticker": "",
+          "sic4": "3910",
+          "cos": 0.468,
+          "ev_sales": null
+        },
+        {
+          "name": "Shapeways Holdings, Inc.",
+          "ticker": "",
+          "sic4": "3990",
+          "cos": 0.456,
+          "ev_sales": null
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "Forza Innovations Inc",
+          "ticker": "",
+          "sic4": "3442",
+          "cos": 0.509,
+          "ev_sales": null
+        },
+        {
+          "name": "Outdoor Holding Co",
+          "ticker": "POWW,POWWP",
+          "sic4": "7389",
+          "cos": 0.506,
+          "ev_sales": 10.57
+        },
+        {
+          "name": "Evil Empire Designs, Inc.",
+          "ticker": "",
+          "sic4": "3751",
+          "cos": 0.492,
+          "ev_sales": null
+        }
+      ]
+    },
+    {
+      "pe_house": "DBAG",
+      "name": "Netzkontor",
+      "pe_sector": "Umwelt, Energie und Infrastruktur",
+      "desc_de": "Dienstleistungen für die Telekommunikations- und Strominfrastruktur Die Netzkontor-Gruppe ist ein spezialisierter Dienstleister für kritische Infrastruktur mit klarem Fokus auf Telekommunikations- und Energienetze. Unter ihrem Dach bündelt sie ein breites Spek",
+      "implied_ev_sales_median_csn": 0.67,
+      "intra_ff5_csn_pct": -0.5,
+      "CompanySim-N_top5": [
+        {
+          "name": "Orbital Infrastructure Group, Inc.",
+          "ticker": "",
+          "sic4": "5065",
+          "cos": 0.458,
+          "ev_sales": null
+        },
+        {
+          "name": "IES Holdings, Inc.",
+          "ticker": "IESC",
+          "sic4": "1731",
+          "cos": 0.438,
+          "ev_sales": 0.36
+        },
+        {
+          "name": "HIGH WIRE NETWORKS, INC.",
+          "ticker": "HWNI",
+          "sic4": "4813",
+          "cos": 0.434,
+          "ev_sales": null
+        },
+        {
+          "name": "MYR GROUP INC.",
+          "ticker": "MYRG",
+          "sic4": "1623",
+          "cos": 0.427,
+          "ev_sales": 0.45
+        },
+        {
+          "name": "ISUN, INC.",
+          "ticker": "",
+          "sic4": "3674",
+          "cos": 0.423,
+          "ev_sales": null
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "Orbital Infrastructure Group, Inc.",
+          "ticker": "",
+          "sic4": "5065",
+          "cos": 0.466,
+          "ev_sales": null
+        },
+        {
+          "name": "Ameresco, Inc.",
+          "ticker": "AMRC",
+          "sic4": "1700",
+          "cos": 0.461,
+          "ev_sales": 2.72
+        },
+        {
+          "name": "Primoris Services Corp",
+          "ticker": "PRIM",
+          "sic4": "1623",
+          "cos": 0.461,
+          "ev_sales": 0.37
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "MASTEC INC",
+          "ticker": "MTZ",
+          "sic4": "1623",
+          "cos": 0.551,
+          "ev_sales": 0.94
+        },
+        {
+          "name": "DYCOM INDUSTRIES INC",
+          "ticker": "DY",
+          "sic4": "1623",
+          "cos": 0.542,
+          "ev_sales": 0.95
+        },
+        {
+          "name": "RigNet, Inc.",
+          "ticker": "",
+          "sic4": "4899",
+          "cos": 0.535,
+          "ev_sales": null
+        }
+      ]
+    },
+    {
+      "pe_house": "DBAG",
+      "name": "New Energy",
+      "pe_sector": "Umwelt, Energie und Infrastruktur",
+      "desc_de": "Bauleistungen für Infrastrukturlösungen Die New Energy Gruppe wurde 2023 gegründet, um regionale, mittelständische Unternehmen mit ähnlichen Werten, einer langfristigen Perspektive und einem unternehmerischen Denken unter einem gemeinsamen Dach zusammenzubring",
+      "implied_ev_sales_median_csn": 0.41,
+      "intra_ff5_csn_pct": -0.1,
+      "CompanySim-N_top5": [
+        {
+          "name": "Infrastructure & Energy Alternatives, Inc.",
+          "ticker": "",
+          "sic4": "6770",
+          "cos": 0.457,
+          "ev_sales": null
+        },
+        {
+          "name": "Orbital Infrastructure Group, Inc.",
+          "ticker": "",
+          "sic4": "5065",
+          "cos": 0.43,
+          "ev_sales": null
+        },
+        {
+          "name": "MASTEC INC",
+          "ticker": "MTZ",
+          "sic4": "1623",
+          "cos": 0.425,
+          "ev_sales": 0.94
+        },
+        {
+          "name": "MYR GROUP INC.",
+          "ticker": "MYRG",
+          "sic4": "1623",
+          "cos": 0.423,
+          "ev_sales": 0.45
+        },
+        {
+          "name": "Primoris Services Corp",
+          "ticker": "PRIM",
+          "sic4": "1623",
+          "cos": 0.42,
+          "ev_sales": 0.37
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "Infrastructure & Energy Alternatives, Inc.",
+          "ticker": "",
+          "sic4": "6770",
+          "cos": 0.401,
+          "ev_sales": null
+        },
+        {
+          "name": "Investindustrial Acquisition Corp.",
+          "ticker": "",
+          "sic4": "6770",
+          "cos": 0.4,
+          "ev_sales": null
+        },
+        {
+          "name": "ENBRIDGE INC",
+          "ticker": "ENB,EBBNF,EBBGF,EBGEF,EBRGF,EBRZF,ENBFF,ENBGF,ENBHF,ENBMF,ENBNF,ENBOF,ENBRF,ENBSF,ENFFF,ENNPF",
+          "sic4": "4610",
+          "cos": 0.39,
+          "ev_sales": 6.89
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "ARGAN INC",
+          "ticker": "AGX",
+          "sic4": "1700",
+          "cos": 0.521,
+          "ev_sales": 2.21
+        },
+        {
+          "name": "Limbach Holdings, Inc.",
+          "ticker": "LMB",
+          "sic4": "1700",
+          "cos": 0.515,
+          "ev_sales": 0.21
+        },
+        {
+          "name": "Infrastructure & Energy Alternatives, Inc.",
+          "ticker": "",
+          "sic4": "6770",
+          "cos": 0.512,
+          "ev_sales": null
+        }
+      ]
+    },
+    {
+      "pe_house": "DBAG",
+      "name": "NOKERA",
+      "pe_sector": "Umwelt, Energie und Infrastruktur",
+      "desc_de": "Gebäude in serieller und nachhaltiger Bauweise NOKERA ist die größte technologiebasierte Plattform für die serielle Fertigung mit Holz. Mit industriell gefertigten Systemkomponenten konzipiert und realisiert NOKERA Mehrfamilienhäuser insbesondere für den sozia",
+      "implied_ev_sales_median_csn": 1.13,
+      "intra_ff5_csn_pct": 41.3,
+      "CompanySim-N_top5": [
+        {
+          "name": "New Home Co Inc.",
+          "ticker": "",
+          "sic4": "1531",
+          "cos": 0.414,
+          "ev_sales": null
+        },
+        {
+          "name": "AUSCRETE Corp",
+          "ticker": "",
+          "sic4": "3272",
+          "cos": 0.405,
+          "ev_sales": null
+        },
+        {
+          "name": "Champion Homes, Inc.",
+          "ticker": "SKY",
+          "sic4": "2451",
+          "cos": 0.398,
+          "ev_sales": 1.18
+        },
+        {
+          "name": "KB HOME",
+          "ticker": "KBH",
+          "sic4": "1531",
+          "cos": 0.387,
+          "ev_sales": 0.57
+        },
+        {
+          "name": "LOUISIANA-PACIFIC CORP",
+          "ticker": "LPX",
+          "sic4": "2400",
+          "cos": 0.374,
+          "ev_sales": 1.66
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "FIRST SOLAR, INC.",
+          "ticker": "FSLR",
+          "sic4": "3674",
+          "cos": 0.354,
+          "ev_sales": 3.48
+        },
+        {
+          "name": "Super Micro Computer, Inc.",
+          "ticker": "SMCI,SMCIP",
+          "sic4": "3571",
+          "cos": 0.354,
+          "ev_sales": null
+        },
+        {
+          "name": "Ameresco, Inc.",
+          "ticker": "AMRC",
+          "sic4": "1700",
+          "cos": 0.354,
+          "ev_sales": 2.72
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "Legacy Housing Corp",
+          "ticker": "LEGH",
+          "sic4": "2451",
+          "cos": 0.491,
+          "ev_sales": 2.53
+        },
+        {
+          "name": "Champion Homes, Inc.",
+          "ticker": "SKY",
+          "sic4": "2451",
+          "cos": 0.48,
+          "ev_sales": 1.18
+        },
+        {
+          "name": "New Home Co Inc.",
+          "ticker": "",
+          "sic4": "1531",
+          "cos": 0.473,
+          "ev_sales": null
+        }
+      ]
+    },
+    {
+      "pe_house": "DBAG",
+      "name": "ProMik",
+      "pe_sector": "Industrie und IndustryTech",
+      "desc_de": "Programmier- und Testlösungen im Bereich der Elektronikfertigung Seit der Gründung im Jahr 1995 in Nürnberg hat sich ProMik vom Familienunternehmen zum global tätigen Marktführer für das Programmieren, Testen und Verschlüsseln verschiedenster elektronischer St",
+      "implied_ev_sales_median_csn": 4.4,
+      "intra_ff5_csn_pct": 10.0,
+      "CompanySim-N_top5": [
+        {
+          "name": "DATA I/O CORP",
+          "ticker": "DAIO",
+          "sic4": "3825",
+          "cos": 0.522,
+          "ev_sales": 0.97
+        },
+        {
+          "name": "PERCEPTRON INC/MI",
+          "ticker": "",
+          "sic4": "3827",
+          "cos": 0.511,
+          "ev_sales": null
+        },
+        {
+          "name": "NATIONAL INSTRUMENTS CORP",
+          "ticker": "",
+          "sic4": "7372",
+          "cos": 0.51,
+          "ev_sales": null
+        },
+        {
+          "name": "TERADYNE, INC",
+          "ticker": "TER",
+          "sic4": "3825",
+          "cos": 0.503,
+          "ev_sales": 6.11
+        },
+        {
+          "name": "AEHR TEST SYSTEMS",
+          "ticker": "AEHR",
+          "sic4": "3825",
+          "cos": 0.499,
+          "ev_sales": 2.45
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "NATIONAL INSTRUMENTS CORP",
+          "ticker": "",
+          "sic4": "7372",
+          "cos": 0.491,
+          "ev_sales": null
+        },
+        {
+          "name": "VISHAY INTERTECHNOLOGY INC",
+          "ticker": "VSH",
+          "sic4": "3670",
+          "cos": 0.48,
+          "ev_sales": 1.11
+        },
+        {
+          "name": "DATA I/O CORP",
+          "ticker": "DAIO",
+          "sic4": "3825",
+          "cos": 0.456,
+          "ev_sales": 0.97
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "DATA I/O CORP",
+          "ticker": "DAIO",
+          "sic4": "3825",
+          "cos": 0.554,
+          "ev_sales": 0.97
+        },
+        {
+          "name": "PDF SOLUTIONS INC",
+          "ticker": "PDFS",
+          "sic4": "7372",
+          "cos": 0.542,
+          "ev_sales": 7.7
+        },
+        {
+          "name": "NATIONAL INSTRUMENTS CORP",
+          "ticker": "",
+          "sic4": "7372",
+          "cos": 0.519,
+          "ev_sales": null
+        }
+      ]
+    },
+    {
+      "pe_house": "DBAG",
+      "name": "SignalFisher",
+      "pe_sector": "IT-Services und Software",
+      "desc_de": "Plattform für Cybersecurity-Testing SignalFisher (zuvor: Bug Bounty Switzerland) bietet kontinuierliches, intelligence‑gestütztes Security‑Testing für moderne digitale Umgebungen. Die End‑to‑End‑Plattform kombiniert automatisiertes Scanning, kuratierte Ethical",
+      "implied_ev_sales_median_csn": 12.13,
+      "intra_ff5_csn_pct": 17.5,
+      "CompanySim-N_top5": [
+        {
+          "name": "SecureWorks Corp",
+          "ticker": "",
+          "sic4": "7372",
+          "cos": 0.48,
+          "ev_sales": null
+        },
+        {
+          "name": "QUALYS, INC.",
+          "ticker": "QLYS",
+          "sic4": "7372",
+          "cos": 0.477,
+          "ev_sales": 12.92
+        },
+        {
+          "name": "Mandiant, Inc.",
+          "ticker": "",
+          "sic4": "3577",
+          "cos": 0.469,
+          "ev_sales": null
+        },
+        {
+          "name": "Tenable Holdings, Inc.",
+          "ticker": "TENB",
+          "sic4": "7372",
+          "cos": 0.467,
+          "ev_sales": 11.4
+        },
+        {
+          "name": "CYNERGISTEK, INC",
+          "ticker": "",
+          "sic4": "7389",
+          "cos": 0.465,
+          "ev_sales": null
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "QUALYS, INC.",
+          "ticker": "QLYS",
+          "sic4": "7372",
+          "cos": 0.408,
+          "ev_sales": 12.92
+        },
+        {
+          "name": "Rapid7, Inc.",
+          "ticker": "RPD",
+          "sic4": "7372",
+          "cos": 0.365,
+          "ev_sales": 10.58
+        },
+        {
+          "name": "EPAM Systems, Inc.",
+          "ticker": "EPAM",
+          "sic4": "7371",
+          "cos": 0.362,
+          "ev_sales": 6.96
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "QUALYS, INC.",
+          "ticker": "QLYS",
+          "sic4": "7372",
+          "cos": 0.634,
+          "ev_sales": 12.92
+        },
+        {
+          "name": "Tenable Holdings, Inc.",
+          "ticker": "TENB",
+          "sic4": "7372",
+          "cos": 0.632,
+          "ev_sales": 11.4
+        },
+        {
+          "name": "Rapid7, Inc.",
+          "ticker": "RPD",
+          "sic4": "7372",
+          "cos": 0.625,
+          "ev_sales": 10.58
+        }
+      ]
+    },
+    {
+      "pe_house": "DBAG",
+      "name": "TNL",
+      "pe_sector": "Umwelt, Energie und Infrastruktur",
+      "desc_de": "Umweltplanung und Genehmigungsberatung im Bereich der Energie- und Verkehrsinfrastruktur TNL ist ein spezialisierter Anbieter von Umweltplanungs-, Genehmigungsberatungs- und Bauausführungsdienstleistungen für komplexe Infrastrukturprojekte. Das 1994 von Frank ",
+      "implied_ev_sales_median_csn": 0.96,
+      "intra_ff5_csn_pct": 10.0,
+      "CompanySim-N_top5": [
+        {
+          "name": "TETRA TECH INC",
+          "ticker": "TTEK",
+          "sic4": "8711",
+          "cos": 0.374,
+          "ev_sales": 0.44
+        },
+        {
+          "name": "Infrastructure & Energy Alternatives, Inc.",
+          "ticker": "",
+          "sic4": "6770",
+          "cos": 0.37,
+          "ev_sales": null
+        },
+        {
+          "name": "UNITED CAPITAL CONSULTANTS INC.",
+          "ticker": "",
+          "sic4": "8741",
+          "cos": 0.365,
+          "ev_sales": null
+        },
+        {
+          "name": "Charah Solutions, Inc.",
+          "ticker": "",
+          "sic4": "4955",
+          "cos": 0.356,
+          "ev_sales": null
+        },
+        {
+          "name": "ATLAS TECHNICAL CONSULTANTS, INC.",
+          "ticker": "",
+          "sic4": "8742",
+          "cos": 0.355,
+          "ev_sales": null
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "TETRA TECH INC",
+          "ticker": "TTEK",
+          "sic4": "8711",
+          "cos": 0.392,
+          "ev_sales": 0.44
+        },
+        {
+          "name": "Ameresco, Inc.",
+          "ticker": "AMRC",
+          "sic4": "1700",
+          "cos": 0.376,
+          "ev_sales": 2.72
+        },
+        {
+          "name": "Charah Solutions, Inc.",
+          "ticker": "",
+          "sic4": "4955",
+          "cos": 0.376,
+          "ev_sales": null
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "TETRA TECH INC",
+          "ticker": "TTEK",
+          "sic4": "8711",
+          "cos": 0.506,
+          "ev_sales": 0.44
+        },
+        {
+          "name": "EXPONENT INC",
+          "ticker": "EXPO",
+          "sic4": "8742",
+          "cos": 0.505,
+          "ev_sales": 10.76
+        },
+        {
+          "name": "GSE SYSTEMS INC",
+          "ticker": "",
+          "sic4": "7372",
+          "cos": 0.488,
+          "ev_sales": null
+        }
+      ]
+    },
+    {
+      "pe_house": "DBAG",
+      "name": "UNITY",
+      "pe_sector": "IT-Services und Software",
+      "desc_de": "Beratungsunternehmen für Technologie- und Digitalisierungs-Transformation UNITY ist die Managementberatung für Innovation und Transformation. Sie befähigt Global Player, mittelständische Unternehmen und Auftraggeber der öffentlichen Hand, den digitalen Wandel ",
+      "implied_ev_sales_median_csn": 2.01,
+      "intra_ff5_csn_pct": 13.7,
+      "CompanySim-N_top5": [
+        {
+          "name": "Information Services Group Inc.",
+          "ticker": "III",
+          "sic4": "8742",
+          "cos": 0.491,
+          "ev_sales": 0.74
+        },
+        {
+          "name": "Genpact LTD",
+          "ticker": "G",
+          "sic4": "8742",
+          "cos": 0.485,
+          "ev_sales": 2.29
+        },
+        {
+          "name": "Accenture plc",
+          "ticker": "ACN",
+          "sic4": "7389",
+          "cos": 0.477,
+          "ev_sales": 3.63
+        },
+        {
+          "name": "FORRESTER RESEARCH, INC.",
+          "ticker": "FORR",
+          "sic4": "8700",
+          "cos": 0.475,
+          "ev_sales": 1.76
+        },
+        {
+          "name": "COGNIZANT TECHNOLOGY SOLUTIONS CORP",
+          "ticker": "CTSH",
+          "sic4": "7371",
+          "cos": 0.471,
+          "ev_sales": 2.58
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "Information Services Group Inc.",
+          "ticker": "III",
+          "sic4": "8742",
+          "cos": 0.481,
+          "ev_sales": 0.74
+        },
+        {
+          "name": "Genpact LTD",
+          "ticker": "G",
+          "sic4": "8742",
+          "cos": 0.471,
+          "ev_sales": 2.29
+        },
+        {
+          "name": "VIRTUSA CORP",
+          "ticker": "",
+          "sic4": "7371",
+          "cos": 0.47,
+          "ev_sales": 0.54
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "RESOURCES CONNECTION, INC.",
+          "ticker": "RGP",
+          "sic4": "7389",
+          "cos": 0.523,
+          "ev_sales": 0.56
+        },
+        {
+          "name": "FTI CONSULTING, INC",
+          "ticker": "FCN",
+          "sic4": "8742",
+          "cos": 0.492,
+          "ev_sales": 1.7
+        },
+        {
+          "name": "Information Services Group Inc.",
+          "ticker": "III",
+          "sic4": "8742",
+          "cos": 0.488,
+          "ev_sales": 0.74
+        }
+      ]
+    },
+    {
+      "pe_house": "DBAG",
+      "name": "Vected",
+      "pe_sector": "Industrie und IndustryTech",
+      "desc_de": "High-End Wärmebildgeräte Vected wurde 2012 gegründet und ist heute ein Hidden-Champion in der Optronik für Verteidigung und Sicherheit. Kern des Geschäfts sind die Entwicklung und Herstellung sowie Justierung von Wärmebildgeräten, und deren Integration in eins",
+      "implied_ev_sales_median_csn": 6.59,
+      "intra_ff5_csn_pct": 6.9,
+      "CompanySim-N_top5": [
+        {
+          "name": "Teledyne FLIR, LLC",
+          "ticker": "",
+          "sic4": "3812",
+          "cos": 0.58,
+          "ev_sales": null
+        },
+        {
+          "name": "PERCEPTRON INC/MI",
+          "ticker": "",
+          "sic4": "3827",
+          "cos": 0.519,
+          "ev_sales": null
+        },
+        {
+          "name": "COGNEX CORP",
+          "ticker": "CGNX",
+          "sic4": "3823",
+          "cos": 0.484,
+          "ev_sales": 16.76
+        },
+        {
+          "name": "FARO TECHNOLOGIES INC",
+          "ticker": "",
+          "sic4": "3829",
+          "cos": 0.483,
+          "ev_sales": null
+        },
+        {
+          "name": "LIGHTPATH TECHNOLOGIES INC",
+          "ticker": "LPTH",
+          "sic4": "3674",
+          "cos": 0.478,
+          "ev_sales": 2.89
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "Teledyne FLIR, LLC",
+          "ticker": "",
+          "sic4": "3812",
+          "cos": 0.452,
+          "ev_sales": null
+        },
+        {
+          "name": "V2X, Inc.",
+          "ticker": "VVX",
+          "sic4": "8744",
+          "cos": 0.42,
+          "ev_sales": 0.48
+        },
+        {
+          "name": "MERCURY SYSTEMS INC",
+          "ticker": "MRCY",
+          "sic4": "3670",
+          "cos": 0.408,
+          "ev_sales": 5.87
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "Teledyne FLIR, LLC",
+          "ticker": "",
+          "sic4": "3812",
+          "cos": 0.582,
+          "ev_sales": null
+        },
+        {
+          "name": "PERCEPTRON INC/MI",
+          "ticker": "",
+          "sic4": "3827",
+          "cos": 0.55,
+          "ev_sales": null
+        },
+        {
+          "name": "MICROVISION, INC.",
+          "ticker": "MVIS",
+          "sic4": "3679",
+          "cos": 0.536,
+          "ev_sales": null
+        }
+      ]
+    },
+    {
+      "pe_house": "DBAG",
+      "name": "vhf",
+      "pe_sector": "Healthcare",
+      "desc_de": "CNC-Fräsmaschinen und entsprechende Werkzeuge für Dental, Industrie und Werbetechnik vhf mit Sitz in Ammerbuch (Baden-Württemberg) entwickelt und produziert computergesteuerte Fräsmaschinen. Diese werden vor allem von Dentallaboren und Zahnärzten zur Anfertigu",
+      "implied_ev_sales_median_csn": 4.29,
+      "intra_ff5_csn_pct": -0.1,
+      "CompanySim-N_top5": [
+        {
+          "name": "HURCO COMPANIES INC",
+          "ticker": "HURC",
+          "sic4": "3823",
+          "cos": 0.508,
+          "ev_sales": 0.82
+        },
+        {
+          "name": "PERCEPTRON INC/MI",
+          "ticker": "",
+          "sic4": "3827",
+          "cos": 0.505,
+          "ev_sales": null
+        },
+        {
+          "name": "3D SYSTEMS CORP",
+          "ticker": "DDD",
+          "sic4": "7372",
+          "cos": 0.483,
+          "ev_sales": 2.13
+        },
+        {
+          "name": "SONO TEK CORP",
+          "ticker": "SOTK",
+          "sic4": "3559",
+          "cos": 0.471,
+          "ev_sales": 4.31
+        },
+        {
+          "name": "IPG PHOTONICS CORP",
+          "ticker": "IPGP",
+          "sic4": "3674",
+          "cos": 0.466,
+          "ev_sales": 9.19
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "3D SYSTEMS CORP",
+          "ticker": "DDD",
+          "sic4": "7372",
+          "cos": 0.452,
+          "ev_sales": 2.13
+        },
+        {
+          "name": "DENTSPLY SIRONA Inc.",
+          "ticker": "XRAY",
+          "sic4": "3843",
+          "cos": 0.416,
+          "ev_sales": 3.93
+        },
+        {
+          "name": "Envista Holdings Corp",
+          "ticker": "NVST",
+          "sic4": "3843",
+          "cos": 0.411,
+          "ev_sales": 2.79
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "HURCO COMPANIES INC",
+          "ticker": "HURC",
+          "sic4": "3823",
+          "cos": 0.494,
+          "ev_sales": 0.82
+        },
+        {
+          "name": "PERCEPTRON INC/MI",
+          "ticker": "",
+          "sic4": "3827",
+          "cos": 0.489,
+          "ev_sales": null
+        },
+        {
+          "name": "ExOne Co",
+          "ticker": "",
+          "sic4": "3555",
+          "cos": 0.476,
+          "ev_sales": null
+        }
+      ]
+    },
+    {
+      "pe_house": "INDUS",
+      "name": "Advanced Flow Technologies",
+      "pe_sector": "Engineering",
+      "desc_de": "Komponenten und Systeme zur Steuerung von Flüssigkeiten und Gasen in industriellen Anwendungen Die Advanced Flow Technologies Group vereint Spezialmarken, die Lösungen für den sicheren Umgang mit Flüssigkeiten, Gasen und anderen Medien entwickeln, produzieren ",
+      "implied_ev_sales_median_csn": 3.02,
+      "intra_ff5_csn_pct": 16.5,
+      "CompanySim-N_top5": [
+        {
+          "name": "SPX FLOW, Inc.",
+          "ticker": "",
+          "sic4": "3540",
+          "cos": 0.57,
+          "ev_sales": null
+        },
+        {
+          "name": "FLOWSERVE CORP",
+          "ticker": "FLS",
+          "sic4": "3561",
+          "cos": 0.562,
+          "ev_sales": 1.46
+        },
+        {
+          "name": "IDEX CORP /DE/",
+          "ticker": "IEX",
+          "sic4": "3561",
+          "cos": 0.559,
+          "ev_sales": 6.46
+        },
+        {
+          "name": "CIRCOR INTERNATIONAL INC",
+          "ticker": "",
+          "sic4": "3490",
+          "cos": 0.547,
+          "ev_sales": null
+        },
+        {
+          "name": "GRACO INC",
+          "ticker": "GGG",
+          "sic4": "3561",
+          "cos": 0.53,
+          "ev_sales": 7.22
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "APPLIED INDUSTRIAL TECHNOLOGIES INC",
+          "ticker": "AIT",
+          "sic4": "5080",
+          "cos": 0.514,
+          "ev_sales": 1.11
+        },
+        {
+          "name": "Crane NXT, Co.",
+          "ticker": "CXT",
+          "sic4": "3490",
+          "cos": 0.511,
+          "ev_sales": 0.64
+        },
+        {
+          "name": "IDEX CORP /DE/",
+          "ticker": "IEX",
+          "sic4": "3561",
+          "cos": 0.505,
+          "ev_sales": 6.46
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "IDEX CORP /DE/",
+          "ticker": "IEX",
+          "sic4": "3561",
+          "cos": 0.606,
+          "ev_sales": 6.46
+        },
+        {
+          "name": "FLOWSERVE CORP",
+          "ticker": "FLS",
+          "sic4": "3561",
+          "cos": 0.588,
+          "ev_sales": 1.46
+        },
+        {
+          "name": "SPX FLOW, Inc.",
+          "ticker": "",
+          "sic4": "3540",
+          "cos": 0.578,
+          "ev_sales": null
+        }
+      ]
+    },
+    {
+      "pe_house": "INDUS",
+      "name": "ANCOTECH Group",
+      "pe_sector": "Infrastructure",
+      "desc_de": "Spezialist für Bewehrungs- und Transportankersysteme Die ANCOTECH Gruppe mit ihren Tochterunternehmen in der Schweiz und Deutschland ist ein auf Bewehrungs- und Verankerungstechnik spezialisiertes Unternehmen und produziert mit ca. 100 Mitarbeitenden Spezialbe",
+      "implied_ev_sales_median_csn": 0.96,
+      "intra_ff5_csn_pct": 1.5,
+      "CompanySim-N_top5": [
+        {
+          "name": "INSTEEL INDUSTRIES INC",
+          "ticker": "IIIN",
+          "sic4": "3310",
+          "cos": 0.426,
+          "ev_sales": 0.76
+        },
+        {
+          "name": "Simpson Manufacturing Co., Inc.",
+          "ticker": "SSD",
+          "sic4": "3420",
+          "cos": 0.425,
+          "ev_sales": 3.05
+        },
+        {
+          "name": "Otis Worldwide Corp",
+          "ticker": "OTIS",
+          "sic4": "3600",
+          "cos": 0.421,
+          "ev_sales": 2.57
+        },
+        {
+          "name": "BASANITE, INC.",
+          "ticker": "BASA",
+          "sic4": "3990",
+          "cos": 0.412,
+          "ev_sales": null
+        },
+        {
+          "name": "Mayville Engineering Company, Inc.",
+          "ticker": "MEC",
+          "sic4": "3460",
+          "cos": 0.398,
+          "ev_sales": 0.73
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "BENTLEY SYSTEMS INC",
+          "ticker": "BSY",
+          "sic4": "7372",
+          "cos": 0.438,
+          "ev_sales": 15.28
+        },
+        {
+          "name": "NATIONAL INSTRUMENTS CORP",
+          "ticker": "",
+          "sic4": "7372",
+          "cos": 0.435,
+          "ev_sales": null
+        },
+        {
+          "name": "Simpson Manufacturing Co., Inc.",
+          "ticker": "SSD",
+          "sic4": "3420",
+          "cos": 0.417,
+          "ev_sales": 3.05
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "BASANITE, INC.",
+          "ticker": "BASA",
+          "sic4": "3990",
+          "cos": 0.477,
+          "ev_sales": null
+        },
+        {
+          "name": "FOSTER L B CO",
+          "ticker": "FSTR",
+          "sic4": "5051",
+          "cos": 0.473,
+          "ev_sales": 0.39
+        },
+        {
+          "name": "VALMONT INDUSTRIES INC",
+          "ticker": "VMI",
+          "sic4": "3440",
+          "cos": 0.472,
+          "ev_sales": 1.41
+        }
+      ]
+    },
+    {
+      "pe_house": "INDUS",
+      "name": "ASS Maschinenbau",
+      "pe_sector": "Engineering",
+      "desc_de": "Innovator für robotergestützte Greifer- und Automatisierungslösungen Als verlässlicher Ansprechpartner für Greiferteile (EOAT), Roboterhände und Automationsanlagen ist ASS weltweit tätig. Seit 40 Jahren entwickelt das Unternehmen mechatronische Komponenten und",
+      "implied_ev_sales_median_csn": 3.18,
+      "intra_ff5_csn_pct": 15.0,
+      "CompanySim-N_top5": [
+        {
+          "name": "PERCEPTRON INC/MI",
+          "ticker": "",
+          "sic4": "3827",
+          "cos": 0.455,
+          "ev_sales": null
+        },
+        {
+          "name": "COLUMBUS MCKINNON CORP",
+          "ticker": "CMCO",
+          "sic4": "3531",
+          "cos": 0.445,
+          "ev_sales": 1.29
+        },
+        {
+          "name": "MTS SYSTEMS CORP",
+          "ticker": "",
+          "sic4": "3829",
+          "cos": 0.434,
+          "ev_sales": null
+        },
+        {
+          "name": "ROCKWELL AUTOMATION, INC",
+          "ticker": "ROK",
+          "sic4": "3829",
+          "cos": 0.433,
+          "ev_sales": 4.8
+        },
+        {
+          "name": "Otis Worldwide Corp",
+          "ticker": "OTIS",
+          "sic4": "3600",
+          "cos": 0.425,
+          "ev_sales": 2.57
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "LEAR CORP",
+          "ticker": "LEA",
+          "sic4": "3714",
+          "cos": 0.429,
+          "ev_sales": 0.62
+        },
+        {
+          "name": "FLEX LTD.",
+          "ticker": "FLEX",
+          "sic4": "3672",
+          "cos": 0.424,
+          "ev_sales": 0.31
+        },
+        {
+          "name": "Ranpak Holdings Corp.",
+          "ticker": "PACK",
+          "sic4": "2670",
+          "cos": 0.42,
+          "ev_sales": 4.48
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "PERCEPTRON INC/MI",
+          "ticker": "",
+          "sic4": "3827",
+          "cos": 0.476,
+          "ev_sales": null
+        },
+        {
+          "name": "Altra Industrial Motion Corp.",
+          "ticker": "",
+          "sic4": "3569",
+          "cos": 0.476,
+          "ev_sales": null
+        },
+        {
+          "name": "SERVOTRONICS INC /DE/",
+          "ticker": "",
+          "sic4": "3420",
+          "cos": 0.463,
+          "ev_sales": null
+        }
+      ]
+    },
+    {
+      "pe_house": "INDUS",
+      "name": "AURORA",
+      "pe_sector": "Infrastructure",
+      "desc_de": "Führender Anbieter von HVAC-Lösungen AURORA ist ein international tätiges Unternehmen, das HVAC-Lösungen und Komponenten für On- und Off-Road-Fahrzeuge entwickelt und produziert. Die Produkte tragen dazu bei, den Fahrkomfort zu verbessern und gleichzeitig den ",
+      "implied_ev_sales_median_csn": 2.3,
+      "intra_ff5_csn_pct": 14.9,
+      "CompanySim-N_top5": [
+        {
+          "name": "MODEXUS SOLUTIONS, INC.",
+          "ticker": "MOD",
+          "sic4": "3585",
+          "cos": 0.529,
+          "ev_sales": 0.52
+        },
+        {
+          "name": "SPX Technologies, Inc.",
+          "ticker": "SPXC",
+          "sic4": "3540",
+          "cos": 0.495,
+          "ev_sales": 2.35
+        },
+        {
+          "name": "BARNES GROUP INC",
+          "ticker": "",
+          "sic4": "3490",
+          "cos": 0.482,
+          "ev_sales": 0.96
+        },
+        {
+          "name": "Gentherm Inc",
+          "ticker": "THRM",
+          "sic4": "3714",
+          "cos": 0.48,
+          "ev_sales": 2.26
+        },
+        {
+          "name": "AAON, INC.",
+          "ticker": "AAON",
+          "sic4": "3585",
+          "cos": 0.479,
+          "ev_sales": 4.34
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "Garrett Motion Inc.",
+          "ticker": "GTX",
+          "sic4": "3714",
+          "cos": 0.438,
+          "ev_sales": 0.27
+        },
+        {
+          "name": "STANDARD MOTOR PRODUCTS, INC.",
+          "ticker": "SMP",
+          "sic4": "3714",
+          "cos": 0.431,
+          "ev_sales": 0.79
+        },
+        {
+          "name": "DANA Inc",
+          "ticker": "DAN",
+          "sic4": "3714",
+          "cos": 0.421,
+          "ev_sales": 0.66
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "LENNOX INTERNATIONAL INC",
+          "ticker": "LII",
+          "sic4": "3585",
+          "cos": 0.541,
+          "ev_sales": 3.14
+        },
+        {
+          "name": "GENCOR INDUSTRIES INC",
+          "ticker": "GENC",
+          "sic4": "3531",
+          "cos": 0.509,
+          "ev_sales": 1.88
+        },
+        {
+          "name": "Gentherm Inc",
+          "ticker": "THRM",
+          "sic4": "3714",
+          "cos": 0.507,
+          "ev_sales": 2.26
+        }
+      ]
+    },
+    {
+      "pe_house": "INDUS",
+      "name": "BETEK",
+      "pe_sector": "Materials Solutions",
+      "desc_de": "Marktführer für Verschleißlösungen aus Wolframkarbid BETEK gehört zu den weltweit führenden Hartmetallherstellern und produziert hartmetallbestückte Verschleißwerkzeuge, Werkzeugsysteme und Verschleißschutzlösungen, z.B. für den Straßenbau, Bergbau, Spezialtie",
+      "implied_ev_sales_median_csn": 1.7,
+      "intra_ff5_csn_pct": 2.0,
+      "CompanySim-N_top5": [
+        {
+          "name": "KENNAMETAL INC",
+          "ticker": "KMT",
+          "sic4": "3541",
+          "cos": 0.536,
+          "ev_sales": 1.59
+        },
+        {
+          "name": "MATERION Corp",
+          "ticker": "MTRN",
+          "sic4": "3460",
+          "cos": 0.466,
+          "ev_sales": 1.11
+        },
+        {
+          "name": "TIMKEN CO",
+          "ticker": "TKR",
+          "sic4": "3562",
+          "cos": 0.453,
+          "ev_sales": 2.0
+        },
+        {
+          "name": "GRAFTECH INTERNATIONAL LTD",
+          "ticker": "EAF",
+          "sic4": "3620",
+          "cos": 0.439,
+          "ev_sales": 24.46
+        },
+        {
+          "name": "LINCOLN ELECTRIC HOLDINGS INC",
+          "ticker": "LECO",
+          "sic4": "3540",
+          "cos": 0.435,
+          "ev_sales": 2.82
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "TIMKEN CO",
+          "ticker": "TKR",
+          "sic4": "3562",
+          "cos": 0.518,
+          "ev_sales": 2.0
+        },
+        {
+          "name": "KENNAMETAL INC",
+          "ticker": "KMT",
+          "sic4": "3541",
+          "cos": 0.499,
+          "ev_sales": 1.59
+        },
+        {
+          "name": "ALAMO GROUP INC",
+          "ticker": "ALG",
+          "sic4": "3523",
+          "cos": 0.447,
+          "ev_sales": 1.59
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "KENNAMETAL INC",
+          "ticker": "KMT",
+          "sic4": "3541",
+          "cos": 0.518,
+          "ev_sales": 1.59
+        },
+        {
+          "name": "P&F INDUSTRIES INC",
+          "ticker": "",
+          "sic4": "3540",
+          "cos": 0.464,
+          "ev_sales": null
+        },
+        {
+          "name": "STANDARD MOTOR PRODUCTS, INC.",
+          "ticker": "SMP",
+          "sic4": "3714",
+          "cos": 0.461,
+          "ev_sales": 0.79
+        }
+      ]
+    },
+    {
+      "pe_house": "INDUS",
+      "name": "BETOMAX systems",
+      "pe_sector": "Infrastructure",
+      "desc_de": "Anbieter von Lösungen für den Betonbau BETOMAX ist ein renommiertes, mittelständisch geprägtes Unternehmen der Bauzulieferindustrie mit leistungsstarken nationalen und internationalen Vertriebsstrukturen. Zu den Kunden und Geschäftspartnern zählen bauausführen",
+      "implied_ev_sales_median_csn": 1.05,
+      "intra_ff5_csn_pct": 7.9,
+      "CompanySim-N_top5": [
+        {
+          "name": "SMITH MIDLAND CORP",
+          "ticker": "SMID",
+          "sic4": "3272",
+          "cos": 0.43,
+          "ev_sales": 0.91
+        },
+        {
+          "name": "Simpson Manufacturing Co., Inc.",
+          "ticker": "SSD",
+          "sic4": "3420",
+          "cos": 0.418,
+          "ev_sales": 3.05
+        },
+        {
+          "name": "BASANITE, INC.",
+          "ticker": "BASA",
+          "sic4": "3990",
+          "cos": 0.417,
+          "ev_sales": null
+        },
+        {
+          "name": "INSTEEL INDUSTRIES INC",
+          "ticker": "IIIN",
+          "sic4": "3310",
+          "cos": 0.409,
+          "ev_sales": 0.76
+        },
+        {
+          "name": "FOSTER L B CO",
+          "ticker": "FSTR",
+          "sic4": "5051",
+          "cos": 0.402,
+          "ev_sales": 0.39
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "MANITOWOC CO INC",
+          "ticker": "MTW",
+          "sic4": "3531",
+          "cos": 0.393,
+          "ev_sales": 0.46
+        },
+        {
+          "name": "AgroFresh Solutions, Inc.",
+          "ticker": "",
+          "sic4": "2870",
+          "cos": 0.39,
+          "ev_sales": null
+        },
+        {
+          "name": "FOSTER L B CO",
+          "ticker": "FSTR",
+          "sic4": "5051",
+          "cos": 0.389,
+          "ev_sales": 0.39
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "VALMONT INDUSTRIES INC",
+          "ticker": "VMI",
+          "sic4": "3440",
+          "cos": 0.481,
+          "ev_sales": 1.41
+        },
+        {
+          "name": "FOSTER L B CO",
+          "ticker": "FSTR",
+          "sic4": "5051",
+          "cos": 0.472,
+          "ev_sales": 0.39
+        },
+        {
+          "name": "Simpson Manufacturing Co., Inc.",
+          "ticker": "SSD",
+          "sic4": "3420",
+          "cos": 0.469,
+          "ev_sales": 3.05
+        }
+      ]
+    },
+    {
+      "pe_house": "INDUS",
+      "name": "BILSTEIN & SIEKERMANN",
+      "pe_sector": "Materials Solutions",
+      "desc_de": "Lieferant von präzisionskaltgeformten und bearbeiteten Bauteilen BILSTEIN & SIEKERMANN produziert Kaltfließpress- und Drehteile sowie Verschlussschrauben aus Stahl, Messing und Aluminium – vorwiegend für die Automobilindustrie, den Maschinenbau und andere High",
+      "implied_ev_sales_median_csn": 0.73,
+      "intra_ff5_csn_pct": 3.6,
+      "CompanySim-N_top5": [
+        {
+          "name": "CHICAGO RIVET & MACHINE CO",
+          "ticker": "CVR",
+          "sic4": "3540",
+          "cos": 0.47,
+          "ev_sales": 0.71
+        },
+        {
+          "name": "TIMKEN CO",
+          "ticker": "TKR",
+          "sic4": "3562",
+          "cos": 0.454,
+          "ev_sales": 2.0
+        },
+        {
+          "name": "SUPERIOR INDUSTRIES INTERNATIONAL INC",
+          "ticker": "",
+          "sic4": "3714",
+          "cos": 0.438,
+          "ev_sales": null
+        },
+        {
+          "name": "Mayville Engineering Company, Inc.",
+          "ticker": "MEC",
+          "sic4": "3460",
+          "cos": 0.438,
+          "ev_sales": 0.73
+        },
+        {
+          "name": "MERITOR, INC.",
+          "ticker": "",
+          "sic4": "3714",
+          "cos": 0.434,
+          "ev_sales": null
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "NN INC",
+          "ticker": "NNBR",
+          "sic4": "3540",
+          "cos": 0.415,
+          "ev_sales": 0.73
+        },
+        {
+          "name": "PARK OHIO HOLDINGS CORP",
+          "ticker": "PKOH",
+          "sic4": "3460",
+          "cos": 0.401,
+          "ev_sales": 0.74
+        },
+        {
+          "name": "MSC INDUSTRIAL DIRECT CO INC",
+          "ticker": "MSM",
+          "sic4": "5084",
+          "cos": 0.396,
+          "ev_sales": 1.59
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "Forza Innovations Inc",
+          "ticker": "",
+          "sic4": "3442",
+          "cos": 0.46,
+          "ev_sales": null
+        },
+        {
+          "name": "Outdoor Holding Co",
+          "ticker": "POWW,POWWP",
+          "sic4": "7389",
+          "cos": 0.455,
+          "ev_sales": 10.57
+        },
+        {
+          "name": "TECHPRECISION CORP",
+          "ticker": "TPCS",
+          "sic4": "3440",
+          "cos": 0.446,
+          "ev_sales": 10.14
+        }
+      ]
+    },
+    {
+      "pe_house": "INDUS",
+      "name": "BUDDE Fördertechnik",
+      "pe_sector": "Engineering",
+      "desc_de": "Spezialist für Förder- und Materialflusssysteme BUDDE Fördertechnik ist einer der führenden Anbieter von Fördertechnik-Anlagen. Zur Gestaltung von Materialflüssen und der Betriebslogistik bietet BUDDE sowohl einzelne Standard-Elemente als auch individuelle Sys",
+      "implied_ev_sales_median_csn": 1.29,
+      "intra_ff5_csn_pct": -5.6,
+      "CompanySim-N_top5": [
+        {
+          "name": "Otis Worldwide Corp",
+          "ticker": "OTIS",
+          "sic4": "3600",
+          "cos": 0.413,
+          "ev_sales": 2.57
+        },
+        {
+          "name": "JBT MAREL Corp",
+          "ticker": "JBTM",
+          "sic4": "3550",
+          "cos": 0.388,
+          "ev_sales": 2.36
+        },
+        {
+          "name": "COLUMBUS MCKINNON CORP",
+          "ticker": "CMCO",
+          "sic4": "3531",
+          "cos": 0.382,
+          "ev_sales": 1.29
+        },
+        {
+          "name": "PERCEPTRON INC/MI",
+          "ticker": "",
+          "sic4": "3827",
+          "cos": 0.381,
+          "ev_sales": null
+        },
+        {
+          "name": "ASTEC INDUSTRIES INC",
+          "ticker": "ASTE",
+          "sic4": "3531",
+          "cos": 0.363,
+          "ev_sales": 1.12
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "AEHR TEST SYSTEMS",
+          "ticker": "AEHR",
+          "sic4": "3825",
+          "cos": 0.418,
+          "ev_sales": 2.45
+        },
+        {
+          "name": "APPLIED INDUSTRIAL TECHNOLOGIES INC",
+          "ticker": "AIT",
+          "sic4": "5080",
+          "cos": 0.413,
+          "ev_sales": 1.11
+        },
+        {
+          "name": "DUOS TECHNOLOGIES GROUP, INC.",
+          "ticker": "DUOT",
+          "sic4": "7372",
+          "cos": 0.412,
+          "ev_sales": 1.36
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "GENCOR INDUSTRIES INC",
+          "ticker": "GENC",
+          "sic4": "3531",
+          "cos": 0.481,
+          "ev_sales": 1.88
+        },
+        {
+          "name": "WOLF ENERGY SERVICES INC.",
+          "ticker": "",
+          "sic4": "3559",
+          "cos": 0.464,
+          "ev_sales": null
+        },
+        {
+          "name": "Atlantis Glory Inc.",
+          "ticker": "AGLY",
+          "sic4": "8742",
+          "cos": 0.461,
+          "ev_sales": null
+        }
+      ]
+    },
+    {
+      "pe_house": "INDUS",
+      "name": "DECKMA",
+      "pe_sector": "Engineering",
+      "desc_de": "Spezialist für maritime Beleuchtung, Brandmelde- und Korrosionsschutzlösungen Die DECKMA GmbH, 1974 gegründet, zählt zu den führenden Anbietern von Schiffsausrüstung in Europa. Das Unternehmen ist auf Feuermeldeanlagen, technische und dekorative Beleuchtung so",
+      "implied_ev_sales_median_csn": 0.84,
+      "intra_ff5_csn_pct": -0.0,
+      "CompanySim-N_top5": [
+        {
+          "name": "VIDEO DISPLAY CORP",
+          "ticker": "",
+          "sic4": "3670",
+          "cos": 0.448,
+          "ev_sales": 0.59
+        },
+        {
+          "name": "BARNES GROUP INC",
+          "ticker": "",
+          "sic4": "3490",
+          "cos": 0.425,
+          "ev_sales": 0.96
+        },
+        {
+          "name": "Otis Worldwide Corp",
+          "ticker": "OTIS",
+          "sic4": "3600",
+          "cos": 0.424,
+          "ev_sales": 2.57
+        },
+        {
+          "name": "Kimball Electronics, Inc.",
+          "ticker": "KE",
+          "sic4": "3672",
+          "cos": 0.42,
+          "ev_sales": 0.28
+        },
+        {
+          "name": "PERCEPTRON INC/MI",
+          "ticker": "",
+          "sic4": "3827",
+          "cos": 0.412,
+          "ev_sales": null
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "NOV Inc.",
+          "ticker": "NOV",
+          "sic4": "3533",
+          "cos": 0.427,
+          "ev_sales": 0.89
+        },
+        {
+          "name": "DAKTRONICS INC /SD/",
+          "ticker": "DAKT",
+          "sic4": "3990",
+          "cos": 0.418,
+          "ev_sales": 0.28
+        },
+        {
+          "name": "LAM RESEARCH CORP",
+          "ticker": "LRCX",
+          "sic4": "3559",
+          "cos": 0.413,
+          "ev_sales": 0.69
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "SCHMITT INDUSTRIES INC",
+          "ticker": "",
+          "sic4": "3823",
+          "cos": 0.469,
+          "ev_sales": 2.31
+        },
+        {
+          "name": "Pacific Green Technologies Inc.",
+          "ticker": "",
+          "sic4": "4955",
+          "cos": 0.462,
+          "ev_sales": 0.32
+        },
+        {
+          "name": "U.S. Lighting Group, Inc.",
+          "ticker": "",
+          "sic4": "3640",
+          "cos": 0.46,
+          "ev_sales": 5.04
+        }
+      ]
+    },
+    {
+      "pe_house": "INDUS",
+      "name": "DSG",
+      "pe_sector": "Materials Solutions",
+      "desc_de": "Hersteller von Schaltschrank- und Gehäusetechnologie Die Dessauer Schaltschrank & Gehäusetechnik GmbH (DSG) ist ein Spezialist für die Entwicklung, Herstellung und den Vertrieb von hochwertigen Schaltschränken, Klemmenkästen, Standpulten, Maschinen-Einhausunge",
+      "implied_ev_sales_median_csn": 1.54,
+      "intra_ff5_csn_pct": -0.7,
+      "CompanySim-N_top5": [
+        {
+          "name": "POWELL INDUSTRIES INC",
+          "ticker": "POWL",
+          "sic4": "3613",
+          "cos": 0.422,
+          "ev_sales": null
+        },
+        {
+          "name": "Otis Worldwide Corp",
+          "ticker": "OTIS",
+          "sic4": "3600",
+          "cos": 0.406,
+          "ev_sales": 2.57
+        },
+        {
+          "name": "CHART INDUSTRIES INC",
+          "ticker": "",
+          "sic4": "3443",
+          "cos": 0.397,
+          "ev_sales": null
+        },
+        {
+          "name": "AZZ INC",
+          "ticker": "AZZ",
+          "sic4": "3470",
+          "cos": 0.395,
+          "ev_sales": 1.21
+        },
+        {
+          "name": "Kimball Electronics, Inc.",
+          "ticker": "KE",
+          "sic4": "3672",
+          "cos": 0.393,
+          "ev_sales": 0.28
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "SOLAREDGE TECHNOLOGIES, INC.",
+          "ticker": "SEDG",
+          "sic4": "3674",
+          "cos": 0.424,
+          "ev_sales": 10.2
+        },
+        {
+          "name": "Super Micro Computer, Inc.",
+          "ticker": "SMCI,SMCIP",
+          "sic4": "3571",
+          "cos": 0.417,
+          "ev_sales": null
+        },
+        {
+          "name": "VISHAY INTERTECHNOLOGY INC",
+          "ticker": "VSH",
+          "sic4": "3670",
+          "cos": 0.417,
+          "ev_sales": 1.11
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "nVent Electric plc",
+          "ticker": "NVT",
+          "sic4": "3550",
+          "cos": 0.529,
+          "ev_sales": 2.36
+        },
+        {
+          "name": "Atkore Inc.",
+          "ticker": "",
+          "sic4": "3690",
+          "cos": 0.527,
+          "ev_sales": null
+        },
+        {
+          "name": "Mayville Engineering Company, Inc.",
+          "ticker": "MEC",
+          "sic4": "3460",
+          "cos": 0.518,
+          "ev_sales": 0.73
+        }
+      ]
+    },
+    {
+      "pe_house": "INDUS",
+      "name": "eltherm",
+      "pe_sector": "Engineering",
+      "desc_de": "Experte für elektrische Begleitheizungslösungen Die eltherm Gruppe ist ein global agierendes Unternehmen und ein Spezialist sowie Komplettanbieter für elektrische Begleitheizung. Das Unternehmen bietet umfassende Lösungen und stellt sowohl Produkte für den Fro",
+      "implied_ev_sales_median_csn": 2.51,
+      "intra_ff5_csn_pct": -2.5,
+      "CompanySim-N_top5": [
+        {
+          "name": "Thermon Group Holdings, Inc.",
+          "ticker": "",
+          "sic4": "3620",
+          "cos": 0.451,
+          "ev_sales": null
+        },
+        {
+          "name": "TECOGEN INC.",
+          "ticker": "TGEN",
+          "sic4": "3585",
+          "cos": 0.413,
+          "ev_sales": 1.02
+        },
+        {
+          "name": "SMITH A O CORP",
+          "ticker": "AOS",
+          "sic4": "3630",
+          "cos": 0.412,
+          "ev_sales": 2.92
+        },
+        {
+          "name": "Trutankless, Inc.",
+          "ticker": "TKLS",
+          "sic4": "3630",
+          "cos": 0.406,
+          "ev_sales": 51.42
+        },
+        {
+          "name": "Otis Worldwide Corp",
+          "ticker": "OTIS",
+          "sic4": "3600",
+          "cos": 0.405,
+          "ev_sales": 2.57
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "Thermon Group Holdings, Inc.",
+          "ticker": "",
+          "sic4": "3620",
+          "cos": 0.444,
+          "ev_sales": null
+        },
+        {
+          "name": "Commercial Vehicle Group, Inc.",
+          "ticker": "CVGI",
+          "sic4": "3714",
+          "cos": 0.384,
+          "ev_sales": 0.51
+        },
+        {
+          "name": "GENERAC HOLDINGS INC.",
+          "ticker": "GNRC",
+          "sic4": "3621",
+          "cos": 0.382,
+          "ev_sales": 5.8
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "Thermon Group Holdings, Inc.",
+          "ticker": "",
+          "sic4": "3620",
+          "cos": 0.573,
+          "ev_sales": null
+        },
+        {
+          "name": "Gentherm Inc",
+          "ticker": "THRM",
+          "sic4": "3714",
+          "cos": 0.544,
+          "ev_sales": 2.26
+        },
+        {
+          "name": "SMITH A O CORP",
+          "ticker": "AOS",
+          "sic4": "3630",
+          "cos": 0.537,
+          "ev_sales": 2.92
+        }
+      ]
+    },
+    {
+      "pe_house": "INDUS",
+      "name": "FS-BF",
+      "pe_sector": "Infrastructure",
+      "desc_de": "Silikon- und Acryl-Dichtstoffe für Bau und Industrie Seit mehr als 50 Jahren steht FS-BF für kompromisslose Qualität, höchste Kompetenz und innovative Lösungen in den Bereichen Dichten und Kleben. Als führender Private-Label Hersteller mit einem umfangreichen ",
+      "implied_ev_sales_median_csn": 2.03,
+      "intra_ff5_csn_pct": 29.4,
+      "CompanySim-N_top5": [
+        {
+          "name": "FULLER H B CO",
+          "ticker": "FUL",
+          "sic4": "2891",
+          "cos": 0.475,
+          "ev_sales": 1.55
+        },
+        {
+          "name": "CHASE CORP",
+          "ticker": "",
+          "sic4": "3640",
+          "cos": 0.463,
+          "ev_sales": null
+        },
+        {
+          "name": "Kraton Corp",
+          "ticker": "",
+          "sic4": "2821",
+          "cos": 0.445,
+          "ev_sales": null
+        },
+        {
+          "name": "ASHLAND INC.",
+          "ticker": "ASH",
+          "sic4": "5160",
+          "cos": 0.431,
+          "ev_sales": 2.93
+        },
+        {
+          "name": "Trinseo PLC",
+          "ticker": "TSEOQ",
+          "sic4": "2821",
+          "cos": 0.429,
+          "ev_sales": 0.92
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "VISHAY INTERTECHNOLOGY INC",
+          "ticker": "VSH",
+          "sic4": "3670",
+          "cos": 0.375,
+          "ev_sales": 1.11
+        },
+        {
+          "name": "Catalent, Inc.",
+          "ticker": "",
+          "sic4": "2834",
+          "cos": 0.373,
+          "ev_sales": null
+        },
+        {
+          "name": "CSW INDUSTRIALS, INC.",
+          "ticker": "CSW",
+          "sic4": "2891",
+          "cos": 0.371,
+          "ev_sales": 4.24
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "FULLER H B CO",
+          "ticker": "FUL",
+          "sic4": "2891",
+          "cos": 0.471,
+          "ev_sales": 1.55
+        },
+        {
+          "name": "WD 40 CO",
+          "ticker": "WDFC",
+          "sic4": "2890",
+          "cos": 0.46,
+          "ev_sales": 9.03
+        },
+        {
+          "name": "HEXION INC.",
+          "ticker": "",
+          "sic4": "2821",
+          "cos": 0.455,
+          "ev_sales": null
+        }
+      ]
+    },
+    {
+      "pe_house": "INDUS",
+      "name": "GESTALT",
+      "pe_sector": "Engineering",
+      "desc_de": "KI-gesteuerte Automatisierungslösungen für industrielle Effizienz Die 2016 gegründete GESTALT Automation GmbH mit Sitz in Berlin ist ein Industrieintegrator für KI-basierte Smart Inspection Systems. Das Unternehmen entwickelt, integriert und industrialisiert i",
+      "implied_ev_sales_median_csn": 5.66,
+      "intra_ff5_csn_pct": 1.1,
+      "CompanySim-N_top5": [
+        {
+          "name": "PERCEPTRON INC/MI",
+          "ticker": "",
+          "sic4": "3827",
+          "cos": 0.507,
+          "ev_sales": null
+        },
+        {
+          "name": "DUOS TECHNOLOGIES GROUP, INC.",
+          "ticker": "DUOT",
+          "sic4": "7372",
+          "cos": 0.481,
+          "ev_sales": 1.36
+        },
+        {
+          "name": "COGNEX CORP",
+          "ticker": "CGNX",
+          "sic4": "3823",
+          "cos": 0.474,
+          "ev_sales": 16.76
+        },
+        {
+          "name": "Rekor Systems, Inc.",
+          "ticker": "REKR",
+          "sic4": "3669",
+          "cos": 0.444,
+          "ev_sales": 17.72
+        },
+        {
+          "name": "Velodyne Lidar, Inc.",
+          "ticker": "",
+          "sic4": "3569",
+          "cos": 0.438,
+          "ev_sales": null
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "DUOS TECHNOLOGIES GROUP, INC.",
+          "ticker": "DUOT",
+          "sic4": "7372",
+          "cos": 0.452,
+          "ev_sales": 1.36
+        },
+        {
+          "name": "PDF SOLUTIONS INC",
+          "ticker": "PDFS",
+          "sic4": "7372",
+          "cos": 0.431,
+          "ev_sales": 7.7
+        },
+        {
+          "name": "Genpact LTD",
+          "ticker": "G",
+          "sic4": "8742",
+          "cos": 0.428,
+          "ev_sales": 2.29
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "PERCEPTRON INC/MI",
+          "ticker": "",
+          "sic4": "3827",
+          "cos": 0.58,
+          "ev_sales": null
+        },
+        {
+          "name": "COGNEX CORP",
+          "ticker": "CGNX",
+          "sic4": "3823",
+          "cos": 0.566,
+          "ev_sales": 16.76
+        },
+        {
+          "name": "CYBEROPTICS CORP",
+          "ticker": "",
+          "sic4": "3827",
+          "cos": 0.553,
+          "ev_sales": null
+        }
+      ]
+    },
+    {
+      "pe_house": "INDUS",
+      "name": "H. HEITZ",
+      "pe_sector": "Infrastructure",
+      "desc_de": "Echtholzfurnierkanten für hochwertige Möbel Die HEITZ-Gruppe produziert Furnierkanten und Ummantelungsfurniere aus Echtholz für die Möbel- und die Bauelementeindustrie. Produziert wird am Stammsitz in Melle sowie im Zweigwerk im ungarischen Pusztaszabolcs. Zur",
+      "implied_ev_sales_median_csn": 0.52,
+      "intra_ff5_csn_pct": 15.7,
+      "CompanySim-N_top5": [
+        {
+          "name": "AMERICAN WOODMARK CORP",
+          "ticker": "",
+          "sic4": "2430",
+          "cos": 0.423,
+          "ev_sales": null
+        },
+        {
+          "name": "LOUISIANA-PACIFIC CORP",
+          "ticker": "LPX",
+          "sic4": "2400",
+          "cos": 0.417,
+          "ev_sales": 1.66
+        },
+        {
+          "name": "KIMBALL INTERNATIONAL INC",
+          "ticker": "",
+          "sic4": "2510",
+          "cos": 0.41,
+          "ev_sales": null
+        },
+        {
+          "name": "JELD-WEN Holding, Inc.",
+          "ticker": "JELD",
+          "sic4": "2430",
+          "cos": 0.407,
+          "ev_sales": 0.43
+        },
+        {
+          "name": "UFP INDUSTRIES INC",
+          "ticker": "UFPI",
+          "sic4": "2421",
+          "cos": 0.406,
+          "ev_sales": 0.64
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "FLEX LTD.",
+          "ticker": "FLEX",
+          "sic4": "3672",
+          "cos": 0.426,
+          "ev_sales": 0.31
+        },
+        {
+          "name": "STANDARD MOTOR PRODUCTS, INC.",
+          "ticker": "SMP",
+          "sic4": "3714",
+          "cos": 0.424,
+          "ev_sales": 0.79
+        },
+        {
+          "name": "Unique Fabricating, Inc.",
+          "ticker": "",
+          "sic4": "3714",
+          "cos": 0.419,
+          "ev_sales": null
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "MERCER INTERNATIONAL INC.",
+          "ticker": "MERCQ,MERC",
+          "sic4": "2611",
+          "cos": 0.536,
+          "ev_sales": 1.05
+        },
+        {
+          "name": "LOUISIANA-PACIFIC CORP",
+          "ticker": "LPX",
+          "sic4": "2400",
+          "cos": 0.535,
+          "ev_sales": 1.66
+        },
+        {
+          "name": "BOISE CASCADE Co",
+          "ticker": "BCC",
+          "sic4": "5030",
+          "cos": 0.525,
+          "ev_sales": 0.35
+        }
+      ]
+    },
+    {
+      "pe_house": "INDUS",
+      "name": "HAKAMA",
+      "pe_sector": "Materials Solutions",
+      "desc_de": "Präzise gefertigte Blechkomponenten für verschiedene Branchen Die HAKAMA AG ist spezialisiert auf Engineering, Prototyping komplexer Baugruppen und Gehäuse aus Feinblech in Aluminium, Edelstahl und Stahl bis hin zur Serienreife. In enger Zusammenarbeit mit den",
+      "implied_ev_sales_median_csn": 1.72,
+      "intra_ff5_csn_pct": -0.0,
+      "CompanySim-N_top5": [
+        {
+          "name": "STANDEX INTERNATIONAL CORP/DE/",
+          "ticker": "SXI",
+          "sic4": "3580",
+          "cos": 0.392,
+          "ev_sales": 1.72
+        },
+        {
+          "name": "BARNES GROUP INC",
+          "ticker": "",
+          "sic4": "3490",
+          "cos": 0.388,
+          "ev_sales": 0.96
+        },
+        {
+          "name": "Proto Labs Inc",
+          "ticker": "PRLB",
+          "sic4": "3440",
+          "cos": 0.383,
+          "ev_sales": 9.17
+        },
+        {
+          "name": "Mayville Engineering Company, Inc.",
+          "ticker": "MEC",
+          "sic4": "3460",
+          "cos": 0.381,
+          "ev_sales": 0.73
+        },
+        {
+          "name": "SONO TEK CORP",
+          "ticker": "SOTK",
+          "sic4": "3559",
+          "cos": 0.381,
+          "ev_sales": 4.31
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "3D SYSTEMS CORP",
+          "ticker": "DDD",
+          "sic4": "7372",
+          "cos": 0.409,
+          "ev_sales": 2.13
+        },
+        {
+          "name": "Ultra Clean Holdings, Inc.",
+          "ticker": "UCTT",
+          "sic4": "3674",
+          "cos": 0.402,
+          "ev_sales": 0.94
+        },
+        {
+          "name": "SONO TEK CORP",
+          "ticker": "SOTK",
+          "sic4": "3559",
+          "cos": 0.397,
+          "ev_sales": 4.31
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "Forza Innovations Inc",
+          "ticker": "",
+          "sic4": "3442",
+          "cos": 0.494,
+          "ev_sales": null
+        },
+        {
+          "name": "TECHPRECISION CORP",
+          "ticker": "TPCS",
+          "sic4": "3440",
+          "cos": 0.472,
+          "ev_sales": 10.14
+        },
+        {
+          "name": "SIGMATRON INTERNATIONAL INC",
+          "ticker": "",
+          "sic4": "3672",
+          "cos": 0.466,
+          "ev_sales": null
+        }
+      ]
+    },
+    {
+      "pe_house": "INDUS",
+      "name": "Hauff-Technik",
+      "pe_sector": "Infrastructure",
+      "desc_de": "Innovative Dichtungslösungen zum Schutz von Infrastrukturen Hauff-Technik zählt zu den führenden europäischen Herstellern von Abdichtungslösungen für Kabel, Rohre und Hauseinführungen. Seit der Gründung im Jahr 1955 hat sich das Unternehmen von einer kleinen M",
+      "implied_ev_sales_median_csn": 2.32,
+      "intra_ff5_csn_pct": 13.3,
+      "CompanySim-N_top5": [
+        {
+          "name": "CARLISLE COMPANIES INC",
+          "ticker": "CSL",
+          "sic4": "3060",
+          "cos": 0.432,
+          "ev_sales": 2.5
+        },
+        {
+          "name": "nVent Electric plc",
+          "ticker": "NVT",
+          "sic4": "3550",
+          "cos": 0.429,
+          "ev_sales": 2.36
+        },
+        {
+          "name": "BELDEN INC.",
+          "ticker": "BDC",
+          "sic4": "3357",
+          "cos": 0.429,
+          "ev_sales": 1.7
+        },
+        {
+          "name": "PREFORMED LINE PRODUCTS CO",
+          "ticker": "PLPC",
+          "sic4": "1623",
+          "cos": 0.427,
+          "ev_sales": 0.71
+        },
+        {
+          "name": "Cooper-Standard Holdings Inc.",
+          "ticker": "CPS",
+          "sic4": "3714",
+          "cos": 0.425,
+          "ev_sales": null
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "Mueller Water Products, Inc.",
+          "ticker": "MWA",
+          "sic4": "3490",
+          "cos": 0.48,
+          "ev_sales": 2.28
+        },
+        {
+          "name": "ANIXTER INTERNATIONAL INC",
+          "ticker": "",
+          "sic4": "5063",
+          "cos": 0.479,
+          "ev_sales": null
+        },
+        {
+          "name": "ITRON, INC.",
+          "ticker": "ITRI",
+          "sic4": "3825",
+          "cos": 0.478,
+          "ev_sales": 2.08
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "Mueller Water Products, Inc.",
+          "ticker": "MWA",
+          "sic4": "3490",
+          "cos": 0.472,
+          "ev_sales": 2.28
+        },
+        {
+          "name": "nVent Electric plc",
+          "ticker": "NVT",
+          "sic4": "3550",
+          "cos": 0.457,
+          "ev_sales": 2.36
+        },
+        {
+          "name": "MASCO CORP /DE/",
+          "ticker": "MAS",
+          "sic4": "3430",
+          "cos": 0.442,
+          "ev_sales": 2.33
+        }
+      ]
+    },
+    {
+      "pe_house": "INDUS",
+      "name": "HEIBER + SCHRÖDER",
+      "pe_sector": "Engineering",
+      "desc_de": "Spezialmaschinen für Kartonverpackungslösungen Die 1986 gegründete HEIBER + SCHRÖDER Maschinenbau GmbH ist ein mittelständischer Anbieter von Spezialmaschinen für die Kartonageindustrie. Als zuverlässiger Partner für Fenstereinklebe- und Kartonaufrichtemaschin",
+      "implied_ev_sales_median_csn": 2.57,
+      "intra_ff5_csn_pct": 16.7,
+      "CompanySim-N_top5": [
+        {
+          "name": "INTERNATIONAL BALER CORP",
+          "ticker": "",
+          "sic4": "3569",
+          "cos": 0.415,
+          "ev_sales": null
+        },
+        {
+          "name": "Ranpak Holdings Corp.",
+          "ticker": "PACK",
+          "sic4": "2670",
+          "cos": 0.412,
+          "ev_sales": 4.48
+        },
+        {
+          "name": "ACCO BRANDS Corp",
+          "ticker": "ACCO",
+          "sic4": "2780",
+          "cos": 0.386,
+          "ev_sales": 1.11
+        },
+        {
+          "name": "PERCEPTRON INC/MI",
+          "ticker": "",
+          "sic4": "3827",
+          "cos": 0.383,
+          "ev_sales": null
+        },
+        {
+          "name": "SONO TEK CORP",
+          "ticker": "SOTK",
+          "sic4": "3559",
+          "cos": 0.379,
+          "ev_sales": 4.31
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "Ranpak Holdings Corp.",
+          "ticker": "PACK",
+          "sic4": "2670",
+          "cos": 0.428,
+          "ev_sales": 4.48
+        },
+        {
+          "name": "WestRock Co",
+          "ticker": "",
+          "sic4": "2650",
+          "cos": 0.415,
+          "ev_sales": null
+        },
+        {
+          "name": "BERRY GLOBAL GROUP, INC.",
+          "ticker": "",
+          "sic4": "3089",
+          "cos": 0.402,
+          "ev_sales": null
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "Jacksam Corp",
+          "ticker": "",
+          "sic4": "4833",
+          "cos": 0.51,
+          "ev_sales": 3.52
+        },
+        {
+          "name": "Mayville Engineering Company, Inc.",
+          "ticker": "MEC",
+          "sic4": "3460",
+          "cos": 0.489,
+          "ev_sales": 0.73
+        },
+        {
+          "name": "GENCOR INDUSTRIES INC",
+          "ticker": "GENC",
+          "sic4": "3531",
+          "cos": 0.485,
+          "ev_sales": 1.88
+        }
+      ]
+    },
+    {
+      "pe_house": "INDUS",
+      "name": "HELD-Gruppe",
+      "pe_sector": "Engineering",
+      "desc_de": "Modernste Lasertechnologien für die fortschrittliche Fertigung Die 1974 gegründete HELD-Gruppe ist ein mittelständischer, weltweit tätiger Anbieter von Sondermaschinen und -anlagen für hochpräzise Laserschneid- und Laserschweißtechnik. Mit mehr als 50 Jahren E",
+      "implied_ev_sales_median_csn": 2.57,
+      "intra_ff5_csn_pct": 3.4,
+      "CompanySim-N_top5": [
+        {
+          "name": "IPG PHOTONICS CORP",
+          "ticker": "IPGP",
+          "sic4": "3674",
+          "cos": 0.54,
+          "ev_sales": 9.19
+        },
+        {
+          "name": "PERCEPTRON INC/MI",
+          "ticker": "",
+          "sic4": "3827",
+          "cos": 0.527,
+          "ev_sales": null
+        },
+        {
+          "name": "NLIGHT, INC.",
+          "ticker": "LASR",
+          "sic4": "3674",
+          "cos": 0.509,
+          "ev_sales": 5.16
+        },
+        {
+          "name": "LASE Corp.",
+          "ticker": "LASE",
+          "sic4": "3690",
+          "cos": 0.504,
+          "ev_sales": null
+        },
+        {
+          "name": "SONO TEK CORP",
+          "ticker": "SOTK",
+          "sic4": "3559",
+          "cos": 0.459,
+          "ev_sales": 4.31
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "IPG PHOTONICS CORP",
+          "ticker": "IPGP",
+          "sic4": "3674",
+          "cos": 0.492,
+          "ev_sales": 9.19
+        },
+        {
+          "name": "NLIGHT, INC.",
+          "ticker": "LASR",
+          "sic4": "3674",
+          "cos": 0.484,
+          "ev_sales": 5.16
+        },
+        {
+          "name": "VEECO INSTRUMENTS INC",
+          "ticker": "VECO",
+          "sic4": "3559",
+          "cos": 0.441,
+          "ev_sales": 2.29
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "LASE Corp.",
+          "ticker": "LASE",
+          "sic4": "3690",
+          "cos": 0.498,
+          "ev_sales": null
+        },
+        {
+          "name": "NLIGHT, INC.",
+          "ticker": "LASR",
+          "sic4": "3674",
+          "cos": 0.496,
+          "ev_sales": 5.16
+        },
+        {
+          "name": "PERCEPTRON INC/MI",
+          "ticker": "",
+          "sic4": "3827",
+          "cos": 0.484,
+          "ev_sales": null
+        }
+      ]
+    },
+    {
+      "pe_house": "INDUS",
+      "name": "Helmut RÜBSAMEN",
+      "pe_sector": "Materials Solutions",
+      "desc_de": "Experte für hochpräzise Metallumformung, Schweiß- und Montageprozesse Die Helmut Rübsamen GmbH & Co. KG bietet ihren Kunden das volle Spektrum der Umformtechnik. Als eine von wenigen Firmen in Deutschland beherrscht sie neben Stanzen, Ziehen und Formen auch da",
+      "implied_ev_sales_median_csn": 0.76,
+      "intra_ff5_csn_pct": 7.0,
+      "CompanySim-N_top5": [
+        {
+          "name": "Mayville Engineering Company, Inc.",
+          "ticker": "MEC",
+          "sic4": "3460",
+          "cos": 0.418,
+          "ev_sales": 0.73
+        },
+        {
+          "name": "WORTHINGTON ENTERPRISES, INC.",
+          "ticker": "WOR",
+          "sic4": "3310",
+          "cos": 0.418,
+          "ev_sales": 0.75
+        },
+        {
+          "name": "AZZ INC",
+          "ticker": "AZZ",
+          "sic4": "3470",
+          "cos": 0.409,
+          "ev_sales": 1.21
+        },
+        {
+          "name": "AMPCO PITTSBURGH CORP",
+          "ticker": "AP",
+          "sic4": "3561",
+          "cos": 0.404,
+          "ev_sales": 0.24
+        },
+        {
+          "name": "UNIVERSAL STAINLESS & ALLOY PRODUCTS INC",
+          "ticker": "",
+          "sic4": "3312",
+          "cos": 0.402,
+          "ev_sales": 0.48
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "TIMKEN CO",
+          "ticker": "TKR",
+          "sic4": "3562",
+          "cos": 0.431,
+          "ev_sales": 2.0
+        },
+        {
+          "name": "MSC INDUSTRIAL DIRECT CO INC",
+          "ticker": "MSM",
+          "sic4": "5084",
+          "cos": 0.408,
+          "ev_sales": 1.59
+        },
+        {
+          "name": "VISHAY INTERTECHNOLOGY INC",
+          "ticker": "VSH",
+          "sic4": "3670",
+          "cos": 0.408,
+          "ev_sales": 1.11
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "Forza Innovations Inc",
+          "ticker": "",
+          "sic4": "3442",
+          "cos": 0.467,
+          "ev_sales": null
+        },
+        {
+          "name": "TECHPRECISION CORP",
+          "ticker": "TPCS",
+          "sic4": "3440",
+          "cos": 0.458,
+          "ev_sales": 10.14
+        },
+        {
+          "name": "AMPCO PITTSBURGH CORP",
+          "ticker": "AP",
+          "sic4": "3561",
+          "cos": 0.436,
+          "ev_sales": 0.24
+        }
+      ]
+    },
+    {
+      "pe_house": "INDUS",
+      "name": "IEF-Werner",
+      "pe_sector": "Engineering",
+      "desc_de": "Automatisierungssysteme und -komponenten für High-End-Produktionslinien Seit über 45 Jahren entwickelt und fertigt IEF-Werner kompetent und zuverlässig spezialisierte Automatisierungssysteme für Kunden aus der Automobilindustrie, Elektro- und Feinwerktechnik, ",
+      "implied_ev_sales_median_csn": 4.55,
+      "intra_ff5_csn_pct": 7.7,
+      "CompanySim-N_top5": [
+        {
+          "name": "PERCEPTRON INC/MI",
+          "ticker": "",
+          "sic4": "3827",
+          "cos": 0.482,
+          "ev_sales": null
+        },
+        {
+          "name": "COGNEX CORP",
+          "ticker": "CGNX",
+          "sic4": "3823",
+          "cos": 0.439,
+          "ev_sales": 16.76
+        },
+        {
+          "name": "ELECTRO SENSORS INC",
+          "ticker": "",
+          "sic4": "3823",
+          "cos": 0.437,
+          "ev_sales": 5.19
+        },
+        {
+          "name": "MTS SYSTEMS CORP",
+          "ticker": "",
+          "sic4": "3829",
+          "cos": 0.436,
+          "ev_sales": null
+        },
+        {
+          "name": "ROCKWELL AUTOMATION, INC",
+          "ticker": "ROK",
+          "sic4": "3829",
+          "cos": 0.421,
+          "ev_sales": 4.8
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "NATIONAL INSTRUMENTS CORP",
+          "ticker": "",
+          "sic4": "7372",
+          "cos": 0.466,
+          "ev_sales": null
+        },
+        {
+          "name": "Steel Connect LLC",
+          "ticker": "",
+          "sic4": "7389",
+          "cos": 0.457,
+          "ev_sales": null
+        },
+        {
+          "name": "VISHAY INTERTECHNOLOGY INC",
+          "ticker": "VSH",
+          "sic4": "3670",
+          "cos": 0.453,
+          "ev_sales": 1.11
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "ROCKWELL AUTOMATION, INC",
+          "ticker": "ROK",
+          "sic4": "3829",
+          "cos": 0.481,
+          "ev_sales": 4.8
+        },
+        {
+          "name": "PERCEPTRON INC/MI",
+          "ticker": "",
+          "sic4": "3827",
+          "cos": 0.473,
+          "ev_sales": null
+        },
+        {
+          "name": "KULICKE & SOFFA INDUSTRIES INC",
+          "ticker": "KLIC",
+          "sic4": "3674",
+          "cos": 0.455,
+          "ev_sales": 2.86
+        }
+      ]
+    },
+    {
+      "pe_house": "INDUS",
+      "name": "IPETRONIK",
+      "pe_sector": "Engineering",
+      "desc_de": "Umfassende Messlösungen für Fahrzeugtests IPETRONIK erhebt Daten, um die Zukunft der Mobilität sicherer, nachhaltiger und effizienter zu gestalten. Das Unternehmen vereint unter einem Dach Fachwissen in den Bereichen Messhardware, Software und Cloud-Lösungen –",
+      "implied_ev_sales_median_csn": 3.18,
+      "intra_ff5_csn_pct": 18.1,
+      "CompanySim-N_top5": [
+        {
+          "name": "MTS SYSTEMS CORP",
+          "ticker": "",
+          "sic4": "3829",
+          "cos": 0.536,
+          "ev_sales": null
+        },
+        {
+          "name": "PERCEPTRON INC/MI",
+          "ticker": "",
+          "sic4": "3827",
+          "cos": 0.488,
+          "ev_sales": null
+        },
+        {
+          "name": "NATIONAL INSTRUMENTS CORP",
+          "ticker": "",
+          "sic4": "7372",
+          "cos": 0.487,
+          "ev_sales": null
+        },
+        {
+          "name": "Garrett Motion Inc.",
+          "ticker": "GTX",
+          "sic4": "3714",
+          "cos": 0.472,
+          "ev_sales": 0.27
+        },
+        {
+          "name": "METTLER TOLEDO INTERNATIONAL INC/",
+          "ticker": "MTD",
+          "sic4": "3826",
+          "cos": 0.47,
+          "ev_sales": 9.27
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "Vontier Corp",
+          "ticker": "VNT",
+          "sic4": "3824",
+          "cos": 0.469,
+          "ev_sales": 2.6
+        },
+        {
+          "name": "NATIONAL INSTRUMENTS CORP",
+          "ticker": "",
+          "sic4": "7372",
+          "cos": 0.466,
+          "ev_sales": null
+        },
+        {
+          "name": "PDF SOLUTIONS INC",
+          "ticker": "PDFS",
+          "sic4": "7372",
+          "cos": 0.46,
+          "ev_sales": 7.7
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "SCHMITT INDUSTRIES INC",
+          "ticker": "",
+          "sic4": "3823",
+          "cos": 0.575,
+          "ev_sales": 2.31
+        },
+        {
+          "name": "MTS SYSTEMS CORP",
+          "ticker": "",
+          "sic4": "3829",
+          "cos": 0.558,
+          "ev_sales": null
+        },
+        {
+          "name": "PERCEPTRON INC/MI",
+          "ticker": "",
+          "sic4": "3827",
+          "cos": 0.548,
+          "ev_sales": null
+        }
+      ]
+    },
+    {
+      "pe_house": "INDUS",
+      "name": "JUNGMANN",
+      "pe_sector": "Engineering",
+      "desc_de": "Leitstandlösungen für kritische Betriebsabläufe Die JUNGMANN Systemtechnik GmbH & Co. KG (JST) bietet umfassendes Know-how bei der Konzeptionierung, dem Aufbau und der Wartung von Kontrollrauminstallationen. Das Unternehmen aus Neu Wulmstorf entwickelt seit me",
+      "implied_ev_sales_median_csn": 1.92,
+      "intra_ff5_csn_pct": 14.5,
+      "CompanySim-N_top5": [
+        {
+          "name": "VIDEO DISPLAY CORP",
+          "ticker": "",
+          "sic4": "3670",
+          "cos": 0.368,
+          "ev_sales": 0.59
+        },
+        {
+          "name": "NATIONAL INSTRUMENTS CORP",
+          "ticker": "",
+          "sic4": "7372",
+          "cos": 0.361,
+          "ev_sales": null
+        },
+        {
+          "name": "TRIMBLE INC.",
+          "ticker": "TRMB",
+          "sic4": "3829",
+          "cos": 0.346,
+          "ev_sales": 5.56
+        },
+        {
+          "name": "LOGILITY SUPPLY CHAIN SOLUTIONS, INC",
+          "ticker": "",
+          "sic4": "7372",
+          "cos": 0.344,
+          "ev_sales": null
+        },
+        {
+          "name": "DAKTRONICS INC /SD/",
+          "ticker": "DAKT",
+          "sic4": "3990",
+          "cos": 0.344,
+          "ev_sales": 0.28
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "A10 Networks, Inc.",
+          "ticker": "ATEN",
+          "sic4": "3576",
+          "cos": 0.399,
+          "ev_sales": 3.05
+        },
+        {
+          "name": "PARSONS CORP",
+          "ticker": "PSN",
+          "sic4": "7373",
+          "cos": 0.398,
+          "ev_sales": 0.95
+        },
+        {
+          "name": "NATIONAL INSTRUMENTS CORP",
+          "ticker": "",
+          "sic4": "7372",
+          "cos": 0.393,
+          "ev_sales": null
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "GSE SYSTEMS INC",
+          "ticker": "",
+          "sic4": "7372",
+          "cos": 0.484,
+          "ev_sales": null
+        },
+        {
+          "name": "ACORN ENERGY, INC.",
+          "ticker": "ACFN",
+          "sic4": "8711",
+          "cos": 0.476,
+          "ev_sales": 39.33
+        },
+        {
+          "name": "DUOS TECHNOLOGIES GROUP, INC.",
+          "ticker": "DUOT",
+          "sic4": "7372",
+          "cos": 0.473,
+          "ev_sales": 1.36
+        }
+      ]
+    },
+    {
+      "pe_house": "INDUS",
+      "name": "Karl SIMON",
+      "pe_sector": "Materials Solutions",
+      "desc_de": "Lieferant von hochpräzisen gesinterten Metallteilen SIMON ist in die drei Geschäftsfelder Sinterlutions, Tooling und Analytics gegliedert. SIMON Sinterlutions produziert Serienformteile aus Metallpulver für die Automobilindustrie, den Bereich Power Tools sowie",
+      "implied_ev_sales_median_csn": 1.33,
+      "intra_ff5_csn_pct": 12.7,
+      "CompanySim-N_top5": [
+        {
+          "name": "TIMKEN CO",
+          "ticker": "TKR",
+          "sic4": "3562",
+          "cos": 0.528,
+          "ev_sales": 2.0
+        },
+        {
+          "name": "NN INC",
+          "ticker": "NNBR",
+          "sic4": "3540",
+          "cos": 0.504,
+          "ev_sales": 0.73
+        },
+        {
+          "name": "KENNAMETAL INC",
+          "ticker": "KMT",
+          "sic4": "3541",
+          "cos": 0.504,
+          "ev_sales": 1.59
+        },
+        {
+          "name": "MATERION Corp",
+          "ticker": "MTRN",
+          "sic4": "3460",
+          "cos": 0.501,
+          "ev_sales": 1.11
+        },
+        {
+          "name": "RBC Bearings INC",
+          "ticker": "RBC",
+          "sic4": "3562",
+          "cos": 0.5,
+          "ev_sales": 6.04
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "NN INC",
+          "ticker": "NNBR",
+          "sic4": "3540",
+          "cos": 0.484,
+          "ev_sales": 0.73
+        },
+        {
+          "name": "3D SYSTEMS CORP",
+          "ticker": "DDD",
+          "sic4": "7372",
+          "cos": 0.471,
+          "ev_sales": 2.13
+        },
+        {
+          "name": "PARK OHIO INDUSTRIES INC/OH",
+          "ticker": "",
+          "sic4": "3460",
+          "cos": 0.465,
+          "ev_sales": null
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "Forza Innovations Inc",
+          "ticker": "",
+          "sic4": "3442",
+          "cos": 0.506,
+          "ev_sales": null
+        },
+        {
+          "name": "Outdoor Holding Co",
+          "ticker": "POWW,POWWP",
+          "sic4": "7389",
+          "cos": 0.494,
+          "ev_sales": 10.57
+        },
+        {
+          "name": "TECHPRECISION CORP",
+          "ticker": "TPCS",
+          "sic4": "3440",
+          "cos": 0.489,
+          "ev_sales": 10.14
+        }
+      ]
+    },
+    {
+      "pe_house": "INDUS",
+      "name": "MBRAUN",
+      "pe_sector": "Engineering",
+      "desc_de": "Fortschrittliche Glovebox-Lösungen für sensible Anwendungen 1976 als Hersteller von Inertgas-Glovebox-Systemen gegründet, hat MBRAUN seine Produkt- und Dienstleistungsportfolio über die Jahre erweitert und bietet technische Lösungen für die thermische Behandlu",
+      "implied_ev_sales_median_csn": 2.45,
+      "intra_ff5_csn_pct": 13.7,
+      "CompanySim-N_top5": [
+        {
+          "name": "SONO TEK CORP",
+          "ticker": "SOTK",
+          "sic4": "3559",
+          "cos": 0.53,
+          "ev_sales": 4.31
+        },
+        {
+          "name": "CVD EQUIPMENT CORP",
+          "ticker": "CVV",
+          "sic4": "3559",
+          "cos": 0.509,
+          "ev_sales": 1.74
+        },
+        {
+          "name": "VEECO INSTRUMENTS INC",
+          "ticker": "VECO",
+          "sic4": "3559",
+          "cos": 0.506,
+          "ev_sales": 2.29
+        },
+        {
+          "name": "MKS INC",
+          "ticker": "MKSI",
+          "sic4": "3823",
+          "cos": 0.499,
+          "ev_sales": 3.63
+        },
+        {
+          "name": "METTLER TOLEDO INTERNATIONAL INC/",
+          "ticker": "MTD",
+          "sic4": "3826",
+          "cos": 0.487,
+          "ev_sales": 9.27
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "SONO TEK CORP",
+          "ticker": "SOTK",
+          "sic4": "3559",
+          "cos": 0.512,
+          "ev_sales": 4.31
+        },
+        {
+          "name": "METTLER TOLEDO INTERNATIONAL INC/",
+          "ticker": "MTD",
+          "sic4": "3826",
+          "cos": 0.499,
+          "ev_sales": 9.27
+        },
+        {
+          "name": "JBT MAREL Corp",
+          "ticker": "JBTM",
+          "sic4": "3550",
+          "cos": 0.496,
+          "ev_sales": 2.36
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "CVD EQUIPMENT CORP",
+          "ticker": "CVV",
+          "sic4": "3559",
+          "cos": 0.538,
+          "ev_sales": 1.74
+        },
+        {
+          "name": "WOLF ENERGY SERVICES INC.",
+          "ticker": "",
+          "sic4": "3559",
+          "cos": 0.532,
+          "ev_sales": null
+        },
+        {
+          "name": "SCIENTIFIC INDUSTRIES INC",
+          "ticker": "SCND",
+          "sic4": "3826",
+          "cos": 0.531,
+          "ev_sales": 1.97
+        }
+      ]
+    },
+    {
+      "pe_house": "INDUS",
+      "name": "MBN",
+      "pe_sector": "Engineering",
+      "desc_de": "Innovative Lösungen zur Optimierung von Fahrzeugmontageprozessen MBN Maschinenbaubetriebe Neugersdorf entwickelt, fertigt und baut in Sachsen automatisierte Anlagen und Maschinen für die Fahrzeugendmontage und hat inzwischen auch umfangreiche Erfahrungen in de",
+      "implied_ev_sales_median_csn": 1.0,
+      "intra_ff5_csn_pct": 8.6,
+      "CompanySim-N_top5": [
+        {
+          "name": "Otis Worldwide Corp",
+          "ticker": "OTIS",
+          "sic4": "3600",
+          "cos": 0.42,
+          "ev_sales": 2.57
+        },
+        {
+          "name": "PERCEPTRON INC/MI",
+          "ticker": "",
+          "sic4": "3827",
+          "cos": 0.404,
+          "ev_sales": null
+        },
+        {
+          "name": "DANA Inc",
+          "ticker": "DAN",
+          "sic4": "3714",
+          "cos": 0.392,
+          "ev_sales": 0.66
+        },
+        {
+          "name": "COLUMBUS MCKINNON CORP",
+          "ticker": "CMCO",
+          "sic4": "3531",
+          "cos": 0.387,
+          "ev_sales": 1.29
+        },
+        {
+          "name": "BORGWARNER INC",
+          "ticker": "BWA",
+          "sic4": "3714",
+          "cos": 0.386,
+          "ev_sales": 0.9
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "LEAR CORP",
+          "ticker": "LEA",
+          "sic4": "3714",
+          "cos": 0.428,
+          "ev_sales": 0.62
+        },
+        {
+          "name": "Commercial Vehicle Group, Inc.",
+          "ticker": "CVGI",
+          "sic4": "3714",
+          "cos": 0.413,
+          "ev_sales": 0.51
+        },
+        {
+          "name": "NN INC",
+          "ticker": "NNBR",
+          "sic4": "3540",
+          "cos": 0.399,
+          "ev_sales": 0.73
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "CHINA AUTOMOTIVE SYSTEMS INC/2",
+          "ticker": "",
+          "sic4": "3714",
+          "cos": 0.478,
+          "ev_sales": 0.23
+        },
+        {
+          "name": "Mayville Engineering Company, Inc.",
+          "ticker": "MEC",
+          "sic4": "3460",
+          "cos": 0.476,
+          "ev_sales": 0.73
+        },
+        {
+          "name": "KULICKE & SOFFA INDUSTRIES INC",
+          "ticker": "KLIC",
+          "sic4": "3674",
+          "cos": 0.472,
+          "ev_sales": 2.86
+        }
+      ]
+    },
+    {
+      "pe_house": "INDUS",
+      "name": "Mesutronic",
+      "pe_sector": "Engineering",
+      "desc_de": "Zuverlässige Metalldetektionslösungen zur Sicherung der Produktion Die MESUTRONIC GmbH entwickelt und produziert seit über 30 Jahren innovative Metallsuchtechnik für industrielle Anwendungen. Ausgehend vom Firmensitz in Kirchberg im Wald beliefert das Unterneh",
+      "implied_ev_sales_median_csn": 5.19,
+      "intra_ff5_csn_pct": 2.1,
+      "CompanySim-N_top5": [
+        {
+          "name": "PERCEPTRON INC/MI",
+          "ticker": "",
+          "sic4": "3827",
+          "cos": 0.521,
+          "ev_sales": null
+        },
+        {
+          "name": "SONO TEK CORP",
+          "ticker": "SOTK",
+          "sic4": "3559",
+          "cos": 0.471,
+          "ev_sales": 4.31
+        },
+        {
+          "name": "ELECTRO SENSORS INC",
+          "ticker": "",
+          "sic4": "3823",
+          "cos": 0.468,
+          "ev_sales": 5.19
+        },
+        {
+          "name": "COGNEX CORP",
+          "ticker": "CGNX",
+          "sic4": "3823",
+          "cos": 0.452,
+          "ev_sales": 16.76
+        },
+        {
+          "name": "US NUCLEAR CORP.",
+          "ticker": "",
+          "sic4": "3829",
+          "cos": 0.448,
+          "ev_sales": 8.41
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "CYBEROPTICS CORP",
+          "ticker": "",
+          "sic4": "3827",
+          "cos": 0.459,
+          "ev_sales": null
+        },
+        {
+          "name": "ELECTRO SENSORS INC",
+          "ticker": "",
+          "sic4": "3823",
+          "cos": 0.431,
+          "ev_sales": 5.19
+        },
+        {
+          "name": "SONO TEK CORP",
+          "ticker": "SOTK",
+          "sic4": "3559",
+          "cos": 0.425,
+          "ev_sales": 4.31
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "SCHMITT INDUSTRIES INC",
+          "ticker": "",
+          "sic4": "3823",
+          "cos": 0.555,
+          "ev_sales": 2.31
+        },
+        {
+          "name": "PERCEPTRON INC/MI",
+          "ticker": "",
+          "sic4": "3827",
+          "cos": 0.544,
+          "ev_sales": null
+        },
+        {
+          "name": "ELECTRO SENSORS INC",
+          "ticker": "",
+          "sic4": "3823",
+          "cos": 0.542,
+          "ev_sales": 5.19
+        }
+      ]
+    },
+    {
+      "pe_house": "INDUS",
+      "name": "MIGUA",
+      "pe_sector": "Infrastructure",
+      "desc_de": "Dehnfugenprofile für Bauprojekte Ob für Parkhäuser, Flughäfen, Einkaufszentren, Stadien oder andere Architekturprojekte weltweit, MIGUA bietet mit rund 600 Fugenprofilen, Rinnensystemen und Dehnfugenbändern passgenaue und nachhaltige Lösungen für den Bau oder ",
+      "implied_ev_sales_median_csn": 1.66,
+      "intra_ff5_csn_pct": 5.2,
+      "CompanySim-N_top5": [
+        {
+          "name": "CARLISLE COMPANIES INC",
+          "ticker": "CSL",
+          "sic4": "3060",
+          "cos": 0.339,
+          "ev_sales": 2.5
+        },
+        {
+          "name": "ARMSTRONG WORLD INDUSTRIES INC",
+          "ticker": "AWI",
+          "sic4": "3089",
+          "cos": 0.332,
+          "ev_sales": 4.4
+        },
+        {
+          "name": "ADVANCED DRAINAGE SYSTEMS, INC.",
+          "ticker": "WMS",
+          "sic4": "3086",
+          "cos": 0.325,
+          "ev_sales": 4.01
+        },
+        {
+          "name": "APOGEE ENTERPRISES, INC.",
+          "ticker": "APOG",
+          "sic4": "3231",
+          "cos": 0.324,
+          "ev_sales": 0.74
+        },
+        {
+          "name": "Otis Worldwide Corp",
+          "ticker": "OTIS",
+          "sic4": "3600",
+          "cos": 0.323,
+          "ev_sales": 2.57
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "BENTLEY SYSTEMS INC",
+          "ticker": "BSY",
+          "sic4": "7372",
+          "cos": 0.344,
+          "ev_sales": 15.28
+        },
+        {
+          "name": "Ameresco, Inc.",
+          "ticker": "AMRC",
+          "sic4": "1700",
+          "cos": 0.336,
+          "ev_sales": 2.72
+        },
+        {
+          "name": "COMFORT SYSTEMS USA INC",
+          "ticker": "FIX",
+          "sic4": "1731",
+          "cos": 0.323,
+          "ev_sales": 0.74
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "AZEK Co Inc.",
+          "ticker": "",
+          "sic4": "3089",
+          "cos": 0.449,
+          "ev_sales": null
+        },
+        {
+          "name": "MASCO CORP /DE/",
+          "ticker": "MAS",
+          "sic4": "3430",
+          "cos": 0.443,
+          "ev_sales": 2.33
+        },
+        {
+          "name": "Quanex Building Products CORP",
+          "ticker": "NX",
+          "sic4": "3350",
+          "cos": 0.442,
+          "ev_sales": 0.93
+        }
+      ]
+    },
+    {
+      "pe_house": "INDUS",
+      "name": "MIKROP",
+      "pe_sector": "Materials Solutions",
+      "desc_de": "Miniaturisierte Hochpräzisionsoptiken für medizinische und industrielle Anwendungen Mikrop ist auf die Entwicklung, Herstellung und Montage von hochpräzisen Einzellinsen und Linsensystemen mit Durchmessern ab nur 0,3 Millimetern spezialisiert. Das Unternehmen ",
+      "implied_ev_sales_median_csn": 5.5,
+      "intra_ff5_csn_pct": 1.1,
+      "CompanySim-N_top5": [
+        {
+          "name": "LIGHTPATH TECHNOLOGIES INC",
+          "ticker": "LPTH",
+          "sic4": "3674",
+          "cos": 0.545,
+          "ev_sales": 2.89
+        },
+        {
+          "name": "Inrad Optics, Inc.",
+          "ticker": "",
+          "sic4": "3679",
+          "cos": 0.541,
+          "ev_sales": null
+        },
+        {
+          "name": "PERCEPTRON INC/MI",
+          "ticker": "",
+          "sic4": "3827",
+          "cos": 0.515,
+          "ev_sales": null
+        },
+        {
+          "name": "PRECISION OPTICS CORPORATION, INC.",
+          "ticker": "POCI",
+          "sic4": "3845",
+          "cos": 0.515,
+          "ev_sales": 5.87
+        },
+        {
+          "name": "CYBEROPTICS CORP",
+          "ticker": "",
+          "sic4": "3827",
+          "cos": 0.498,
+          "ev_sales": null
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "NN INC",
+          "ticker": "NNBR",
+          "sic4": "3540",
+          "cos": 0.473,
+          "ev_sales": 0.73
+        },
+        {
+          "name": "Fabrinet",
+          "ticker": "FN",
+          "sic4": "3661",
+          "cos": 0.46,
+          "ev_sales": 1.62
+        },
+        {
+          "name": "CYBEROPTICS CORP",
+          "ticker": "",
+          "sic4": "3827",
+          "cos": 0.452,
+          "ev_sales": null
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "LIGHTPATH TECHNOLOGIES INC",
+          "ticker": "LPTH",
+          "sic4": "3674",
+          "cos": 0.555,
+          "ev_sales": 2.89
+        },
+        {
+          "name": "Fabrinet",
+          "ticker": "FN",
+          "sic4": "3661",
+          "cos": 0.551,
+          "ev_sales": 1.62
+        },
+        {
+          "name": "Inrad Optics, Inc.",
+          "ticker": "",
+          "sic4": "3679",
+          "cos": 0.546,
+          "ev_sales": null
+        }
+      ]
+    },
+    {
+      "pe_house": "INDUS",
+      "name": "OBUK",
+      "pe_sector": "Infrastructure",
+      "desc_de": "Individuelle Türpaneele zur Aufwertung von Hauseingängen OBUK entwirft, produziert und vertreibt jährlich ca. 40.000 Aluminium- und Kunststofffüllungen für Haustüren im Premiumsegment. Mit seinem breiten designorientierten Angebot positioniert sich das Unterne",
+      "implied_ev_sales_median_csn": 0.88,
+      "intra_ff5_csn_pct": 6.4,
+      "CompanySim-N_top5": [
+        {
+          "name": "JELD-WEN Holding, Inc.",
+          "ticker": "JELD",
+          "sic4": "2430",
+          "cos": 0.485,
+          "ev_sales": 0.43
+        },
+        {
+          "name": "APOGEE ENTERPRISES, INC.",
+          "ticker": "APOG",
+          "sic4": "3231",
+          "cos": 0.45,
+          "ev_sales": 0.74
+        },
+        {
+          "name": "AZEK Co Inc.",
+          "ticker": "",
+          "sic4": "3089",
+          "cos": 0.438,
+          "ev_sales": null
+        },
+        {
+          "name": "Quanex Building Products CORP",
+          "ticker": "NX",
+          "sic4": "3350",
+          "cos": 0.422,
+          "ev_sales": 0.93
+        },
+        {
+          "name": "TREX CO INC",
+          "ticker": "TREX",
+          "sic4": "2400",
+          "cos": 0.418,
+          "ev_sales": 5.39
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "JELD-WEN Holding, Inc.",
+          "ticker": "JELD",
+          "sic4": "2430",
+          "cos": 0.449,
+          "ev_sales": 0.43
+        },
+        {
+          "name": "MOHAWK INDUSTRIES INC",
+          "ticker": "MHK",
+          "sic4": "2273",
+          "cos": 0.416,
+          "ev_sales": 1.22
+        },
+        {
+          "name": "Wayfair Inc.",
+          "ticker": "W",
+          "sic4": "5961",
+          "cos": 0.41,
+          "ev_sales": 1.62
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "JELD-WEN Holding, Inc.",
+          "ticker": "JELD",
+          "sic4": "2430",
+          "cos": 0.516,
+          "ev_sales": 0.43
+        },
+        {
+          "name": "APOGEE ENTERPRISES, INC.",
+          "ticker": "APOG",
+          "sic4": "3231",
+          "cos": 0.486,
+          "ev_sales": 0.74
+        },
+        {
+          "name": "Quanex Building Products CORP",
+          "ticker": "NX",
+          "sic4": "3350",
+          "cos": 0.473,
+          "ev_sales": 0.93
+        }
+      ]
+    },
+    {
+      "pe_house": "INDUS",
+      "name": "OFA Bamberg",
+      "pe_sector": "Materials Solutions",
+      "desc_de": "Innovative Kompressions- und Orthopädielösungen Gesundheit, Mode, Innovation und Technologie – die Ofa Bamberg GmbH hat viele Facetten. Das Unternehmen produziert medizinische Kompressionsstrümpfe, Bandagen und Orthesen sowie vorbeugende Gesundheitsprodukte wi",
+      "implied_ev_sales_median_csn": 3.21,
+      "intra_ff5_csn_pct": 18.9,
+      "CompanySim-N_top5": [
+        {
+          "name": "CONMED Corp",
+          "ticker": "CNMD",
+          "sic4": "3845",
+          "cos": 0.443,
+          "ev_sales": 4.52
+        },
+        {
+          "name": "UFP TECHNOLOGIES INC",
+          "ticker": "UFPT",
+          "sic4": "3841",
+          "cos": 0.439,
+          "ev_sales": 1.8
+        },
+        {
+          "name": "United Health Products, Inc.",
+          "ticker": "UEEC",
+          "sic4": "3842",
+          "cos": 0.436,
+          "ev_sales": null
+        },
+        {
+          "name": "COOPER COMPANIES, INC.",
+          "ticker": "COO",
+          "sic4": "3851",
+          "cos": 0.425,
+          "ev_sales": 2.36
+        },
+        {
+          "name": "SOMNIGROUP INTERNATIONAL INC.",
+          "ticker": "SGI",
+          "sic4": "2510",
+          "cos": 0.425,
+          "ev_sales": 0.73
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "VISHAY INTERTECHNOLOGY INC",
+          "ticker": "VSH",
+          "sic4": "3670",
+          "cos": 0.408,
+          "ev_sales": 1.11
+        },
+        {
+          "name": "MILLERKNOLL, INC.",
+          "ticker": "MLKN",
+          "sic4": "2520",
+          "cos": 0.404,
+          "ev_sales": 0.83
+        },
+        {
+          "name": "Adient plc",
+          "ticker": "ADNT",
+          "sic4": "3714",
+          "cos": 0.4,
+          "ev_sales": 0.45
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "Leatt Corp",
+          "ticker": "LEAT",
+          "sic4": "3751",
+          "cos": 0.492,
+          "ev_sales": 0.96
+        },
+        {
+          "name": "UTAH MEDICAL PRODUCTS INC",
+          "ticker": "UTMD",
+          "sic4": "3841",
+          "cos": 0.489,
+          "ev_sales": 6.17
+        },
+        {
+          "name": "PROCYON CORP",
+          "ticker": "PCYN",
+          "sic4": "2834",
+          "cos": 0.484,
+          "ev_sales": 1.49
+        }
+      ]
+    },
+    {
+      "pe_house": "INDUS",
+      "name": "PEISELER",
+      "pe_sector": "Engineering",
+      "desc_de": "Präzisionspositionierungssysteme für höchste Fertigungsgenauigkeit PEISELER wurde 1819 als Familienunternehmen gegründet und zählt heute zu den führenden Zulieferern für Hersteller von Werkzeugmaschinen weltweit. Darüber hinaus beliefert PEISELER Endkunden aus",
+      "implied_ev_sales_median_csn": 2.02,
+      "intra_ff5_csn_pct": -1.0,
+      "CompanySim-N_top5": [
+        {
+          "name": "HURCO COMPANIES INC",
+          "ticker": "HURC",
+          "sic4": "3823",
+          "cos": 0.474,
+          "ev_sales": 0.82
+        },
+        {
+          "name": "COLUMBUS MCKINNON CORP",
+          "ticker": "CMCO",
+          "sic4": "3531",
+          "cos": 0.471,
+          "ev_sales": 1.29
+        },
+        {
+          "name": "PERCEPTRON INC/MI",
+          "ticker": "",
+          "sic4": "3827",
+          "cos": 0.466,
+          "ev_sales": null
+        },
+        {
+          "name": "STANDEX INTERNATIONAL CORP/DE/",
+          "ticker": "SXI",
+          "sic4": "3580",
+          "cos": 0.464,
+          "ev_sales": 1.72
+        },
+        {
+          "name": "INTERNATIONAL BALER CORP",
+          "ticker": "",
+          "sic4": "3569",
+          "cos": 0.458,
+          "ev_sales": null
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "TIMKEN CO",
+          "ticker": "TKR",
+          "sic4": "3562",
+          "cos": 0.443,
+          "ev_sales": 2.0
+        },
+        {
+          "name": "VISHAY INTERTECHNOLOGY INC",
+          "ticker": "VSH",
+          "sic4": "3670",
+          "cos": 0.438,
+          "ev_sales": 1.11
+        },
+        {
+          "name": "Vishay Precision Group, Inc.",
+          "ticker": "VPG",
+          "sic4": "3670",
+          "cos": 0.437,
+          "ev_sales": 1.25
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "PERCEPTRON INC/MI",
+          "ticker": "",
+          "sic4": "3827",
+          "cos": 0.503,
+          "ev_sales": null
+        },
+        {
+          "name": "Altra Industrial Motion Corp.",
+          "ticker": "",
+          "sic4": "3569",
+          "cos": 0.494,
+          "ev_sales": null
+        },
+        {
+          "name": "HURCO COMPANIES INC",
+          "ticker": "HURC",
+          "sic4": "3823",
+          "cos": 0.482,
+          "ev_sales": 0.82
+        }
+      ]
+    },
+    {
+      "pe_house": "INDUS",
+      "name": "PLANETROLL",
+      "pe_sector": "Materials Solutions",
+      "desc_de": "Maßgeschneiderte Rührwerke und Planetengetriebe PLANETROLL ist ein innovationsgetriebenes Unternehmen im Maschinen- und Anlagenbau. Neben der Herstellung von explosionsgeschützten Regelgetrieben für die Antriebstechnik und dem Vertrieb von Planetengetrieben ha",
+      "implied_ev_sales_median_csn": 2.45,
+      "intra_ff5_csn_pct": 5.2,
+      "CompanySim-N_top5": [
+        {
+          "name": "SONO TEK CORP",
+          "ticker": "SOTK",
+          "sic4": "3559",
+          "cos": 0.436,
+          "ev_sales": 4.31
+        },
+        {
+          "name": "WOLF ENERGY SERVICES INC.",
+          "ticker": "",
+          "sic4": "3559",
+          "cos": 0.426,
+          "ev_sales": null
+        },
+        {
+          "name": "FRANKLIN ELECTRIC CO INC",
+          "ticker": "FELE",
+          "sic4": "3621",
+          "cos": 0.412,
+          "ev_sales": 2.54
+        },
+        {
+          "name": "GRACO INC",
+          "ticker": "GGG",
+          "sic4": "3561",
+          "cos": 0.41,
+          "ev_sales": 7.22
+        },
+        {
+          "name": "MTS SYSTEMS CORP",
+          "ticker": "",
+          "sic4": "3829",
+          "cos": 0.409,
+          "ev_sales": null
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "TIMKEN CO",
+          "ticker": "TKR",
+          "sic4": "3562",
+          "cos": 0.409,
+          "ev_sales": 2.0
+        },
+        {
+          "name": "SONO TEK CORP",
+          "ticker": "SOTK",
+          "sic4": "3559",
+          "cos": 0.384,
+          "ev_sales": 4.31
+        },
+        {
+          "name": "METTLER TOLEDO INTERNATIONAL INC/",
+          "ticker": "MTD",
+          "sic4": "3826",
+          "cos": 0.382,
+          "ev_sales": 9.27
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "Mayville Engineering Company, Inc.",
+          "ticker": "MEC",
+          "sic4": "3460",
+          "cos": 0.458,
+          "ev_sales": 0.73
+        },
+        {
+          "name": "GENCOR INDUSTRIES INC",
+          "ticker": "GENC",
+          "sic4": "3531",
+          "cos": 0.455,
+          "ev_sales": 1.88
+        },
+        {
+          "name": "WOLF ENERGY SERVICES INC.",
+          "ticker": "",
+          "sic4": "3559",
+          "cos": 0.454,
+          "ev_sales": null
+        }
+      ]
+    },
+    {
+      "pe_house": "INDUS",
+      "name": "PRO VIDEO",
+      "pe_sector": "Engineering",
+      "desc_de": "Anbieter von professioneller Medientechnik für audiovisuelle Großprojekte PRO VIDEO, 1991 gegründet, ist ein führender Anbieter für professionelle Medientechnik und Lösungen für audiovisuelle Großprojekte in Deutschland. Das mittelständische Unternehmen gestal",
+      "implied_ev_sales_median_csn": 0.72,
+      "intra_ff5_csn_pct": 3.1,
+      "CompanySim-N_top5": [
+        {
+          "name": "VIDEO DISPLAY CORP",
+          "ticker": "",
+          "sic4": "3670",
+          "cos": 0.515,
+          "ev_sales": 0.59
+        },
+        {
+          "name": "DAKTRONICS INC /SD/",
+          "ticker": "DAKT",
+          "sic4": "3990",
+          "cos": 0.485,
+          "ev_sales": 0.28
+        },
+        {
+          "name": "TRANS LUX Corp",
+          "ticker": "",
+          "sic4": "3990",
+          "cos": 0.457,
+          "ev_sales": 0.28
+        },
+        {
+          "name": "Vislink Technologies, Inc.",
+          "ticker": "VISL",
+          "sic4": "3669",
+          "cos": 0.448,
+          "ev_sales": 55.04
+        },
+        {
+          "name": "AVID TECHNOLOGY, INC.",
+          "ticker": "",
+          "sic4": "7372",
+          "cos": 0.447,
+          "ev_sales": null
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "AVID TECHNOLOGY, INC.",
+          "ticker": "",
+          "sic4": "7372",
+          "cos": 0.484,
+          "ev_sales": null
+        },
+        {
+          "name": "DAKTRONICS INC /SD/",
+          "ticker": "DAKT",
+          "sic4": "3990",
+          "cos": 0.482,
+          "ev_sales": 0.28
+        },
+        {
+          "name": "Qumu Corp",
+          "ticker": "",
+          "sic4": "7372",
+          "cos": 0.448,
+          "ev_sales": null
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "Datavault AI Inc.",
+          "ticker": "DVLT",
+          "sic4": "7389",
+          "cos": 0.509,
+          "ev_sales": null
+        },
+        {
+          "name": "SONIC FOUNDRY INC",
+          "ticker": "",
+          "sic4": "3663",
+          "cos": 0.503,
+          "ev_sales": 0.72
+        },
+        {
+          "name": "VIDEO DISPLAY CORP",
+          "ticker": "",
+          "sic4": "3670",
+          "cos": 0.498,
+          "ev_sales": 0.59
+        }
+      ]
+    },
+    {
+      "pe_house": "INDUS",
+      "name": "RAGUSE",
+      "pe_sector": "Materials Solutions",
+      "desc_de": "Spezialist für OP-Abdeckungen und Behandlungslösungen Seit über 45 Jahren produziert und vertreibt RAGUSE mit Hauptsitz in Ascheberg-Herbern erfolgreich Medizinprodukte. Die individualisierten OP-Abdecksysteme, Behandlungseinheiten und Artikel für die klinisch",
+      "implied_ev_sales_median_csn": 5.02,
+      "intra_ff5_csn_pct": 13.9,
+      "CompanySim-N_top5": [
+        {
+          "name": "CONMED Corp",
+          "ticker": "CNMD",
+          "sic4": "3845",
+          "cos": 0.5,
+          "ev_sales": 4.52
+        },
+        {
+          "name": "CANTEL MEDICAL LLC",
+          "ticker": "",
+          "sic4": "3841",
+          "cos": 0.488,
+          "ev_sales": null
+        },
+        {
+          "name": "United Health Products, Inc.",
+          "ticker": "UEEC",
+          "sic4": "3842",
+          "cos": 0.484,
+          "ev_sales": null
+        },
+        {
+          "name": "UFP TECHNOLOGIES INC",
+          "ticker": "UFPT",
+          "sic4": "3841",
+          "cos": 0.481,
+          "ev_sales": 1.8
+        },
+        {
+          "name": "ALPHA PRO TECH LTD",
+          "ticker": "APT",
+          "sic4": "3842",
+          "cos": 0.444,
+          "ev_sales": 1.18
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "NORTECH SYSTEMS INC",
+          "ticker": "NSYS",
+          "sic4": "3679",
+          "cos": 0.39,
+          "ev_sales": 0.24
+        },
+        {
+          "name": "UFP TECHNOLOGIES INC",
+          "ticker": "UFPT",
+          "sic4": "3841",
+          "cos": 0.382,
+          "ev_sales": 1.8
+        },
+        {
+          "name": "Avantor, Inc.",
+          "ticker": "AVTR",
+          "sic4": "3826",
+          "cos": 0.38,
+          "ev_sales": 3.24
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "CANTEL MEDICAL LLC",
+          "ticker": "",
+          "sic4": "3841",
+          "cos": 0.548,
+          "ev_sales": null
+        },
+        {
+          "name": "UTAH MEDICAL PRODUCTS INC",
+          "ticker": "UTMD",
+          "sic4": "3841",
+          "cos": 0.52,
+          "ev_sales": 6.17
+        },
+        {
+          "name": "UFP TECHNOLOGIES INC",
+          "ticker": "UFPT",
+          "sic4": "3841",
+          "cos": 0.505,
+          "ev_sales": 1.8
+        }
+      ]
+    },
+    {
+      "pe_house": "INDUS",
+      "name": "REMKO",
+      "pe_sector": "Infrastructure",
+      "desc_de": "Effiziente Klimasysteme für Wohn- und Gewerbegebäude REMKO ist ein europaweit tätiges Unternehmen für Klima- und Wärmetechnik. Vom Heizgerätehersteller zum Systemlieferanten im Bereich Klima, Wärme, Neue Energien und Entfeuchtung hat sich das Unternehmen steti",
+      "implied_ev_sales_median_csn": 2.88,
+      "intra_ff5_csn_pct": 9.0,
+      "CompanySim-N_top5": [
+        {
+          "name": "SMITH A O CORP",
+          "ticker": "AOS",
+          "sic4": "3630",
+          "cos": 0.511,
+          "ev_sales": 2.92
+        },
+        {
+          "name": "AAON, INC.",
+          "ticker": "AAON",
+          "sic4": "3585",
+          "cos": 0.51,
+          "ev_sales": 4.34
+        },
+        {
+          "name": "LENNOX INTERNATIONAL INC",
+          "ticker": "LII",
+          "sic4": "3585",
+          "cos": 0.506,
+          "ev_sales": 3.14
+        },
+        {
+          "name": "Trane Technologies plc",
+          "ticker": "TT",
+          "sic4": "3822",
+          "cos": 0.486,
+          "ev_sales": 2.88
+        },
+        {
+          "name": "PEREGRINE INDUSTRIES INC",
+          "ticker": "",
+          "sic4": "3569",
+          "cos": 0.483,
+          "ev_sales": null
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "LENNOX INTERNATIONAL INC",
+          "ticker": "LII",
+          "sic4": "3585",
+          "cos": 0.496,
+          "ev_sales": 3.14
+        },
+        {
+          "name": "WATSCO INC",
+          "ticker": "WSO,WSO-B",
+          "sic4": "5070",
+          "cos": 0.464,
+          "ev_sales": 1.58
+        },
+        {
+          "name": "Johnson Controls International plc",
+          "ticker": "JCI",
+          "sic4": "3585",
+          "cos": 0.456,
+          "ev_sales": 1.76
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "LENNOX INTERNATIONAL INC",
+          "ticker": "LII",
+          "sic4": "3585",
+          "cos": 0.572,
+          "ev_sales": 3.14
+        },
+        {
+          "name": "AAON, INC.",
+          "ticker": "AAON",
+          "sic4": "3585",
+          "cos": 0.526,
+          "ev_sales": 4.34
+        },
+        {
+          "name": "SMITH A O CORP",
+          "ticker": "AOS",
+          "sic4": "3630",
+          "cos": 0.522,
+          "ev_sales": 2.92
+        }
+      ]
+    },
+    {
+      "pe_house": "INDUS",
+      "name": "ROLKO",
+      "pe_sector": "Materials Solutions",
+      "desc_de": "Spezialist für Rehabilitations- und Mobilitätskomponenten sowie Ersatzteile Die ROLKO Kohlgrüber GmbH gehört weltweit zu den führenden Anbietern von Komponenten und Zubehörteilen für die Rehabilitationsbranche sowie Mobilitätslösungen für verschiedene Industri",
+      "implied_ev_sales_median_csn": 1.2,
+      "intra_ff5_csn_pct": 6.1,
+      "CompanySim-N_top5": [
+        {
+          "name": "ACCO BRANDS Corp",
+          "ticker": "ACCO",
+          "sic4": "2780",
+          "cos": 0.429,
+          "ev_sales": 1.11
+        },
+        {
+          "name": "BARNES GROUP INC",
+          "ticker": "",
+          "sic4": "3490",
+          "cos": 0.422,
+          "ev_sales": 0.96
+        },
+        {
+          "name": "CONMED Corp",
+          "ticker": "CNMD",
+          "sic4": "3845",
+          "cos": 0.416,
+          "ev_sales": 4.52
+        },
+        {
+          "name": "COOPER TIRE & RUBBER CO",
+          "ticker": "",
+          "sic4": "3011",
+          "cos": 0.414,
+          "ev_sales": null
+        },
+        {
+          "name": "AMERITYRE CORP",
+          "ticker": "",
+          "sic4": "3011",
+          "cos": 0.414,
+          "ev_sales": 0.4
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "TIMKEN CO",
+          "ticker": "TKR",
+          "sic4": "3562",
+          "cos": 0.433,
+          "ev_sales": 2.0
+        },
+        {
+          "name": "ChronoScale Holdings Corp",
+          "ticker": "CHRN",
+          "sic4": "3569",
+          "cos": 0.39,
+          "ev_sales": 55.04
+        },
+        {
+          "name": "LENNOX INTERNATIONAL INC",
+          "ticker": "LII",
+          "sic4": "3585",
+          "cos": 0.38,
+          "ev_sales": 3.14
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "LCI INDUSTRIES",
+          "ticker": "LCII",
+          "sic4": "3714",
+          "cos": 0.485,
+          "ev_sales": 1.4
+        },
+        {
+          "name": "FOX FACTORY HOLDING CORP",
+          "ticker": "FOXF",
+          "sic4": "3751",
+          "cos": 0.479,
+          "ev_sales": 5.38
+        },
+        {
+          "name": "Altra Industrial Motion Corp.",
+          "ticker": "",
+          "sic4": "3569",
+          "cos": 0.479,
+          "ev_sales": null
+        }
+      ]
+    },
+    {
+      "pe_house": "INDUS",
+      "name": "SCHUSTER",
+      "pe_sector": "Infrastructure",
+      "desc_de": "Individuelle Lüftungs- und Klimatisierungslösungen für optimale Raumluftqualität SCHUSTER ist ein Spezialist für die Planung und den Einbau von Lüftungs- und Klimaanlagen in Einkaufszentren, Schulen sowie Industrie- und Verwaltungsgebäuden. Das Unternehmen ist",
+      "implied_ev_sales_median_csn": 1.55,
+      "intra_ff5_csn_pct": 8.6,
+      "CompanySim-N_top5": [
+        {
+          "name": "Limbach Holdings, Inc.",
+          "ticker": "LMB",
+          "sic4": "1700",
+          "cos": 0.391,
+          "ev_sales": 0.21
+        },
+        {
+          "name": "PEREGRINE INDUSTRIES INC",
+          "ticker": "",
+          "sic4": "3569",
+          "cos": 0.39,
+          "ev_sales": null
+        },
+        {
+          "name": "AAON, INC.",
+          "ticker": "AAON",
+          "sic4": "3585",
+          "cos": 0.39,
+          "ev_sales": 4.34
+        },
+        {
+          "name": "Trane Technologies plc",
+          "ticker": "TT",
+          "sic4": "3822",
+          "cos": 0.382,
+          "ev_sales": 2.88
+        },
+        {
+          "name": "COMFORT SYSTEMS USA INC",
+          "ticker": "FIX",
+          "sic4": "1731",
+          "cos": 0.381,
+          "ev_sales": 0.74
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "LENNOX INTERNATIONAL INC",
+          "ticker": "LII",
+          "sic4": "3585",
+          "cos": 0.43,
+          "ev_sales": 3.14
+        },
+        {
+          "name": "Johnson Controls International plc",
+          "ticker": "JCI",
+          "sic4": "3585",
+          "cos": 0.424,
+          "ev_sales": 1.76
+        },
+        {
+          "name": "COMFORT SYSTEMS USA INC",
+          "ticker": "FIX",
+          "sic4": "1731",
+          "cos": 0.421,
+          "ev_sales": 0.74
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "COMFORT SYSTEMS USA INC",
+          "ticker": "FIX",
+          "sic4": "1731",
+          "cos": 0.494,
+          "ev_sales": 0.74
+        },
+        {
+          "name": "Limbach Holdings, Inc.",
+          "ticker": "LMB",
+          "sic4": "1700",
+          "cos": 0.485,
+          "ev_sales": 0.21
+        },
+        {
+          "name": "BNB Standard Corp",
+          "ticker": "BNC,BNCWW,BNCWZ",
+          "sic4": "6199",
+          "cos": 0.479,
+          "ev_sales": null
+        }
+      ]
+    },
+    {
+      "pe_house": "INDUS",
+      "name": "TSN",
+      "pe_sector": "Infrastructure",
+      "desc_de": "Spezialist für Stahlmastbau in verschiedenen Anwendungsbereichen TSN (Turmbau Steffens & Nölle) zählt zu den führenden Unternehmen rund um den Bau von freistehenden Stahltürmen, abgespannten Masten und Sonderbauwerken sowie die Montage von kompletten Broadcast",
+      "implied_ev_sales_median_csn": 0.69,
+      "intra_ff5_csn_pct": 1.7,
+      "CompanySim-N_top5": [
+        {
+          "name": "MASTEC INC",
+          "ticker": "MTZ",
+          "sic4": "1623",
+          "cos": 0.398,
+          "ev_sales": 0.94
+        },
+        {
+          "name": "DYCOM INDUSTRIES INC",
+          "ticker": "DY",
+          "sic4": "1623",
+          "cos": 0.378,
+          "ev_sales": 0.95
+        },
+        {
+          "name": "Otis Worldwide Corp",
+          "ticker": "OTIS",
+          "sic4": "3600",
+          "cos": 0.374,
+          "ev_sales": 2.57
+        },
+        {
+          "name": "Infrastructure & Energy Alternatives, Inc.",
+          "ticker": "",
+          "sic4": "6770",
+          "cos": 0.373,
+          "ev_sales": null
+        },
+        {
+          "name": "QUANTA SERVICES, INC.",
+          "ticker": "PWR",
+          "sic4": "1731",
+          "cos": 0.364,
+          "ev_sales": 1.0
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "TEAM INC",
+          "ticker": "TISI",
+          "sic4": "7600",
+          "cos": 0.394,
+          "ev_sales": 4.24
+        },
+        {
+          "name": "TUTOR PERINI CORP",
+          "ticker": "TPC",
+          "sic4": "1540",
+          "cos": 0.372,
+          "ev_sales": 0.23
+        },
+        {
+          "name": "TIMKEN CO",
+          "ticker": "TKR",
+          "sic4": "3562",
+          "cos": 0.371,
+          "ev_sales": 2.0
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "MASTEC INC",
+          "ticker": "MTZ",
+          "sic4": "1623",
+          "cos": 0.469,
+          "ev_sales": 0.94
+        },
+        {
+          "name": "ARGAN INC",
+          "ticker": "AGX",
+          "sic4": "1700",
+          "cos": 0.468,
+          "ev_sales": 2.21
+        },
+        {
+          "name": "VALMONT INDUSTRIES INC",
+          "ticker": "VMI",
+          "sic4": "3440",
+          "cos": 0.454,
+          "ev_sales": 1.41
+        }
+      ]
+    },
+    {
+      "pe_house": "INDUS",
+      "name": "VULKAN INOX",
+      "pe_sector": "Materials Solutions",
+      "desc_de": "Lieferant von hochwertigem Edelstahl Strahlmittel für exzellente Oberflächenbehandlung VULKAN INOX zählt zu den führenden Herstellern bei der Produktion von granulierten Edelstahl-Strahlmitteln. Die rostfreien Strahlmittel zeichnen sich in Folge der hohen Leis",
+      "implied_ev_sales_median_csn": 1.06,
+      "intra_ff5_csn_pct": 5.7,
+      "CompanySim-N_top5": [
+        {
+          "name": "MATERION Corp",
+          "ticker": "MTRN",
+          "sic4": "3460",
+          "cos": 0.462,
+          "ev_sales": 1.11
+        },
+        {
+          "name": "HAYNES INTERNATIONAL INC",
+          "ticker": "",
+          "sic4": "3310",
+          "cos": 0.447,
+          "ev_sales": null
+        },
+        {
+          "name": "AMPCO PITTSBURGH CORP",
+          "ticker": "AP",
+          "sic4": "3561",
+          "cos": 0.444,
+          "ev_sales": 0.24
+        },
+        {
+          "name": "ATI INC",
+          "ticker": "ATI",
+          "sic4": "3317",
+          "cos": 0.44,
+          "ev_sales": 1.01
+        },
+        {
+          "name": "GRAFTECH INTERNATIONAL LTD",
+          "ticker": "EAF",
+          "sic4": "3620",
+          "cos": 0.439,
+          "ev_sales": 24.46
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "SONO TEK CORP",
+          "ticker": "SOTK",
+          "sic4": "3559",
+          "cos": 0.343,
+          "ev_sales": 4.31
+        },
+        {
+          "name": "UNIVERSAL STAINLESS & ALLOY PRODUCTS INC",
+          "ticker": "",
+          "sic4": "3312",
+          "cos": 0.34,
+          "ev_sales": 0.48
+        },
+        {
+          "name": "LASE Corp.",
+          "ticker": "LASE",
+          "sic4": "3690",
+          "cos": 0.335,
+          "ev_sales": null
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "MINERALS TECHNOLOGIES INC",
+          "ticker": "MTX",
+          "sic4": "2810",
+          "cos": 0.48,
+          "ev_sales": 1.7
+        },
+        {
+          "name": "Neenah Inc",
+          "ticker": "",
+          "sic4": "2621",
+          "cos": 0.477,
+          "ev_sales": null
+        },
+        {
+          "name": "Venator Materials PLC",
+          "ticker": "",
+          "sic4": "2810",
+          "cos": 0.475,
+          "ev_sales": null
+        }
+      ]
+    },
+    {
+      "pe_house": "INDUS",
+      "name": "WEIGAND Bau",
+      "pe_sector": "Infrastructure",
+      "desc_de": "Anbieter von Rohrleitungs- und Kabeltrassenbauleistungen WEIGAND konzentriert sich als Generalunternehmer auf die Planung und Errichtung von Telekommunikationsnetzen. Die Leistungen erstrecken sich daneben auf die Bereiche Strom, Gas, Wasser und Fernwärme. Unt",
+      "implied_ev_sales_median_csn": 0.65,
+      "intra_ff5_csn_pct": -7.3,
+      "CompanySim-N_top5": [
+        {
+          "name": "Energy Services of America CORP",
+          "ticker": "ESOA",
+          "sic4": "1623",
+          "cos": 0.404,
+          "ev_sales": 0.21
+        },
+        {
+          "name": "DYCOM INDUSTRIES INC",
+          "ticker": "DY",
+          "sic4": "1623",
+          "cos": 0.403,
+          "ev_sales": 0.95
+        },
+        {
+          "name": "Pipergy Inc.",
+          "ticker": "",
+          "sic4": "4610",
+          "cos": 0.401,
+          "ev_sales": null
+        },
+        {
+          "name": "QUANTA SERVICES, INC.",
+          "ticker": "PWR",
+          "sic4": "1731",
+          "cos": 0.399,
+          "ev_sales": 1.0
+        },
+        {
+          "name": "Aegion Corp",
+          "ticker": "",
+          "sic4": "1623",
+          "cos": 0.397,
+          "ev_sales": null
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "TEAM INC",
+          "ticker": "TISI",
+          "sic4": "7600",
+          "cos": 0.418,
+          "ev_sales": 4.24
+        },
+        {
+          "name": "DYCOM INDUSTRIES INC",
+          "ticker": "DY",
+          "sic4": "1623",
+          "cos": 0.417,
+          "ev_sales": 0.95
+        },
+        {
+          "name": "QUANTA SERVICES, INC.",
+          "ticker": "PWR",
+          "sic4": "1731",
+          "cos": 0.414,
+          "ev_sales": 1.0
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "MASTEC INC",
+          "ticker": "MTZ",
+          "sic4": "1623",
+          "cos": 0.475,
+          "ev_sales": 0.94
+        },
+        {
+          "name": "DYCOM INDUSTRIES INC",
+          "ticker": "DY",
+          "sic4": "1623",
+          "cos": 0.457,
+          "ev_sales": 0.95
+        },
+        {
+          "name": "QUANTA SERVICES, INC.",
+          "ticker": "PWR",
+          "sic4": "1731",
+          "cos": 0.448,
+          "ev_sales": 1.0
+        }
+      ]
+    },
+    {
+      "pe_house": "INDUS",
+      "name": "WEINISCH",
+      "pe_sector": "Infrastructure",
+      "desc_de": "Anbieter von Pulverbeschichtungsdienstleistungen für Metalloberflächen WEINISCH beschichtet Bauteile aus Aluminium und verzinktem Stahl für Hersteller von Fassaden-, Decken- und Wandelementen. Bei der Oberflächenveredelung erfüllt das Unternehmen als Premium-B",
+      "implied_ev_sales_median_csn": 0.8,
+      "intra_ff5_csn_pct": 9.6,
+      "CompanySim-N_top5": [
+        {
+          "name": "AZZ INC",
+          "ticker": "AZZ",
+          "sic4": "3470",
+          "cos": 0.456,
+          "ev_sales": 1.21
+        },
+        {
+          "name": "Arconic Corp",
+          "ticker": "",
+          "sic4": "3350",
+          "cos": 0.394,
+          "ev_sales": null
+        },
+        {
+          "name": "APOGEE ENTERPRISES, INC.",
+          "ticker": "APOG",
+          "sic4": "3231",
+          "cos": 0.394,
+          "ev_sales": 0.74
+        },
+        {
+          "name": "Howmet Aerospace Inc.",
+          "ticker": "HWM",
+          "sic4": "3350",
+          "cos": 0.392,
+          "ev_sales": 2.95
+        },
+        {
+          "name": "Mayville Engineering Company, Inc.",
+          "ticker": "MEC",
+          "sic4": "3460",
+          "cos": 0.391,
+          "ev_sales": 0.73
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "Axalta Coating Systems Ltd.",
+          "ticker": "AXTA",
+          "sic4": "2851",
+          "cos": 0.423,
+          "ev_sales": 2.46
+        },
+        {
+          "name": "Novelis Inc.",
+          "ticker": "",
+          "sic4": "3350",
+          "cos": 0.403,
+          "ev_sales": null
+        },
+        {
+          "name": "PPG INDUSTRIES INC",
+          "ticker": "PPG",
+          "sic4": "2851",
+          "cos": 0.395,
+          "ev_sales": 2.7
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "Axalta Coating Systems Ltd.",
+          "ticker": "AXTA",
+          "sic4": "2851",
+          "cos": 0.521,
+          "ev_sales": 2.46
+        },
+        {
+          "name": "AZZ INC",
+          "ticker": "AZZ",
+          "sic4": "3470",
+          "cos": 0.485,
+          "ev_sales": 1.21
+        },
+        {
+          "name": "PPG INDUSTRIES INC",
+          "ticker": "PPG",
+          "sic4": "2851",
+          "cos": 0.465,
+          "ev_sales": 2.7
+        }
+      ]
+    },
+    {
+      "pe_house": "INDUS",
+      "name": "WIRUS Fenster",
+      "pe_sector": "Infrastructure",
+      "desc_de": "Hersteller kompletter Fenster- und Türlösungen WIRUS Fenster ist ein stark wachsender Komplettanbieter für Fenster, Schiebetüren und Haustüren aus Kunststoff und Aluminium. In Rietberg-Mastholte werden jährlich rund 150.000 Fenstereinheiten und 11.000 Haustüre",
+      "implied_ev_sales_median_csn": 1.08,
+      "intra_ff5_csn_pct": 4.7,
+      "CompanySim-N_top5": [
+        {
+          "name": "JELD-WEN Holding, Inc.",
+          "ticker": "JELD",
+          "sic4": "2430",
+          "cos": 0.49,
+          "ev_sales": 0.43
+        },
+        {
+          "name": "APOGEE ENTERPRISES, INC.",
+          "ticker": "APOG",
+          "sic4": "3231",
+          "cos": 0.47,
+          "ev_sales": 0.74
+        },
+        {
+          "name": "Tecnoglass Holdings Inc.",
+          "ticker": "TGLS",
+          "sic4": "3211",
+          "cos": 0.441,
+          "ev_sales": 1.26
+        },
+        {
+          "name": "Cornerstone Building Brands, Inc.",
+          "ticker": "",
+          "sic4": "3448",
+          "cos": 0.432,
+          "ev_sales": 0.82
+        },
+        {
+          "name": "Quanex Building Products CORP",
+          "ticker": "NX",
+          "sic4": "3350",
+          "cos": 0.427,
+          "ev_sales": 0.93
+        }
+      ],
+      "Base-N_top3": [
+        {
+          "name": "JELD-WEN Holding, Inc.",
+          "ticker": "JELD",
+          "sic4": "2430",
+          "cos": 0.436,
+          "ev_sales": 0.43
+        },
+        {
+          "name": "STEEL DYNAMICS INC",
+          "ticker": "STLD",
+          "sic4": "3312",
+          "cos": 0.418,
+          "ev_sales": 0.99
+        },
+        {
+          "name": "LENNOX INTERNATIONAL INC",
+          "ticker": "LII",
+          "sic4": "3585",
+          "cos": 0.409,
+          "ev_sales": 3.14
+        }
+      ],
+      "TaxOnly-Q_top3": [
+        {
+          "name": "JELD-WEN Holding, Inc.",
+          "ticker": "JELD",
+          "sic4": "2430",
+          "cos": 0.548,
+          "ev_sales": 0.43
+        },
+        {
+          "name": "Quanex Building Products CORP",
+          "ticker": "NX",
+          "sic4": "3350",
+          "cos": 0.508,
+          "ev_sales": 0.93
+        },
+        {
+          "name": "APOGEE ENTERPRISES, INC.",
+          "ticker": "APOG",
+          "sic4": "3231",
+          "cos": 0.506,
+          "ev_sales": 0.74
+        }
+      ]
+    }
+  ]
+}

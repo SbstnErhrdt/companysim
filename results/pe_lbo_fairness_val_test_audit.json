@@ -1,0 +1,218 @@
+{
+  "test_pe_buyout_all": {
+    "n": 23,
+    "means": {
+      "TNIC-3": 25.06,
+      "ETNIC-3": 27.04,
+      "Base-Q": 30.99,
+      "TaxOnly-Q": 31.6,
+      "Base-N": 25.14,
+      "CompanySim-Q": 38.9,
+      "CompanySim-N": 32.17
+    },
+    "csn_vs_etnic": {
+      "delta": 5.13,
+      "t": 1.12,
+      "p": 0.274899501422721
+    },
+    "csq_vs_etnic": {
+      "delta": 11.86,
+      "t": 2.56,
+      "p": 0.018039848368097272
+    },
+    "csn_vs_basen": {
+      "delta": 7.03,
+      "t": 1.43,
+      "p": 0.16772037665898348
+    }
+  },
+  "test_strategic_all": {
+    "n": 78,
+    "means": {
+      "TNIC-3": 19.81,
+      "ETNIC-3": 23.97,
+      "Base-Q": 25.43,
+      "TaxOnly-Q": 24.16,
+      "Base-N": 23.69,
+      "CompanySim-Q": 32.77,
+      "CompanySim-N": 31.88
+    },
+    "csn_vs_etnic": {
+      "delta": 7.91,
+      "t": 3.17,
+      "p": 0.0021818949821087075
+    },
+    "csq_vs_etnic": {
+      "delta": 8.8,
+      "t": 3.3,
+      "p": 0.0014685406488592237
+    },
+    "csn_vs_basen": {
+      "delta": 8.19,
+      "t": 3.89,
+      "p": 0.00021286014784440663
+    }
+  },
+  "test_spac_all": {
+    "n": 16,
+    "means": {
+      "TNIC-3": 0.0,
+      "ETNIC-3": 1.98,
+      "Base-Q": 1.57,
+      "TaxOnly-Q": 1.87,
+      "Base-N": 0.0,
+      "CompanySim-Q": 6.39,
+      "CompanySim-N": 4.39
+    },
+    "csn_vs_etnic": {
+      "delta": 2.41,
+      "t": 0.98,
+      "p": 0.3434760837232842
+    },
+    "csq_vs_etnic": {
+      "delta": 4.4,
+      "t": 1.28,
+      "p": 0.22132301362724813
+    },
+    "csn_vs_basen": {
+      "delta": 4.39,
+      "t": 1.83,
+      "p": 0.0875043501874937
+    }
+  },
+  "test_pe_buyout_hp": {
+    "n": 22,
+    "means": {
+      "TNIC-3": 26.2,
+      "ETNIC-3": 28.27,
+      "Base-Q": 31.46,
+      "TaxOnly-Q": 31.34,
+      "Base-N": 25.88,
+      "CompanySim-Q": 37.17,
+      "CompanySim-N": 32.3
+    },
+    "csn_vs_etnic": {
+      "delta": 4.03,
+      "t": 0.87,
+      "p": 0.39585445397822017
+    },
+    "csq_vs_etnic": {
+      "delta": 8.9,
+      "t": 2.38,
+      "p": 0.02689939488977174
+    },
+    "csn_vs_basen": {
+      "delta": 6.42,
+      "t": 1.25,
+      "p": 0.22357105581617792
+    }
+  },
+  "test_strategic_hp": {
+    "n": 74,
+    "means": {
+      "TNIC-3": 20.88,
+      "ETNIC-3": 25.26,
+      "Base-Q": 25.55,
+      "TaxOnly-Q": 24.8,
+      "Base-N": 23.85,
+      "CompanySim-Q": 33.3,
+      "CompanySim-N": 32.46
+    },
+    "csn_vs_etnic": {
+      "delta": 7.19,
+      "t": 2.84,
+      "p": 0.005789429412164174
+    },
+    "csq_vs_etnic": {
+      "delta": 8.04,
+      "t": 2.98,
+      "p": 0.003928090121895632
+    },
+    "csn_vs_basen": {
+      "delta": 8.61,
+      "t": 4.05,
+      "p": 0.00012632864362412927
+    }
+  },
+  "val_test_pe_buyout_all": {
+    "n": 43,
+    "means": {
+      "TNIC-3": 16.8,
+      "ETNIC-3": 22.01,
+      "Base-Q": 29.88,
+      "TaxOnly-Q": 28.33,
+      "Base-N": 23.09,
+      "CompanySim-Q": 36.38,
+      "CompanySim-N": 28.75
+    },
+    "csn_vs_etnic": {
+      "delta": 6.74,
+      "t": 2.17,
+      "p": 0.03536886821665902
+    },
+    "csq_vs_etnic": {
+      "delta": 14.37,
+      "t": 3.87,
+      "p": 0.00037145691117788937
+    },
+    "csn_vs_basen": {
+      "delta": 5.66,
+      "t": 1.76,
+      "p": 0.08572804443071357
+    }
+  },
+  "val_test_pe_buyout_hp": {
+    "n": 41,
+    "means": {
+      "TNIC-3": 17.62,
+      "ETNIC-3": 23.08,
+      "Base-Q": 29.7,
+      "TaxOnly-Q": 28.81,
+      "Base-N": 23.6,
+      "CompanySim-Q": 36.27,
+      "CompanySim-N": 29.44
+    },
+    "csn_vs_etnic": {
+      "delta": 6.35,
+      "t": 1.99,
+      "p": 0.05389411025516453
+    },
+    "csq_vs_etnic": {
+      "delta": 13.19,
+      "t": 3.71,
+      "p": 0.0006219980526541717
+    },
+    "csn_vs_basen": {
+      "delta": 5.84,
+      "t": 1.77,
+      "p": 0.08505237368736522
+    }
+  },
+  "val_test_strategic_hp": {
+    "n": 141,
+    "means": {
+      "TNIC-3": 25.78,
+      "ETNIC-3": 29.89,
+      "Base-Q": 27.89,
+      "TaxOnly-Q": 27.74,
+      "Base-N": 24.46,
+      "CompanySim-Q": 33.83,
+      "CompanySim-N": 36.43
+    },
+    "csn_vs_etnic": {
+      "delta": 6.55,
+      "t": 3.23,
+      "p": 0.0015254995758122284
+    },
+    "csq_vs_etnic": {
+      "delta": 3.94,
+      "t": 1.89,
+      "p": 0.06108631133066783
+    },
+    "csn_vs_basen": {
+      "delta": 11.97,
+      "t": 6.9,
+      "p": 1.6366040867027408e-10
+    }
+  }
+}

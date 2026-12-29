@@ -1,0 +1,155 @@
+{
+  "original_total": 488,
+  "excluded_pre2021_public": 5,
+  "excluded_followon_after_periodic": 19,
+  "excluded_total_non_first_ipo": 19,
+  "true_first_ipo_2021_2025_total": 469,
+  "original_with_peers": 114,
+  "true_first_ipo_with_peers": 108,
+  "peer_cohort_share_of_true_ipos_pct": 23.03,
+  "true_ipo_with_peers_pe_clean": 59,
+  "true_ipo_with_peers_named_pe": 32,
+  "removed_only_controlled_company_in_true_peers": 18,
+  "excluded_with_peers_examples": [
+    {
+      "cik10": "0000866291",
+      "name": "ALLEGRO MICROSYSTEMS, INC.",
+      "ipo_date": "2021-02-08",
+      "first_pre2021_form": "424B4",
+      "first_pre2021_date": "2020-10-30",
+      "first_periodic_date": "2020-11-20"
+    },
+    {
+      "cik10": "0001817358",
+      "name": "Academy Sports & Outdoors, Inc.",
+      "ipo_date": "2021-01-29",
+      "first_pre2021_form": "424B4",
+      "first_pre2021_date": "2020-10-02",
+      "first_periodic_date": "2020-12-10"
+    },
+    {
+      "cik10": "0001792849",
+      "name": "HighPeak Energy, Inc.",
+      "ipo_date": "2021-10-22",
+      "first_pre2021_form": "8-K",
+      "first_pre2021_date": "2020-08-27",
+      "first_periodic_date": "2020-11-12"
+    },
+    {
+      "cik10": "0001144879",
+      "name": "Applied Digital Corp.",
+      "ipo_date": "2022-04-13",
+      "first_pre2021_form": "8-K",
+      "first_pre2021_date": "2002-07-18",
+      "first_periodic_date": "2008-10-22"
+    },
+    {
+      "cik10": "0001877322",
+      "name": "ESAB Corp",
+      "ipo_date": "2022-11-17",
+      "first_pre2021_form": "",
+      "first_pre2021_date": "",
+      "first_periodic_date": "2022-05-10"
+    },
+    {
+      "cik10": "0002023554",
+      "name": "Sandisk Corp",
+      "ipo_date": "2025-06-06",
+      "first_pre2021_form": "",
+      "first_pre2021_date": "",
+      "first_periodic_date": "2025-03-07"
+    }
+  ],
+  "controlled_company_removed_examples": [
+    {
+      "cik10": "0001568651",
+      "name": "Oscar Health, Inc.",
+      "ipo_date": "2021-03-04"
+    },
+    {
+      "cik10": "0001734722",
+      "name": "UiPath, Inc.",
+      "ipo_date": "2021-04-21"
+    },
+    {
+      "cik10": "0001846576",
+      "name": "FIGS, Inc.",
+      "ipo_date": "2021-05-28"
+    },
+    {
+      "cik10": "0001851003",
+      "name": "Zeta Global Holdings Corp.",
+      "ipo_date": "2021-06-14"
+    },
+    {
+      "cik10": "0001856314",
+      "name": "Clear Secure, Inc.",
+      "ipo_date": "2021-07-01"
+    },
+    {
+      "cik10": "0001823529",
+      "name": "Enact Holdings, Inc.",
+      "ipo_date": "2021-09-17"
+    },
+    {
+      "cik10": "0001868941",
+      "name": "Fluence Energy, Inc.",
+      "ipo_date": "2021-10-29"
+    },
+    {
+      "cik10": "0001881487",
+      "name": "ProFrac Holding Corp.",
+      "ipo_date": "2022-05-16"
+    },
+    {
+      "cik10": "0001944048",
+      "name": "Kenvue Inc.",
+      "ipo_date": "2023-05-04"
+    },
+    {
+      "cik10": "0001921963",
+      "name": "Atmus Filtration Technologies Inc.",
+      "ipo_date": "2023-05-26"
+    },
+    {
+      "cik10": "0001982518",
+      "name": "Smith Douglas Homes Corp.",
+      "ipo_date": "2024-01-12"
+    },
+    {
+      "cik10": "0001981599",
+      "name": "Centuri Holdings, Inc.",
+      "ipo_date": "2024-04-18"
+    },
+    {
+      "cik10": "0001538379",
+      "name": "Ibotta, Inc.",
+      "ipo_date": "2024-04-18"
+    },
+    {
+      "cik10": "0001717115",
+      "name": "Tempus AI, Inc.",
+      "ipo_date": "2024-06-17"
+    },
+    {
+      "cik10": "0001997859",
+      "name": "WEBTOON Entertainment Inc.",
+      "ipo_date": "2024-06-27"
+    },
+    {
+      "cik10": "0001756655",
+      "name": "Ardent Health, Inc.",
+      "ipo_date": "2024-07-18"
+    },
+    {
+      "cik10": "0001811935",
+      "name": "Pattern Group Inc.",
+      "ipo_date": "2025-09-19"
+    },
+    {
+      "cik10": "0001317685",
+      "name": "Alliance Laundry Holdings Inc.",
+      "ipo_date": "2025-10-09"
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "n_test_targets_audited": 120,
+  "ok_audited": 120,
+  "verbatim_text_presence": {
+    "hits": 1253,
+    "total": 1262,
+    "pct": 99.29
+  },
+  "filing_diagnostics": {
+    "multi_subgroup_filings": 52,
+    "spac_despac_mismatches": 17,
+    "precedent_tx_only_filings": 2,
+    "targets_with_audit_valid_trading_peers": 108,
+    "targets_where_gemma_missed_peers": 15,
+    "targets_where_gemma_had_extra_edges": 17
+  },
+  "edge_level_agreement_gemma_vs_gpt41": {
+    "orig_gemma_edges": 750,
+    "audit_gpt41_edges": 730,
+    "intersection_edges": 646,
+    "union_edges": 834,
+    "gemma_precision_vs_audit": 86.13,
+    "gemma_recall_vs_audit": 88.49,
+    "gemma_f1_vs_audit": 87.3,
+    "edge_jaccard": 77.46,
+    "cohens_kappa": 0.8728
+  },
+  "cik_resolution_breakdown": {
+    "exact": 581,
+    "unmatched": 524,
+    "manual_disambig": 1,
+    "core_unique": 152,
+    "core_sic2_disambig": 3,
+    "core_tok_disambig": 1
+  },
+  "ranking_sensitivity": {
+    "orig_all_120": {
+      "N": 120,
+      "models": {
+        "ETNIC-3": 21.23,
+        "TNIC-3": 17.8,
+        "CompanySim-N (1024d)": 28.32,
+        "CompanySim-Q (1024d)": 30.42,
+        "Base-N (1024d)": 20.48,
+        "Base-Q (1024d)": 23.61,
+        "TaxOnly-Q (1024d)": 22.56,
+        "OpenAI-3-L (1024d)": 19.04,
+        "OpenAI-3-L (3072d)": 18.48
+      },
+      "paired_vs_etnic": {
+        "CompanySim-N (1024d)": {
+          "delta_pp": 7.09,
+          "t": 3.69,
+          "p": 0.0003454655135458001
+        },
+        "CompanySim-Q (1024d)": {
+          "delta_pp": 9.19,
+          "t": 4.57,
+          "p": 1.2189087994658645e-05
+        },
+        "OpenAI-3-L (1024d)": {
+          "delta_pp": -2.19,
+          "t": -1.18,
+          "p": 0.2400189837105891
+        }
+      },
+      "companysim_n_vs_openai_3l": {
+        "delta_pp": 9.28,
+        "t": 4.87,
+        "p": 3.436651459879449e-06
+      }
+    },
+    "orig_etnic_106": {
+      "N": 106,
+      "models": {
+        "ETNIC-3": 24.04,
+        "TNIC-3": 20.15,
+        "CompanySim-N (1024d)": 30.75,
+        "CompanySim-Q (1024d)": 32.72,
+        "Base-N (1024d)": 22.32,
+        "Base-Q (1024d)": 25.59,
+        "TaxOnly-Q (1024d)": 24.73,
+        "OpenAI-3-L (1024d)": 21.01,
+        "OpenAI-3-L (3072d)": 20.22
+      },
+      "paired_vs_etnic": {
+        "CompanySim-N (1024d)": {
+          "delta_pp": 6.72,
+          "t": 3.21,
+          "p": 0.0017599859970815657
+        },
+        "CompanySim-Q (1024d)": {
+          "delta_pp": 8.68,
+          "t": 4.13,
+          "p": 7.261281287458961e-05
+        },
+        "OpenAI-3-L (1024d)": {
+          "delta_pp": -3.03,
+          "t": -1.47,
+          "p": 0.1432308302808466
+        }
+      },
+      "companysim_n_vs_openai_3l": {
+        "delta_pp": 9.75,
+        "t": 4.63,
+        "p": 1.0540092162359835e-05
+      }
+    },
+    "orig_joint_hp_95": {
+      "N": 95,
+      "models": {
+        "ETNIC-3": 25.13,
+        "TNIC-3": 22.48,
+        "CompanySim-N (1024d)": 30.7,
+        "CompanySim-Q (1024d)": 33.13,
+        "Base-N (1024d)": 23.03,
+        "Base-Q (1024d)": 25.91,
+        "TaxOnly-Q (1024d)": 24.83,
+        "OpenAI-3-L (1024d)": 20.15,
+        "OpenAI-3-L (3072d)": 19.26
+      },
+      "paired_vs_etnic": {
+        "CompanySim-N (1024d)": {
+          "delta_pp": 5.57,
+          "t": 2.53,
+          "p": 0.01293620657615085
+        },
+        "CompanySim-Q (1024d)": {
+          "delta_pp": 8.0,
+          "t": 3.64,
+          "p": 0.00044777525054657744
+        },
+        "OpenAI-3-L (1024d)": {
+          "delta_pp": -4.98,
+          "t": -2.33,
+          "p": 0.021676048850881365
+        }
+      },
+      "companysim_n_vs_openai_3l": {
+        "delta_pp": 10.55,
+        "t": 4.72,
+        "p": 8.23762615413678e-06
+      }
+    },
+    "audit_all_valid_trading": {
+      "N": 108,
+      "models": {
+        "ETNIC-3": 21.77,
+        "TNIC-3": 18.78,
+        "CompanySim-N (1024d)": 29.86,
+        "CompanySim-Q (1024d)": 32.48,
+        "Base-N (1024d)": 21.04,
+        "Base-Q (1024d)": 24.14,
+        "TaxOnly-Q (1024d)": 24.11,
+        "OpenAI-3-L (1024d)": 20.01,
+        "OpenAI-3-L (3072d)": 19.43
+      },
+      "paired_vs_etnic": {
+        "CompanySim-N (1024d)": {
+          "delta_pp": 8.09,
+          "t": 3.82,
+          "p": 0.00022779792633109046
+        },
+        "CompanySim-Q (1024d)": {
+          "delta_pp": 10.71,
+          "t": 4.92,
+          "p": 3.157092909056614e-06
+        },
+        "OpenAI-3-L (1024d)": {
+          "delta_pp": -1.76,
+          "t": -0.92,
+          "p": 0.3603878217697237
+        }
+      },
+      "companysim_n_vs_openai_3l": {
+        "delta_pp": 9.85,
+        "t": 4.84,
+        "p": 4.410761261191353e-06
+      }
+    },
+    "audit_all_valid_no_spac": {
+      "N": 96,
+      "models": {
+        "ETNIC-3": 24.16,
+        "TNIC-3": 21.13,
+        "CompanySim-N (1024d)": 33.11,
+        "CompanySim-Q (1024d)": 35.62,
+        "Base-N (1024d)": 23.67,
+        "Base-Q (1024d)": 26.97,
+        "TaxOnly-Q (1024d)": 26.81,
+        "OpenAI-3-L (1024d)": 22.21,
+        "OpenAI-3-L (3072d)": 21.86
+      },
+      "paired_vs_etnic": {
+        "CompanySim-N (1024d)": {
+          "delta_pp": 8.95,
+          "t": 3.81,
+          "p": 0.0002468774808469097
+        },
+        "CompanySim-Q (1024d)": {
+          "delta_pp": 11.46,
+          "t": 4.82,
+          "p": 5.515616601211369e-06
+        },
+        "OpenAI-3-L (1024d)": {
+          "delta_pp": -1.96,
+          "t": -0.93,
+          "p": 0.3572979392675514
+        }
+      },
+      "companysim_n_vs_openai_3l": {
+        "delta_pp": 10.9,
+        "t": 4.91,
+        "p": 3.8096007722409497e-06
+      }
+    },
+    "audit_etnic_covered_no_spac": {
+      "N": 92,
+      "models": {
+        "ETNIC-3": 25.21,
+        "TNIC-3": 22.05,
+        "CompanySim-N (1024d)": 33.31,
+        "CompanySim-Q (1024d)": 35.33,
+        "Base-N (1024d)": 23.7,
+        "Base-Q (1024d)": 27.17,
+        "TaxOnly-Q (1024d)": 27.04,
+        "OpenAI-3-L (1024d)": 22.54,
+        "OpenAI-3-L (3072d)": 22.0
+      },
+      "paired_vs_etnic": {
+        "CompanySim-N (1024d)": {
+          "delta_pp": 8.1,
+          "t": 3.41,
+          "p": 0.0009743135394408512
+        },
+        "CompanySim-Q (1024d)": {
+          "delta_pp": 10.12,
+          "t": 4.41,
+          "p": 2.871578298029416e-05
+        },
+        "OpenAI-3-L (1024d)": {
+          "delta_pp": -2.67,
+          "t": -1.24,
+          "p": 0.2166655108328415
+        }
+      },
+      "companysim_n_vs_openai_3l": {
+        "delta_pp": 10.77,
+        "t": 4.72,
+        "p": 8.600821269329833e-06
+      }
+    },
+    "audit_joint_hp_no_spac": {
+      "N": 84,
+      "models": {
+        "ETNIC-3": 26.56,
+        "TNIC-3": 24.15,
+        "CompanySim-N (1024d)": 33.92,
+        "CompanySim-Q (1024d)": 35.83,
+        "Base-N (1024d)": 24.35,
+        "Base-Q (1024d)": 27.27,
+        "TaxOnly-Q (1024d)": 26.67,
+        "OpenAI-3-L (1024d)": 22.24,
+        "OpenAI-3-L (3072d)": 21.73
+      },
+      "paired_vs_etnic": {
+        "CompanySim-N (1024d)": {
+          "delta_pp": 7.36,
+          "t": 2.95,
+          "p": 0.004174298588568506
+        },
+        "CompanySim-Q (1024d)": {
+          "delta_pp": 9.27,
+          "t": 3.83,
+          "p": 0.0002455659242930221
+        },
+        "OpenAI-3-L (1024d)": {
+          "delta_pp": -4.32,
+          "t": -1.95,
+          "p": 0.05448334655670425
+        }
+      },
+      "companysim_n_vs_openai_3l": {
+        "delta_pp": 11.68,
+        "t": 4.91,
+        "p": 4.554998805586664e-06
+      }
+    }
+  }
+}

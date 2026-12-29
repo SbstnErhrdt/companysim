@@ -1,0 +1,608 @@
+{
+  "n_evaluated": 77,
+  "judge_model": "gpt-4.1-mini (blinded A/B/C/D randomized order, temperature=0)",
+  "ties": 20,
+  "summary_by_model": {
+    "CompanySim-N": {
+      "product_similarity": 3.571,
+      "business_model_value_chain": 3.558,
+      "end_markets": 3.377,
+      "trading_comp_suitability": 3.455,
+      "overall_mean": 3.49,
+      "best_system_wins": 20,
+      "best_system_win_pct": 26.0
+    },
+    "CompanySim-Q": {
+      "product_similarity": 3.442,
+      "business_model_value_chain": 3.403,
+      "end_markets": 3.208,
+      "trading_comp_suitability": 3.338,
+      "overall_mean": 3.347,
+      "best_system_wins": 15,
+      "best_system_win_pct": 19.5
+    },
+    "Base-N": {
+      "product_similarity": 2.831,
+      "business_model_value_chain": 2.792,
+      "end_markets": 2.74,
+      "trading_comp_suitability": 2.753,
+      "overall_mean": 2.779,
+      "best_system_wins": 9,
+      "best_system_win_pct": 11.7
+    },
+    "OpenAI-3-L": {
+      "product_similarity": 3.273,
+      "business_model_value_chain": 3.26,
+      "end_markets": 3.117,
+      "trading_comp_suitability": 3.143,
+      "overall_mean": 3.198,
+      "best_system_wins": 13,
+      "best_system_win_pct": 16.9
+    }
+  },
+  "paired_tests": {
+    "CompanySim-N_vs_Base-N": {
+      "product_similarity": {
+        "n": 77,
+        "delta": 0.74,
+        "t": 5.03,
+        "p": 3.2028438285093398e-06,
+        "strict_win_pct": 61.0,
+        "strict_loss_pct": 18.2
+      },
+      "business_model_value_chain": {
+        "n": 77,
+        "delta": 0.766,
+        "t": 5.19,
+        "p": 1.7313662487456086e-06,
+        "strict_win_pct": 59.7,
+        "strict_loss_pct": 16.9
+      },
+      "end_markets": {
+        "n": 77,
+        "delta": 0.636,
+        "t": 4.45,
+        "p": 2.9247790878485257e-05,
+        "strict_win_pct": 55.8,
+        "strict_loss_pct": 18.2
+      },
+      "trading_comp_suitability": {
+        "n": 77,
+        "delta": 0.701,
+        "t": 4.74,
+        "p": 9.78239666738074e-06,
+        "strict_win_pct": 59.7,
+        "strict_loss_pct": 19.5
+      },
+      "overall_mean": {
+        "n": 77,
+        "delta": 0.711,
+        "t": 4.93,
+        "p": 4.762541704269297e-06,
+        "strict_win_pct": 62.3,
+        "strict_loss_pct": 20.8
+      }
+    },
+    "CompanySim-N_vs_OpenAI-3-L": {
+      "product_similarity": {
+        "n": 77,
+        "delta": 0.299,
+        "t": 2.26,
+        "p": 0.026616236851974864,
+        "strict_win_pct": 48.1,
+        "strict_loss_pct": 24.7
+      },
+      "business_model_value_chain": {
+        "n": 77,
+        "delta": 0.299,
+        "t": 2.43,
+        "p": 0.01727916917006502,
+        "strict_win_pct": 45.5,
+        "strict_loss_pct": 20.8
+      },
+      "end_markets": {
+        "n": 77,
+        "delta": 0.26,
+        "t": 2.02,
+        "p": 0.046962037593190904,
+        "strict_win_pct": 46.8,
+        "strict_loss_pct": 24.7
+      },
+      "trading_comp_suitability": {
+        "n": 77,
+        "delta": 0.312,
+        "t": 2.27,
+        "p": 0.026166308720943193,
+        "strict_win_pct": 48.1,
+        "strict_loss_pct": 24.7
+      },
+      "overall_mean": {
+        "n": 77,
+        "delta": 0.292,
+        "t": 2.3,
+        "p": 0.02408068799658402,
+        "strict_win_pct": 51.9,
+        "strict_loss_pct": 27.3
+      }
+    },
+    "CompanySim-N_vs_CompanySim-Q": {
+      "product_similarity": {
+        "n": 77,
+        "delta": 0.13,
+        "t": 1.22,
+        "p": 0.2275779850808081,
+        "strict_win_pct": 36.4,
+        "strict_loss_pct": 24.7
+      },
+      "business_model_value_chain": {
+        "n": 77,
+        "delta": 0.156,
+        "t": 1.44,
+        "p": 0.15274934733731932,
+        "strict_win_pct": 40.3,
+        "strict_loss_pct": 27.3
+      },
+      "end_markets": {
+        "n": 77,
+        "delta": 0.169,
+        "t": 1.66,
+        "p": 0.1017879605952841,
+        "strict_win_pct": 37.7,
+        "strict_loss_pct": 20.8
+      },
+      "trading_comp_suitability": {
+        "n": 77,
+        "delta": 0.117,
+        "t": 1.07,
+        "p": 0.2884109262552313,
+        "strict_win_pct": 35.1,
+        "strict_loss_pct": 26.0
+      },
+      "overall_mean": {
+        "n": 77,
+        "delta": 0.143,
+        "t": 1.4,
+        "p": 0.16642342401995733,
+        "strict_win_pct": 45.5,
+        "strict_loss_pct": 31.2
+      }
+    }
+  },
+  "author_defined_sector_to_sic2_mapping": {
+    "IT-Services und Software": [
+      "35",
+      "36",
+      "48",
+      "73",
+      "87"
+    ],
+    "Healthcare": [
+      "28",
+      "38",
+      "50",
+      "51",
+      "80"
+    ],
+    "Industrie und IndustryTech": [
+      "28",
+      "30",
+      "33",
+      "34",
+      "35",
+      "36",
+      "37",
+      "38"
+    ],
+    "Umwelt, Energie und Infrastruktur": [
+      "13",
+      "15",
+      "16",
+      "17",
+      "35",
+      "36",
+      "48",
+      "49"
+    ],
+    "Business Services": [
+      "26",
+      "30",
+      "42",
+      "47",
+      "50",
+      "72",
+      "73",
+      "87"
+    ],
+    "Engineering": [
+      "34",
+      "35",
+      "36",
+      "37",
+      "38",
+      "87"
+    ],
+    "Infrastructure": [
+      "15",
+      "16",
+      "17",
+      "24",
+      "32",
+      "34",
+      "35",
+      "36",
+      "48",
+      "49"
+    ],
+    "Materials Solutions": [
+      "28",
+      "30",
+      "32",
+      "33",
+      "34",
+      "35",
+      "38"
+    ]
+  },
+  "per_firm_sample_first10": [
+    {
+      "idx": 0,
+      "name": "Cartonplast",
+      "pe_house": "DBAG",
+      "model_scores": {
+        "OpenAI-3-L": {
+          "product_similarity": 3.0,
+          "business_model_value_chain": 3.0,
+          "end_markets": 3.0,
+          "trading_comp_suitability": 3.0,
+          "overall_mean": 3.0
+        },
+        "CompanySim-Q": {
+          "product_similarity": 3.0,
+          "business_model_value_chain": 3.0,
+          "end_markets": 3.0,
+          "trading_comp_suitability": 3.0,
+          "overall_mean": 3.0
+        },
+        "CompanySim-N": {
+          "product_similarity": 3.0,
+          "business_model_value_chain": 3.0,
+          "end_markets": 3.0,
+          "trading_comp_suitability": 3.0,
+          "overall_mean": 3.0
+        },
+        "Base-N": {
+          "product_similarity": 4.0,
+          "business_model_value_chain": 4.0,
+          "end_markets": 4.0,
+          "trading_comp_suitability": 4.0,
+          "overall_mean": 4.0
+        }
+      },
+      "best_model": "Base-N"
+    },
+    {
+      "idx": 1,
+      "name": "Cloudflight",
+      "pe_house": "DBAG",
+      "model_scores": {
+        "CompanySim-N": {
+          "product_similarity": 4.0,
+          "business_model_value_chain": 4.0,
+          "end_markets": 3.0,
+          "trading_comp_suitability": 4.0,
+          "overall_mean": 3.75
+        },
+        "CompanySim-Q": {
+          "product_similarity": 3.0,
+          "business_model_value_chain": 3.0,
+          "end_markets": 3.0,
+          "trading_comp_suitability": 3.0,
+          "overall_mean": 3.0
+        },
+        "Base-N": {
+          "product_similarity": 4.0,
+          "business_model_value_chain": 4.0,
+          "end_markets": 3.0,
+          "trading_comp_suitability": 4.0,
+          "overall_mean": 3.75
+        },
+        "OpenAI-3-L": {
+          "product_similarity": 3.0,
+          "business_model_value_chain": 3.0,
+          "end_markets": 3.0,
+          "trading_comp_suitability": 3.0,
+          "overall_mean": 3.0
+        }
+      },
+      "best_model": "CompanySim-N"
+    },
+    {
+      "idx": 2,
+      "name": "congatec",
+      "pe_house": "DBAG",
+      "model_scores": {
+        "CompanySim-N": {
+          "product_similarity": 4.0,
+          "business_model_value_chain": 3.0,
+          "end_markets": 3.0,
+          "trading_comp_suitability": 3.0,
+          "overall_mean": 3.25
+        },
+        "CompanySim-Q": {
+          "product_similarity": 5.0,
+          "business_model_value_chain": 4.0,
+          "end_markets": 4.0,
+          "trading_comp_suitability": 4.0,
+          "overall_mean": 4.25
+        },
+        "Base-N": {
+          "product_similarity": 4.0,
+          "business_model_value_chain": 3.0,
+          "end_markets": 3.0,
+          "trading_comp_suitability": 3.0,
+          "overall_mean": 3.25
+        },
+        "OpenAI-3-L": {
+          "product_similarity": 3.0,
+          "business_model_value_chain": 3.0,
+          "end_markets": 3.0,
+          "trading_comp_suitability": 2.0,
+          "overall_mean": 2.75
+        }
+      },
+      "best_model": "CompanySim-Q"
+    },
+    {
+      "idx": 3,
+      "name": "Dantherm",
+      "pe_house": "DBAG",
+      "model_scores": {
+        "CompanySim-Q": {
+          "product_similarity": 4.0,
+          "business_model_value_chain": 3.0,
+          "end_markets": 3.0,
+          "trading_comp_suitability": 3.0,
+          "overall_mean": 3.25
+        },
+        "Base-N": {
+          "product_similarity": 4.0,
+          "business_model_value_chain": 4.0,
+          "end_markets": 4.0,
+          "trading_comp_suitability": 4.0,
+          "overall_mean": 4.0
+        },
+        "OpenAI-3-L": {
+          "product_similarity": 3.0,
+          "business_model_value_chain": 3.0,
+          "end_markets": 3.0,
+          "trading_comp_suitability": 3.0,
+          "overall_mean": 3.0
+        },
+        "CompanySim-N": {
+          "product_similarity": 4.0,
+          "business_model_value_chain": 4.0,
+          "end_markets": 4.0,
+          "trading_comp_suitability": 4.0,
+          "overall_mean": 4.0
+        }
+      },
+      "best_model": "Base-N"
+    },
+    {
+      "idx": 4,
+      "name": "freiheit.com",
+      "pe_house": "DBAG",
+      "model_scores": {
+        "OpenAI-3-L": {
+          "product_similarity": 4.0,
+          "business_model_value_chain": 4.0,
+          "end_markets": 3.0,
+          "trading_comp_suitability": 3.0,
+          "overall_mean": 3.5
+        },
+        "CompanySim-Q": {
+          "product_similarity": 5.0,
+          "business_model_value_chain": 5.0,
+          "end_markets": 4.0,
+          "trading_comp_suitability": 4.0,
+          "overall_mean": 4.5
+        },
+        "Base-N": {
+          "product_similarity": 3.0,
+          "business_model_value_chain": 3.0,
+          "end_markets": 2.0,
+          "trading_comp_suitability": 2.0,
+          "overall_mean": 2.5
+        },
+        "CompanySim-N": {
+          "product_similarity": 3.0,
+          "business_model_value_chain": 3.0,
+          "end_markets": 2.0,
+          "trading_comp_suitability": 2.0,
+          "overall_mean": 2.5
+        }
+      },
+      "best_model": "CompanySim-Q"
+    },
+    {
+      "idx": 5,
+      "name": "Hausheld",
+      "pe_house": "DBAG",
+      "model_scores": {
+        "OpenAI-3-L": {
+          "product_similarity": 3.0,
+          "business_model_value_chain": 3.0,
+          "end_markets": 3.0,
+          "trading_comp_suitability": 3.0,
+          "overall_mean": 3.0
+        },
+        "CompanySim-N": {
+          "product_similarity": 3.0,
+          "business_model_value_chain": 3.0,
+          "end_markets": 3.0,
+          "trading_comp_suitability": 3.0,
+          "overall_mean": 3.0
+        },
+        "CompanySim-Q": {
+          "product_similarity": 2.0,
+          "business_model_value_chain": 2.0,
+          "end_markets": 2.0,
+          "trading_comp_suitability": 2.0,
+          "overall_mean": 2.0
+        },
+        "Base-N": {
+          "product_similarity": 3.0,
+          "business_model_value_chain": 3.0,
+          "end_markets": 3.0,
+          "trading_comp_suitability": 3.0,
+          "overall_mean": 3.0
+        }
+      },
+      "best_model": "TIE"
+    },
+    {
+      "idx": 6,
+      "name": "Itelyum",
+      "pe_house": "DBAG",
+      "model_scores": {
+        "CompanySim-N": {
+          "product_similarity": 5.0,
+          "business_model_value_chain": 5.0,
+          "end_markets": 5.0,
+          "trading_comp_suitability": 5.0,
+          "overall_mean": 5.0
+        },
+        "OpenAI-3-L": {
+          "product_similarity": 3.0,
+          "business_model_value_chain": 3.0,
+          "end_markets": 3.0,
+          "trading_comp_suitability": 3.0,
+          "overall_mean": 3.0
+        },
+        "Base-N": {
+          "product_similarity": 2.0,
+          "business_model_value_chain": 2.0,
+          "end_markets": 2.0,
+          "trading_comp_suitability": 2.0,
+          "overall_mean": 2.0
+        },
+        "CompanySim-Q": {
+          "product_similarity": 4.0,
+          "business_model_value_chain": 4.0,
+          "end_markets": 4.0,
+          "trading_comp_suitability": 4.0,
+          "overall_mean": 4.0
+        }
+      },
+      "best_model": "CompanySim-N"
+    },
+    {
+      "idx": 7,
+      "name": "JCK",
+      "pe_house": "DBAG",
+      "model_scores": {
+        "CompanySim-Q": {
+          "product_similarity": 3.0,
+          "business_model_value_chain": 3.0,
+          "end_markets": 3.0,
+          "trading_comp_suitability": 3.0,
+          "overall_mean": 3.0
+        },
+        "Base-N": {
+          "product_similarity": 3.0,
+          "business_model_value_chain": 3.0,
+          "end_markets": 3.0,
+          "trading_comp_suitability": 3.0,
+          "overall_mean": 3.0
+        },
+        "OpenAI-3-L": {
+          "product_similarity": 4.0,
+          "business_model_value_chain": 4.0,
+          "end_markets": 4.0,
+          "trading_comp_suitability": 4.0,
+          "overall_mean": 4.0
+        },
+        "CompanySim-N": {
+          "product_similarity": 4.0,
+          "business_model_value_chain": 4.0,
+          "end_markets": 3.0,
+          "trading_comp_suitability": 4.0,
+          "overall_mean": 3.75
+        }
+      },
+      "best_model": "OpenAI-3-L"
+    },
+    {
+      "idx": 8,
+      "name": "Oechsler",
+      "pe_house": "DBAG",
+      "model_scores": {
+        "Base-N": {
+          "product_similarity": 3.0,
+          "business_model_value_chain": 3.0,
+          "end_markets": 3.0,
+          "trading_comp_suitability": 3.0,
+          "overall_mean": 3.0
+        },
+        "OpenAI-3-L": {
+          "product_similarity": 2.0,
+          "business_model_value_chain": 2.0,
+          "end_markets": 2.0,
+          "trading_comp_suitability": 2.0,
+          "overall_mean": 2.0
+        },
+        "CompanySim-Q": {
+          "product_similarity": 4.0,
+          "business_model_value_chain": 4.0,
+          "end_markets": 4.0,
+          "trading_comp_suitability": 4.0,
+          "overall_mean": 4.0
+        },
+        "CompanySim-N": {
+          "product_similarity": 3.0,
+          "business_model_value_chain": 3.0,
+          "end_markets": 3.0,
+          "trading_comp_suitability": 3.0,
+          "overall_mean": 3.0
+        }
+      },
+      "best_model": "CompanySim-Q"
+    },
+    {
+      "idx": 9,
+      "name": "operasan",
+      "pe_house": "DBAG",
+      "model_scores": {
+        "OpenAI-3-L": {
+          "product_similarity": 4.0,
+          "business_model_value_chain": 3.0,
+          "end_markets": 4.0,
+          "trading_comp_suitability": 4.0,
+          "overall_mean": 3.75
+        },
+        "Base-N": {
+          "product_similarity": 3.0,
+          "business_model_value_chain": 3.0,
+          "end_markets": 3.0,
+          "trading_comp_suitability": 3.0,
+          "overall_mean": 3.0
+        },
+        "CompanySim-N": {
+          "product_similarity": 2.0,
+          "business_model_value_chain": 3.0,
+          "end_markets": 3.0,
+          "trading_comp_suitability": 2.0,
+          "overall_mean": 2.5
+        },
+        "CompanySim-Q": {
+          "product_similarity": 2.0,
+          "business_model_value_chain": 2.0,
+          "end_markets": 2.0,
+          "trading_comp_suitability": 2.0,
+          "overall_mean": 2.0
+        }
+      },
+      "best_model": "OpenAI-3-L"
+    }
+  ]
+}

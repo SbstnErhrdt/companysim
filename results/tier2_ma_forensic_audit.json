@@ -1,0 +1,603 @@
+{
+  "filing_flow": {
+    "n_candidates": 1336,
+    "statuses": {
+      "ok": 888,
+      "no_peers": 55,
+      "no_fo_section": 392,
+      "http_504": 1
+    },
+    "forms": {
+      "SC 14D9": 175,
+      "DEFM14A": 1126,
+      "PREM14A": 35
+    }
+  },
+  "full_cik_disambiguation_audit": {
+    "n_in_corpus_ma_edges": 5413,
+    "n_exact_norm_name_match": 4055,
+    "pct_exact_norm_name_match": 74.91,
+    "n_ambiguous_core_key_edges": 68,
+    "pct_ambiguous_core_key_edges": 1.26,
+    "n_suspect_mismatch_edges": 16,
+    "pct_suspect_mismatch_edges": 0.3,
+    "sample_suspects": [
+      {
+        "source": "First Financial Northwest, Inc.",
+        "raw_peer": "Provident Financial Holdings",
+        "matched_cik": "0001178970",
+        "matched_name": "PROVIDENT FINANCIAL SERVICES INC",
+        "alt_ciks": [
+          [
+            "0001010470",
+            "PROVIDENT FINANCIAL HOLDINGS INC"
+          ]
+        ],
+        "jaccard": 0.5
+      },
+      {
+        "source": "Axonics, Inc.",
+        "raw_peer": "Irhythm Technologies Inc.",
+        "matched_cik": "0001388658",
+        "matched_name": "iRhythm Holdings, Inc.",
+        "alt_ciks": [],
+        "jaccard": 0.33
+      },
+      {
+        "source": "CDK Global, Inc.",
+        "raw_peer": "Aspen Technology",
+        "matched_cik": "0001487198",
+        "matched_name": "ASPEN GROUP, INC.",
+        "alt_ciks": [],
+        "jaccard": 0.33
+      },
+      {
+        "source": "WestRock Co",
+        "raw_peer": "Graphic Packaging International",
+        "matched_cik": "0001408075",
+        "matched_name": "GRAPHIC PACKAGING HOLDING CO",
+        "alt_ciks": [
+          [
+            "0001005011",
+            "GRAPHIC PACKAGING INTERNATIONAL, LLC"
+          ]
+        ],
+        "jaccard": 0.5
+      },
+      {
+        "source": "Neenah Inc",
+        "raw_peer": "Graphic Packaging",
+        "matched_cik": "0001408075",
+        "matched_name": "GRAPHIC PACKAGING HOLDING CO",
+        "alt_ciks": [
+          [
+            "0001005011",
+            "GRAPHIC PACKAGING INTERNATIONAL, LLC"
+          ]
+        ],
+        "jaccard": 0.67
+      },
+      {
+        "source": "ExOne Co",
+        "raw_peer": "SLM Solutions Group AG",
+        "matched_cik": "0001032033",
+        "matched_name": "SLM Corp",
+        "alt_ciks": [],
+        "jaccard": 0.25
+      },
+      {
+        "source": "NEW RITE AID, LLC",
+        "raw_peer": "Target Corporation",
+        "matched_cik": "0001586554",
+        "matched_name": "Target Group Inc.",
+        "alt_ciks": [
+          [
+            "0000027419",
+            "TARGET CORP"
+          ]
+        ],
+        "jaccard": 0.5
+      },
+      {
+        "source": "Penumbra Inc",
+        "raw_peer": "iRhythm Technologies, Inc.",
+        "matched_cik": "0001388658",
+        "matched_name": "iRhythm Holdings, Inc.",
+        "alt_ciks": [],
+        "jaccard": 0.33
+      },
+      {
+        "source": "Walgreens Boots Alliance, Inc.",
+        "raw_peer": "TARGET CORPORATION",
+        "matched_cik": "0001586554",
+        "matched_name": "Target Group Inc.",
+        "alt_ciks": [
+          [
+            "0000027419",
+            "TARGET CORP"
+          ]
+        ],
+        "jaccard": 0.5
+      },
+      {
+        "source": "Inari Medical, Inc.",
+        "raw_peer": "iRhythm Technologies, Inc.",
+        "matched_cik": "0001388658",
+        "matched_name": "iRhythm Holdings, Inc.",
+        "alt_ciks": [],
+        "jaccard": 0.33
+      },
+      {
+        "source": "Silk Road Medical Inc",
+        "raw_peer": "iRhythm Technologies, Inc.",
+        "matched_cik": "0001388658",
+        "matched_name": "iRhythm Holdings, Inc.",
+        "alt_ciks": [],
+        "jaccard": 0.33
+      },
+      {
+        "source": "Shockwave Medical, Inc.",
+        "raw_peer": "iRhythm Technologies, Inc.",
+        "matched_cik": "0001388658",
+        "matched_name": "iRhythm Holdings, Inc.",
+        "alt_ciks": [],
+        "jaccard": 0.33
+      },
+      {
+        "source": "NEW RELIC, INC.",
+        "raw_peer": "Jamf Holdings Corp.",
+        "matched_cik": "0001721947",
+        "matched_name": "Jamf Holding Corp.",
+        "alt_ciks": [],
+        "jaccard": 0.33
+      },
+      {
+        "source": "Apollo Endosurgery, Inc.",
+        "raw_peer": "iRhythm Technologies, Inc.",
+        "matched_cik": "0001388658",
+        "matched_name": "iRhythm Holdings, Inc.",
+        "alt_ciks": [],
+        "jaccard": 0.33
+      },
+      {
+        "source": "SeaSpine Holdings Corp",
+        "raw_peer": "Alphatec Holding, Inc.",
+        "matched_cik": "0001350653",
+        "matched_name": "Alphatec Holdings, Inc.",
+        "alt_ciks": [],
+        "jaccard": 0.33
+      }
+    ]
+  },
+  "stratified_30_filing_source_audit": {
+    "filings_sampled": 30,
+    "filings_fetched_ok": 30,
+    "total_extracted_peers_checked": 314,
+    "verbatim_present_in_filing_pct": 100.0,
+    "verbatim_near_selected_companies_anchor_pct": 100.0,
+    "cik_links_checked": 173,
+    "cik_links_verified_clean_pct": 100.0,
+    "per_filing": [
+      {
+        "cik": "0001121142",
+        "name": "Maxar Technologies Inc.",
+        "form": "DEFM14A",
+        "filing_date": "2023-03-16",
+        "accession": "0001104659-23-033023",
+        "advisor": "J.P. Morgan",
+        "n_peers_raw": 9,
+        "in_doc": 9,
+        "near_anchor": 9,
+        "cik_in10k_checked": 7,
+        "cik_ok": 7,
+        "missing_from_doc": []
+      },
+      {
+        "cik": "0000225648",
+        "name": "COVANTA HOLDING CORP",
+        "form": "DEFM14A",
+        "filing_date": "2021-09-02",
+        "accession": "0001193125-21-264532",
+        "advisor": "BofA Securities",
+        "n_peers_raw": 9,
+        "in_doc": 9,
+        "near_anchor": 9,
+        "cik_in10k_checked": 8,
+        "cik_ok": 8,
+        "missing_from_doc": []
+      },
+      {
+        "cik": "0001366561",
+        "name": "SMARTSHEET INC",
+        "form": "DEFM14A",
+        "filing_date": "2024-11-04",
+        "accession": "0001628280-24-044846",
+        "advisor": "Qatalyst Partners",
+        "n_peers_raw": 12,
+        "in_doc": 12,
+        "near_anchor": 12,
+        "cik_in10k_checked": 8,
+        "cik_ok": 8,
+        "missing_from_doc": []
+      },
+      {
+        "cik": "0000028412",
+        "name": "COMERICA INC",
+        "form": "DEFM14A",
+        "filing_date": "2025-11-25",
+        "accession": "0001193125-25-297173",
+        "advisor": "Goldman Sachs; J.P. Morgan",
+        "n_peers_raw": 35,
+        "in_doc": 35,
+        "near_anchor": 35,
+        "cik_in10k_checked": 12,
+        "cik_ok": 12,
+        "missing_from_doc": []
+      },
+      {
+        "cik": "0000924717",
+        "name": "SURMODICS INC",
+        "form": "DEFM14A",
+        "filing_date": "2024-07-08",
+        "accession": "0001140361-24-032682",
+        "advisor": "Jefferies",
+        "n_peers_raw": 6,
+        "in_doc": 6,
+        "near_anchor": 6,
+        "cik_in10k_checked": 3,
+        "cik_ok": 3,
+        "missing_from_doc": []
+      },
+      {
+        "cik": "0001412100",
+        "name": "Maiden Holdings, Ltd.",
+        "form": "DEFM14A",
+        "filing_date": "2025-03-26",
+        "accession": "0001104659-25-028254",
+        "advisor": "IAP",
+        "n_peers_raw": 10,
+        "in_doc": 10,
+        "near_anchor": 10,
+        "cik_in10k_checked": 5,
+        "cik_ok": 5,
+        "missing_from_doc": []
+      },
+      {
+        "cik": "0001760683",
+        "name": "East Stone Acquisition Corp",
+        "form": "DEFM14A",
+        "filing_date": "2022-10-24",
+        "accession": "0001213900-22-065587",
+        "advisor": "I-Bankers",
+        "n_peers_raw": 7,
+        "in_doc": 7,
+        "near_anchor": 7,
+        "cik_in10k_checked": 2,
+        "cik_ok": 2,
+        "missing_from_doc": []
+      },
+      {
+        "cik": "0000741516",
+        "name": "AMERICAN NATIONAL BANKSHARES INC.",
+        "form": "DEFM14A",
+        "filing_date": "2023-09-29",
+        "accession": "0001104659-23-105311",
+        "advisor": "KBW",
+        "n_peers_raw": 9,
+        "in_doc": 9,
+        "near_anchor": 9,
+        "cik_in10k_checked": 5,
+        "cik_ok": 5,
+        "missing_from_doc": []
+      },
+      {
+        "cik": "0001084384",
+        "name": "PARETEUM Corp",
+        "form": "DEFM14A",
+        "filing_date": "2018-08-03",
+        "accession": "0001144204-18-041940",
+        "advisor": "Jefferies",
+        "n_peers_raw": 17,
+        "in_doc": 17,
+        "near_anchor": 17,
+        "cik_in10k_checked": 9,
+        "cik_ok": 9,
+        "missing_from_doc": []
+      },
+      {
+        "cik": "0001826333",
+        "name": "Poema Global Holdings Corp.",
+        "form": "DEFM14A",
+        "filing_date": "2022-03-18",
+        "accession": "0001193125-22-078827",
+        "advisor": null,
+        "n_peers_raw": 7,
+        "in_doc": 7,
+        "near_anchor": 7,
+        "cik_in10k_checked": 6,
+        "cik_ok": 6,
+        "missing_from_doc": []
+      },
+      {
+        "cik": "0001553023",
+        "name": "CyrusOne Holdco LLC",
+        "form": "DEFM14A",
+        "filing_date": "2021-12-30",
+        "accession": "0001104659-21-154474",
+        "advisor": "Morgan Stanley",
+        "n_peers_raw": 4,
+        "in_doc": 4,
+        "near_anchor": 4,
+        "cik_in10k_checked": 4,
+        "cik_ok": 4,
+        "missing_from_doc": []
+      },
+      {
+        "cik": "0001634997",
+        "name": "Avangrid, Inc.",
+        "form": "DEFM14A",
+        "filing_date": "2024-08-20",
+        "accession": "0001193125-24-203187",
+        "advisor": "Moelis",
+        "n_peers_raw": 29,
+        "in_doc": 29,
+        "near_anchor": 29,
+        "cik_in10k_checked": 15,
+        "cik_ok": 15,
+        "missing_from_doc": []
+      },
+      {
+        "cik": "0001365038",
+        "name": "LEAF GROUP LTD.",
+        "form": "DEFM14A",
+        "filing_date": "2021-05-06",
+        "accession": "0001104659-21-062382",
+        "advisor": "Canaccord Genuity",
+        "n_peers_raw": 9,
+        "in_doc": 9,
+        "near_anchor": 9,
+        "cik_in10k_checked": 4,
+        "cik_ok": 4,
+        "missing_from_doc": []
+      },
+      {
+        "cik": "0001445942",
+        "name": "DyTb, LLC",
+        "form": "DEFM14A",
+        "filing_date": "2026-06-29",
+        "accession": "0001213900-26-073218",
+        "advisor": "Roth",
+        "n_peers_raw": 11,
+        "in_doc": 11,
+        "near_anchor": 11,
+        "cik_in10k_checked": 1,
+        "cik_ok": 1,
+        "missing_from_doc": []
+      },
+      {
+        "cik": "0000013156",
+        "name": "Galaxy Gaming, Inc.",
+        "form": "DEFM14A",
+        "filing_date": "2024-09-26",
+        "accession": "0001193125-24-226433",
+        "advisor": "Macquarie Capital",
+        "n_peers_raw": 3,
+        "in_doc": 3,
+        "near_anchor": 3,
+        "cik_in10k_checked": 2,
+        "cik_ok": 2,
+        "missing_from_doc": []
+      },
+      {
+        "cik": "0001685040",
+        "name": "Brighthouse Financial, Inc.",
+        "form": "DEFM14A",
+        "filing_date": "2026-01-07",
+        "accession": "0001140361-26-000522",
+        "advisor": "Wells Fargo",
+        "n_peers_raw": 3,
+        "in_doc": 3,
+        "near_anchor": 3,
+        "cik_in10k_checked": 1,
+        "cik_ok": 1,
+        "missing_from_doc": []
+      },
+      {
+        "cik": "0001668673",
+        "name": "PetIQ, Inc.",
+        "form": "DEFM14A",
+        "filing_date": "2024-09-17",
+        "accession": "0001104659-24-100542",
+        "advisor": "Jefferies",
+        "n_peers_raw": 7,
+        "in_doc": 7,
+        "near_anchor": 7,
+        "cik_in10k_checked": 7,
+        "cik_ok": 7,
+        "missing_from_doc": []
+      },
+      {
+        "cik": "0000077159",
+        "name": "BAYTEX ENERGY USA, INC.",
+        "form": "DEFM14A",
+        "filing_date": "2023-05-18",
+        "accession": "0001104659-23-062323",
+        "advisor": "BofA Securities",
+        "n_peers_raw": 10,
+        "in_doc": 10,
+        "near_anchor": 10,
+        "cik_in10k_checked": 1,
+        "cik_ok": 1,
+        "missing_from_doc": []
+      },
+      {
+        "cik": "0001739174",
+        "name": "Tessera Defense & Homeland Security Inc.",
+        "form": "DEFM14A",
+        "filing_date": "2019-09-24",
+        "accession": "0001213900-19-018757",
+        "advisor": "CHAC",
+        "n_peers_raw": 3,
+        "in_doc": 3,
+        "near_anchor": 3,
+        "cik_in10k_checked": 3,
+        "cik_ok": 3,
+        "missing_from_doc": []
+      },
+      {
+        "cik": "0001356576",
+        "name": "SUPERNUS PHARMACEUTICALS, INC.",
+        "form": "DEFM14A",
+        "filing_date": "2026-09-11",
+        "accession": "0001104659-26-107109",
+        "advisor": "Jefferies",
+        "n_peers_raw": 8,
+        "in_doc": 8,
+        "near_anchor": 8,
+        "cik_in10k_checked": 8,
+        "cik_ok": 8,
+        "missing_from_doc": []
+      },
+      {
+        "cik": "0001337619",
+        "name": "ENVESTNET, INC.",
+        "form": "DEFM14A",
+        "filing_date": "2024-08-23",
+        "accession": "0001193125-24-206267",
+        "advisor": "Morgan Stanley",
+        "n_peers_raw": 5,
+        "in_doc": 5,
+        "near_anchor": 5,
+        "cik_in10k_checked": 5,
+        "cik_ok": 5,
+        "missing_from_doc": []
+      },
+      {
+        "cik": "0000722723",
+        "name": "HANGER, INC.",
+        "form": "DEFM14A",
+        "filing_date": "2022-08-26",
+        "accession": "0001104659-22-095138",
+        "advisor": "BofA Securities",
+        "n_peers_raw": 10,
+        "in_doc": 10,
+        "near_anchor": 10,
+        "cik_in10k_checked": 10,
+        "cik_ok": 10,
+        "missing_from_doc": []
+      },
+      {
+        "cik": "0001616212",
+        "name": "Trillium Therapeutics Inc.",
+        "form": "DEFM14A",
+        "filing_date": "2021-09-27",
+        "accession": "0001104659-21-119525",
+        "advisor": "Centerview",
+        "n_peers_raw": 12,
+        "in_doc": 12,
+        "near_anchor": 12,
+        "cik_in10k_checked": 9,
+        "cik_ok": 9,
+        "missing_from_doc": []
+      },
+      {
+        "cik": "0000915358",
+        "name": "SIGMATRON INTERNATIONAL INC",
+        "form": "SC 14D9",
+        "filing_date": "2025-06-26",
+        "accession": "0001140361-25-023740",
+        "advisor": "Lincoln",
+        "n_peers_raw": 10,
+        "in_doc": 10,
+        "near_anchor": 10,
+        "cik_in10k_checked": 8,
+        "cik_ok": 8,
+        "missing_from_doc": []
+      },
+      {
+        "cik": "0000075208",
+        "name": "OVERSEAS SHIPHOLDING GROUP INC",
+        "form": "SC 14D9",
+        "filing_date": "2024-06-10",
+        "accession": "0001493152-24-023286",
+        "advisor": "Evercore",
+        "n_peers_raw": 10,
+        "in_doc": 10,
+        "near_anchor": 10,
+        "cik_in10k_checked": 1,
+        "cik_ok": 1,
+        "missing_from_doc": []
+      },
+      {
+        "cik": "0001747079",
+        "name": "Bally's Corp",
+        "form": "DEFM14A",
+        "filing_date": "2024-10-17",
+        "accession": "0001213900-24-088313",
+        "advisor": "Macquarie Capital",
+        "n_peers_raw": 13,
+        "in_doc": 13,
+        "near_anchor": 13,
+        "cik_in10k_checked": 6,
+        "cik_ok": 6,
+        "missing_from_doc": []
+      },
+      {
+        "cik": "0000874761",
+        "name": "AES CORP",
+        "form": "DEFM14A",
+        "filing_date": "2026-05-15",
+        "accession": "0001140361-26-021662",
+        "advisor": "Wells Fargo",
+        "n_peers_raw": 21,
+        "in_doc": 21,
+        "near_anchor": 21,
+        "cik_in10k_checked": 9,
+        "cik_ok": 9,
+        "missing_from_doc": []
+      },
+      {
+        "cik": "0001593548",
+        "name": "PlayAGS, Inc.",
+        "form": "DEFM14A",
+        "filing_date": "2024-07-01",
+        "accession": "0001193125-24-173274",
+        "advisor": "Macquarie",
+        "n_peers_raw": 3,
+        "in_doc": 3,
+        "near_anchor": 3,
+        "cik_in10k_checked": 2,
+        "cik_ok": 2,
+        "missing_from_doc": []
+      },
+      {
+        "cik": "0001410428",
+        "name": "XWELL, Inc.",
+        "form": "PREM14A",
+        "filing_date": "2026-07-27",
+        "accession": "0001104659-26-086712",
+        "advisor": "Roth",
+        "n_peers_raw": 10,
+        "in_doc": 10,
+        "near_anchor": 10,
+        "cik_in10k_checked": 3,
+        "cik_ok": 3,
+        "missing_from_doc": []
+      },
+      {
+        "cik": "0000866368",
+        "name": "PS BUSINESS PARKS, INC./MD",
+        "form": "DEFM14A",
+        "filing_date": "2022-06-08",
+        "accession": "0001193125-22-170253",
+        "advisor": "J.P. Morgan",
+        "n_peers_raw": 12,
+        "in_doc": 12,
+        "near_anchor": 12,
+        "cik_in10k_checked": 9,
+        "cik_ok": 9,
+        "missing_from_doc": []
+      }
+    ]
+  }
+}

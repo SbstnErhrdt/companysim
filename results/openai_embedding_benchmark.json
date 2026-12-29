@@ -1,0 +1,1323 @@
+{
+  "caching_summary": {
+    "openai_3_large": {
+      "api_model": "text-embedding-3-large",
+      "dim": 3072,
+      "tokens_new_api_calls": 11910504,
+      "est_usd_new_calls": 1.5484,
+      "tokens_by_corpus": {
+        "sec_raw": 6462584,
+        "sec_gemma": 914113,
+        "wiki_emb": 627577,
+        "ib_naics_c": 6638,
+        "ib_sic_c": 7144,
+        "ib_uniq_q": 860081,
+        "exio": 736550,
+        "de_hr": 689249,
+        "wd_test_de": 194141,
+        "wd_test_en": 208796,
+        "wd_152_de_masked": 18249,
+        "wd_152_en_masked": 18150,
+        "ipo_raw": 559876,
+        "ipo_masked": 558719,
+        "dach_raw": 24421,
+        "dach_masked": 24216
+      }
+    },
+    "openai_3_small": {
+      "api_model": "text-embedding-3-small",
+      "dim": 1536,
+      "tokens_new_api_calls": 11910504,
+      "est_usd_new_calls": 0.2382,
+      "tokens_by_corpus": {
+        "sec_raw": 6462584,
+        "sec_gemma": 914113,
+        "wiki_emb": 627577,
+        "ib_naics_c": 6638,
+        "ib_sic_c": 7144,
+        "ib_uniq_q": 860081,
+        "exio": 736550,
+        "de_hr": 689249,
+        "wd_test_de": 194141,
+        "wd_test_en": 208796,
+        "wd_152_de_masked": 18249,
+        "wd_152_en_masked": 18150,
+        "ipo_raw": 559876,
+        "ipo_masked": 558719,
+        "dach_raw": 24421,
+        "dach_masked": 24216
+      }
+    }
+  },
+  "suite1_core_retrieval": {
+    "OpenAI-3-S (512d)": {
+      "Comp_NDCG10": 16.76,
+      "Hit10": 68.82,
+      "MRR": 37.75,
+      "Mut_NDCG10": 14.26,
+      "xSIC_NDCG10": 9.74,
+      "Cold_t2t_NDCG10": 23.29,
+      "Prof_NDCG10": 20.15,
+      "P_to_10K_NDCG10": 17.89,
+      "MV_NDCG10": 21.85,
+      "Exio_NDCG10": 16.9,
+      "DE_to_EN_R1": 98.95,
+      "DE_to_US_NDCG10": 12.84,
+      "DE_HR_NDCG10": 40.0,
+      "Paired_Masked_DE_NDCG10": 12.33,
+      "Paired_Masked_EN_NDCG10": 13.49,
+      "n_paired_masked": 116
+    },
+    "OpenAI-3-S (1024d)": {
+      "Comp_NDCG10": 16.7,
+      "Hit10": 68.26,
+      "MRR": 36.89,
+      "Mut_NDCG10": 14.75,
+      "xSIC_NDCG10": 9.78,
+      "Cold_t2t_NDCG10": 24.0,
+      "Prof_NDCG10": 20.74,
+      "P_to_10K_NDCG10": 17.66,
+      "MV_NDCG10": 22.1,
+      "Exio_NDCG10": 17.0,
+      "DE_to_EN_R1": 99.11,
+      "DE_to_US_NDCG10": 13.25,
+      "DE_HR_NDCG10": 40.48,
+      "Paired_Masked_DE_NDCG10": 13.1,
+      "Paired_Masked_EN_NDCG10": 13.3,
+      "n_paired_masked": 116
+    },
+    "OpenAI-3-S (1536d)": {
+      "Comp_NDCG10": 17.18,
+      "Hit10": 69.94,
+      "MRR": 37.9,
+      "Mut_NDCG10": 15.3,
+      "xSIC_NDCG10": 9.8,
+      "Cold_t2t_NDCG10": 23.57,
+      "Prof_NDCG10": 20.68,
+      "P_to_10K_NDCG10": 17.89,
+      "MV_NDCG10": 22.19,
+      "Exio_NDCG10": 16.95,
+      "DE_to_EN_R1": 99.03,
+      "DE_to_US_NDCG10": 13.03,
+      "DE_HR_NDCG10": 40.56,
+      "Paired_Masked_DE_NDCG10": 13.46,
+      "Paired_Masked_EN_NDCG10": 13.97,
+      "n_paired_masked": 116
+    },
+    "OpenAI-3-L (512d)": {
+      "Comp_NDCG10": 18.07,
+      "Hit10": 72.75,
+      "MRR": 38.74,
+      "Mut_NDCG10": 17.98,
+      "xSIC_NDCG10": 10.16,
+      "Cold_t2t_NDCG10": 23.48,
+      "Prof_NDCG10": 21.54,
+      "P_to_10K_NDCG10": 18.46,
+      "MV_NDCG10": 22.58,
+      "Exio_NDCG10": 18.83,
+      "DE_to_EN_R1": 99.19,
+      "DE_to_US_NDCG10": 16.42,
+      "DE_HR_NDCG10": 44.95,
+      "Paired_Masked_DE_NDCG10": 17.0,
+      "Paired_Masked_EN_NDCG10": 17.24,
+      "n_paired_masked": 116
+    },
+    "OpenAI-3-L (1024d)": {
+      "Comp_NDCG10": 18.59,
+      "Hit10": 73.03,
+      "MRR": 39.09,
+      "Mut_NDCG10": 18.2,
+      "xSIC_NDCG10": 10.51,
+      "Cold_t2t_NDCG10": 23.44,
+      "Prof_NDCG10": 21.71,
+      "P_to_10K_NDCG10": 18.96,
+      "MV_NDCG10": 22.77,
+      "Exio_NDCG10": 19.1,
+      "DE_to_EN_R1": 99.35,
+      "DE_to_US_NDCG10": 16.38,
+      "DE_HR_NDCG10": 45.5,
+      "Paired_Masked_DE_NDCG10": 17.28,
+      "Paired_Masked_EN_NDCG10": 16.85,
+      "n_paired_masked": 116
+    },
+    "OpenAI-3-L (3072d)": {
+      "Comp_NDCG10": 18.75,
+      "Hit10": 73.03,
+      "MRR": 39.66,
+      "Mut_NDCG10": 18.27,
+      "xSIC_NDCG10": 10.88,
+      "Cold_t2t_NDCG10": 23.76,
+      "Prof_NDCG10": 21.75,
+      "P_to_10K_NDCG10": 19.37,
+      "MV_NDCG10": 22.85,
+      "Exio_NDCG10": 19.02,
+      "DE_to_EN_R1": 99.19,
+      "DE_to_US_NDCG10": 17.07,
+      "DE_HR_NDCG10": 45.64,
+      "Paired_Masked_DE_NDCG10": 17.81,
+      "Paired_Masked_EN_NDCG10": 17.33,
+      "n_paired_masked": 116
+    }
+  },
+  "suite2_capital_markets": {
+    "OpenAI-3-S (512d)": {
+      "returns": {
+        "n_ew": 312,
+        "n_ff5": 286,
+        "ew_corr": 22.71,
+        "ff5_corr": 14.98,
+        "raw_mo_r2": 10.24,
+        "ff5_mo_r2": 5.17
+      },
+      "xbrl": {
+        "log_EV_Sales": {
+          "n": 226,
+          "R2_pearson": 31.5,
+          "R2_oos": 30.29,
+          "MdAPE": 65.21
+        },
+        "log_PB": {
+          "n": 251,
+          "R2_pearson": 38.22,
+          "R2_oos": 37.86,
+          "MdAPE": 46.37
+        },
+        "Gross_Margin": {
+          "n": 126,
+          "R2_pearson": 34.58,
+          "R2_oos": 30.17
+        },
+        "Op_Margin": {
+          "n": 247,
+          "R2_pearson": 25.19,
+          "R2_oos": 20.13
+        },
+        "ROA": {
+          "n": 421,
+          "R2_pearson": 35.77,
+          "R2_oos": 35.38
+        },
+        "RnD_Sales": {
+          "n": 126,
+          "R2_pearson": 46.0,
+          "R2_oos": 40.63
+        },
+        "Rev_Growth_2021": {
+          "n": 331,
+          "R2_pearson": 11.03,
+          "R2_oos": 7.63
+        }
+      },
+      "ma_fairness": {
+        "test_120": 17.12,
+        "test_106_hp": 18.45,
+        "test_cold_t2t": 21.44,
+        "n_t2t": 71,
+        "lbo_test_23": 24.05,
+        "n_lbo_test": 23,
+        "lbo_all_101": 16.78,
+        "n_lbo_all": 71
+      },
+      "form_13f": {
+        "n": 397,
+        "full": 49.06,
+        "le500": 25.89,
+        "le250": 22.38
+      }
+    },
+    "OpenAI-3-S (1024d)": {
+      "returns": {
+        "n_ew": 312,
+        "n_ff5": 286,
+        "ew_corr": 22.5,
+        "ff5_corr": 14.78,
+        "raw_mo_r2": 10.42,
+        "ff5_mo_r2": 5.34
+      },
+      "xbrl": {
+        "log_EV_Sales": {
+          "n": 226,
+          "R2_pearson": 34.74,
+          "R2_oos": 33.83,
+          "MdAPE": 63.7
+        },
+        "log_PB": {
+          "n": 251,
+          "R2_pearson": 38.1,
+          "R2_oos": 37.74,
+          "MdAPE": 47.34
+        },
+        "Gross_Margin": {
+          "n": 126,
+          "R2_pearson": 40.49,
+          "R2_oos": 37.93
+        },
+        "Op_Margin": {
+          "n": 247,
+          "R2_pearson": 22.83,
+          "R2_oos": 16.56
+        },
+        "ROA": {
+          "n": 421,
+          "R2_pearson": 33.86,
+          "R2_oos": 33.17
+        },
+        "RnD_Sales": {
+          "n": 126,
+          "R2_pearson": 47.28,
+          "R2_oos": 42.55
+        },
+        "Rev_Growth_2021": {
+          "n": 331,
+          "R2_pearson": 9.3,
+          "R2_oos": 4.24
+        }
+      },
+      "ma_fairness": {
+        "test_120": 17.2,
+        "test_106_hp": 19.03,
+        "test_cold_t2t": 25.77,
+        "n_t2t": 71,
+        "lbo_test_23": 25.31,
+        "n_lbo_test": 23,
+        "lbo_all_101": 17.26,
+        "n_lbo_all": 71
+      },
+      "form_13f": {
+        "n": 397,
+        "full": 49.06,
+        "le500": 26.1,
+        "le250": 22.57
+      }
+    },
+    "OpenAI-3-S (1536d)": {
+      "returns": {
+        "n_ew": 312,
+        "n_ff5": 286,
+        "ew_corr": 22.66,
+        "ff5_corr": 14.83,
+        "raw_mo_r2": 10.73,
+        "ff5_mo_r2": 5.69
+      },
+      "xbrl": {
+        "log_EV_Sales": {
+          "n": 226,
+          "R2_pearson": 34.9,
+          "R2_oos": 34.1,
+          "MdAPE": 63.83
+        },
+        "log_PB": {
+          "n": 251,
+          "R2_pearson": 37.47,
+          "R2_oos": 37.14,
+          "MdAPE": 47.22
+        },
+        "Gross_Margin": {
+          "n": 126,
+          "R2_pearson": 39.79,
+          "R2_oos": 37.2
+        },
+        "Op_Margin": {
+          "n": 247,
+          "R2_pearson": 23.35,
+          "R2_oos": 17.09
+        },
+        "ROA": {
+          "n": 421,
+          "R2_pearson": 35.02,
+          "R2_oos": 34.54
+        },
+        "RnD_Sales": {
+          "n": 126,
+          "R2_pearson": 49.18,
+          "R2_oos": 43.77
+        },
+        "Rev_Growth_2021": {
+          "n": 331,
+          "R2_pearson": 8.13,
+          "R2_oos": 2.98
+        }
+      },
+      "ma_fairness": {
+        "test_120": 17.79,
+        "test_106_hp": 19.63,
+        "test_cold_t2t": 25.21,
+        "n_t2t": 71,
+        "lbo_test_23": 26.73,
+        "n_lbo_test": 23,
+        "lbo_all_101": 18.1,
+        "n_lbo_all": 71
+      },
+      "form_13f": {
+        "n": 397,
+        "full": 48.86,
+        "le500": 26.03,
+        "le250": 22.5
+      }
+    },
+    "OpenAI-3-L (512d)": {
+      "returns": {
+        "n_ew": 312,
+        "n_ff5": 286,
+        "ew_corr": 23.23,
+        "ff5_corr": 15.89,
+        "raw_mo_r2": 12.24,
+        "ff5_mo_r2": 7.0
+      },
+      "xbrl": {
+        "log_EV_Sales": {
+          "n": 226,
+          "R2_pearson": 41.79,
+          "R2_oos": 41.43,
+          "MdAPE": 62.49
+        },
+        "log_PB": {
+          "n": 251,
+          "R2_pearson": 37.4,
+          "R2_oos": 36.62,
+          "MdAPE": 43.6
+        },
+        "Gross_Margin": {
+          "n": 126,
+          "R2_pearson": 45.49,
+          "R2_oos": 42.83
+        },
+        "Op_Margin": {
+          "n": 247,
+          "R2_pearson": 24.58,
+          "R2_oos": 18.85
+        },
+        "ROA": {
+          "n": 421,
+          "R2_pearson": 31.03,
+          "R2_oos": 29.59
+        },
+        "RnD_Sales": {
+          "n": 126,
+          "R2_pearson": 46.96,
+          "R2_oos": 43.9
+        },
+        "Rev_Growth_2021": {
+          "n": 331,
+          "R2_pearson": 15.16,
+          "R2_oos": 13.02
+        }
+      },
+      "ma_fairness": {
+        "test_120": 18.96,
+        "test_106_hp": 19.67,
+        "test_cold_t2t": 22.85,
+        "n_t2t": 71,
+        "lbo_test_23": 24.53,
+        "n_lbo_test": 23,
+        "lbo_all_101": 17.63,
+        "n_lbo_all": 71
+      },
+      "form_13f": {
+        "n": 397,
+        "full": 49.64,
+        "le500": 27.06,
+        "le250": 23.44
+      }
+    },
+    "OpenAI-3-L (1024d)": {
+      "returns": {
+        "n_ew": 312,
+        "n_ff5": 286,
+        "ew_corr": 23.93,
+        "ff5_corr": 16.69,
+        "raw_mo_r2": 12.91,
+        "ff5_mo_r2": 7.51
+      },
+      "xbrl": {
+        "log_EV_Sales": {
+          "n": 226,
+          "R2_pearson": 40.43,
+          "R2_oos": 40.03,
+          "MdAPE": 63.8
+        },
+        "log_PB": {
+          "n": 251,
+          "R2_pearson": 39.37,
+          "R2_oos": 38.79,
+          "MdAPE": 44.36
+        },
+        "Gross_Margin": {
+          "n": 126,
+          "R2_pearson": 48.41,
+          "R2_oos": 46.53
+        },
+        "Op_Margin": {
+          "n": 247,
+          "R2_pearson": 25.64,
+          "R2_oos": 21.35
+        },
+        "ROA": {
+          "n": 421,
+          "R2_pearson": 30.43,
+          "R2_oos": 28.96
+        },
+        "RnD_Sales": {
+          "n": 126,
+          "R2_pearson": 41.87,
+          "R2_oos": 36.8
+        },
+        "Rev_Growth_2021": {
+          "n": 331,
+          "R2_pearson": 17.18,
+          "R2_oos": 15.16
+        }
+      },
+      "ma_fairness": {
+        "test_120": 19.1,
+        "test_106_hp": 20.22,
+        "test_cold_t2t": 25.88,
+        "n_t2t": 71,
+        "lbo_test_23": 24.31,
+        "n_lbo_test": 23,
+        "lbo_all_101": 18.49,
+        "n_lbo_all": 71
+      },
+      "form_13f": {
+        "n": 397,
+        "full": 49.7,
+        "le500": 27.0,
+        "le250": 23.4
+      }
+    },
+    "OpenAI-3-L (3072d)": {
+      "returns": {
+        "n_ew": 312,
+        "n_ff5": 286,
+        "ew_corr": 23.94,
+        "ff5_corr": 16.72,
+        "raw_mo_r2": 12.6,
+        "ff5_mo_r2": 7.27
+      },
+      "xbrl": {
+        "log_EV_Sales": {
+          "n": 226,
+          "R2_pearson": 39.2,
+          "R2_oos": 38.54,
+          "MdAPE": 64.29
+        },
+        "log_PB": {
+          "n": 251,
+          "R2_pearson": 40.64,
+          "R2_oos": 40.19,
+          "MdAPE": 45.99
+        },
+        "Gross_Margin": {
+          "n": 126,
+          "R2_pearson": 46.13,
+          "R2_oos": 44.12
+        },
+        "Op_Margin": {
+          "n": 247,
+          "R2_pearson": 23.28,
+          "R2_oos": 16.48
+        },
+        "ROA": {
+          "n": 421,
+          "R2_pearson": 32.98,
+          "R2_oos": 31.53
+        },
+        "RnD_Sales": {
+          "n": 126,
+          "R2_pearson": 44.46,
+          "R2_oos": 41.04
+        },
+        "Rev_Growth_2021": {
+          "n": 331,
+          "R2_pearson": 15.61,
+          "R2_oos": 13.56
+        }
+      },
+      "ma_fairness": {
+        "test_120": 18.52,
+        "test_106_hp": 19.3,
+        "test_cold_t2t": 25.64,
+        "n_t2t": 71,
+        "lbo_test_23": 23.82,
+        "n_lbo_test": 23,
+        "lbo_all_101": 18.79,
+        "n_lbo_all": 71
+      },
+      "form_13f": {
+        "n": 397,
+        "full": 50.09,
+        "le500": 27.35,
+        "le250": 23.7
+      }
+    },
+    "OpenAI-3-L Gemma (1024d)": {
+      "returns": {
+        "n_ew": 312,
+        "n_ff5": 286,
+        "ew_corr": 25.81,
+        "ff5_corr": 18.2,
+        "raw_mo_r2": 13.07,
+        "ff5_mo_r2": 7.84
+      },
+      "xbrl": {
+        "log_EV_Sales": {
+          "n": 226,
+          "R2_pearson": 46.35,
+          "R2_oos": 44.67,
+          "MdAPE": 56.16
+        },
+        "log_PB": {
+          "n": 251,
+          "R2_pearson": 39.26,
+          "R2_oos": 38.21,
+          "MdAPE": 47.53
+        },
+        "Gross_Margin": {
+          "n": 126,
+          "R2_pearson": 45.58,
+          "R2_oos": 42.2
+        },
+        "Op_Margin": {
+          "n": 247,
+          "R2_pearson": 24.75,
+          "R2_oos": 21.42
+        },
+        "ROA": {
+          "n": 421,
+          "R2_pearson": 29.07,
+          "R2_oos": 26.18
+        },
+        "RnD_Sales": {
+          "n": 126,
+          "R2_pearson": 47.54,
+          "R2_oos": 44.67
+        },
+        "Rev_Growth_2021": {
+          "n": 331,
+          "R2_pearson": 10.22,
+          "R2_oos": 5.58
+        }
+      },
+      "ma_fairness": {
+        "test_120": 25.22,
+        "test_106_hp": 27.83,
+        "test_cold_t2t": 32.88,
+        "n_t2t": 71,
+        "lbo_test_23": 24.97,
+        "n_lbo_test": 23,
+        "lbo_all_101": 25.43,
+        "n_lbo_all": 71
+      },
+      "form_13f": {
+        "n": 397,
+        "full": 49.24,
+        "le500": 27.13,
+        "le250": 23.36
+      }
+    },
+    "OpenAI-3-L Gemma (3072d)": {
+      "returns": {
+        "n_ew": 312,
+        "n_ff5": 286,
+        "ew_corr": 25.65,
+        "ff5_corr": 18.17,
+        "raw_mo_r2": 13.03,
+        "ff5_mo_r2": 7.43
+      },
+      "xbrl": {
+        "log_EV_Sales": {
+          "n": 226,
+          "R2_pearson": 46.17,
+          "R2_oos": 44.35,
+          "MdAPE": 56.15
+        },
+        "log_PB": {
+          "n": 251,
+          "R2_pearson": 41.28,
+          "R2_oos": 40.22,
+          "MdAPE": 47.41
+        },
+        "Gross_Margin": {
+          "n": 126,
+          "R2_pearson": 46.38,
+          "R2_oos": 42.82
+        },
+        "Op_Margin": {
+          "n": 247,
+          "R2_pearson": 24.9,
+          "R2_oos": 21.46
+        },
+        "ROA": {
+          "n": 421,
+          "R2_pearson": 31.04,
+          "R2_oos": 28.66
+        },
+        "RnD_Sales": {
+          "n": 126,
+          "R2_pearson": 47.1,
+          "R2_oos": 42.83
+        },
+        "Rev_Growth_2021": {
+          "n": 331,
+          "R2_pearson": 12.9,
+          "R2_oos": 9.88
+        }
+      },
+      "ma_fairness": {
+        "test_120": 25.41,
+        "test_106_hp": 27.93,
+        "test_cold_t2t": 33.23,
+        "n_t2t": 71,
+        "lbo_test_23": 24.93,
+        "n_lbo_test": 23,
+        "lbo_all_101": 25.31,
+        "n_lbo_all": 71
+      },
+      "form_13f": {
+        "n": 397,
+        "full": 49.4,
+        "le500": 27.3,
+        "le250": 23.54
+      }
+    },
+    "CompanySim-N (1024d)": {
+      "returns": {
+        "n_ew": 312,
+        "n_ff5": 286,
+        "ew_corr": 28.59,
+        "ff5_corr": 20.15,
+        "raw_mo_r2": 13.79,
+        "ff5_mo_r2": 8.77
+      },
+      "xbrl": {
+        "log_EV_Sales": {
+          "n": 226,
+          "R2_pearson": 53.57,
+          "R2_oos": 53.51,
+          "MdAPE": 54.69
+        },
+        "log_PB": {
+          "n": 251,
+          "R2_pearson": 43.52,
+          "R2_oos": 43.45,
+          "MdAPE": 47.42
+        },
+        "Gross_Margin": {
+          "n": 126,
+          "R2_pearson": 55.52,
+          "R2_oos": 54.33
+        },
+        "Op_Margin": {
+          "n": 247,
+          "R2_pearson": 36.05,
+          "R2_oos": 34.83
+        },
+        "ROA": {
+          "n": 421,
+          "R2_pearson": 35.3,
+          "R2_oos": 34.16
+        },
+        "RnD_Sales": {
+          "n": 126,
+          "R2_pearson": 64.3,
+          "R2_oos": 63.7
+        },
+        "Rev_Growth_2021": {
+          "n": 331,
+          "R2_pearson": 12.84,
+          "R2_oos": 10.38
+        }
+      },
+      "ma_fairness": {
+        "test_120": 28.03,
+        "test_106_hp": 30.32,
+        "test_cold_t2t": 34.84,
+        "n_t2t": 71,
+        "lbo_test_23": 31.81,
+        "n_lbo_test": 23,
+        "lbo_all_101": 27.93,
+        "n_lbo_all": 71
+      },
+      "form_13f": {
+        "n": 397,
+        "full": 56.81,
+        "le500": 34.77,
+        "le250": 30.4
+      }
+    }
+  },
+  "suite3_external_benchmarks": {
+    "OpenAI-3-S (512d)": {
+      "finmteb_v_measure": 76.55,
+      "finmteb_std": 0.06,
+      "ib_naics6_ndcg10": 41.86,
+      "ib_sic4_ndcg10": 35.04,
+      "sp500_all_sec1nn": 83.41,
+      "sp500_all_sub1nn": 52.63,
+      "sp500_test_sec1nn": 83.33,
+      "sp500_test_sub1nn": 48.15,
+      "sp500_test_sub_ndcg10": 51.29
+    },
+    "OpenAI-3-S (1024d)": {
+      "finmteb_v_measure": 69.09,
+      "finmteb_std": 8.23,
+      "ib_naics6_ndcg10": 43.09,
+      "ib_sic4_ndcg10": 36.34,
+      "sp500_all_sec1nn": 82.69,
+      "sp500_all_sub1nn": 52.63,
+      "sp500_test_sec1nn": 83.33,
+      "sp500_test_sub1nn": 48.15,
+      "sp500_test_sub_ndcg10": 50.92
+    },
+    "OpenAI-3-S (1536d)": {
+      "finmteb_v_measure": 71.6,
+      "finmteb_std": 6.07,
+      "ib_naics6_ndcg10": 43.48,
+      "ib_sic4_ndcg10": 36.48,
+      "sp500_all_sec1nn": 83.65,
+      "sp500_all_sub1nn": 51.84,
+      "sp500_test_sec1nn": 83.33,
+      "sp500_test_sub1nn": 48.15,
+      "sp500_test_sub_ndcg10": 50.28
+    },
+    "OpenAI-3-L (512d)": {
+      "finmteb_v_measure": 70.63,
+      "finmteb_std": 5.49,
+      "ib_naics6_ndcg10": 45.2,
+      "ib_sic4_ndcg10": 36.55,
+      "sp500_all_sec1nn": 85.1,
+      "sp500_all_sub1nn": 59.47,
+      "sp500_test_sec1nn": 81.67,
+      "sp500_test_sub1nn": 53.7,
+      "sp500_test_sub_ndcg10": 53.09
+    },
+    "OpenAI-3-L (1024d)": {
+      "finmteb_v_measure": 75.58,
+      "finmteb_std": 2.36,
+      "ib_naics6_ndcg10": 46.96,
+      "ib_sic4_ndcg10": 38.68,
+      "sp500_all_sec1nn": 86.54,
+      "sp500_all_sub1nn": 60.79,
+      "sp500_test_sec1nn": 85.0,
+      "sp500_test_sub1nn": 55.56,
+      "sp500_test_sub_ndcg10": 52.93
+    },
+    "OpenAI-3-L (3072d)": {
+      "finmteb_v_measure": 75.63,
+      "finmteb_std": 0.12,
+      "ib_naics6_ndcg10": 47.69,
+      "ib_sic4_ndcg10": 39.07,
+      "sp500_all_sec1nn": 87.74,
+      "sp500_all_sub1nn": 62.11,
+      "sp500_test_sec1nn": 88.33,
+      "sp500_test_sub1nn": 59.26,
+      "sp500_test_sub_ndcg10": 55.13
+    }
+  },
+  "suite4_private_equity": {
+    "OpenAI-3-S (512d)": {
+      "ipo_raw": {
+        "peer_all_ndcg10": 14.85,
+        "peer_pe_ndcg10": 16.02,
+        "peer_xsic_ndcg10": 9.92,
+        "ff5_corr": 14.73,
+        "ew_corr": 16.73,
+        "n_ret": 247,
+        "ev_sales_mdape": 60.8,
+        "n_ev": 82,
+        "ev_sales_r2_oos": -8.1
+      },
+      "ipo_masked": {
+        "peer_all_ndcg10": 15.24,
+        "peer_pe_ndcg10": 15.95,
+        "peer_xsic_ndcg10": 9.94,
+        "ff5_corr": 15.3,
+        "ew_corr": 17.17,
+        "n_ret": 249,
+        "ev_sales_mdape": NaN,
+        "n_ev": 0
+      },
+      "dach_raw": {
+        "sec_1nn": 71.2,
+        "sec_p5": 63.6,
+        "intra_ff5": 3.48,
+        "med_evs_iqr": 1.195
+      },
+      "dach_masked": {
+        "sec_1nn": 63.0,
+        "sec_p5": 65.8,
+        "intra_ff5": 4.52,
+        "med_evs_iqr": 1.14
+      }
+    },
+    "OpenAI-3-S (1024d)": {
+      "ipo_raw": {
+        "peer_all_ndcg10": 15.18,
+        "peer_pe_ndcg10": 16.32,
+        "peer_xsic_ndcg10": 9.33,
+        "ff5_corr": 14.27,
+        "ew_corr": 16.42,
+        "n_ret": 249,
+        "ev_sales_mdape": 60.4,
+        "n_ev": 82,
+        "ev_sales_r2_oos": 6.0
+      },
+      "ipo_masked": {
+        "peer_all_ndcg10": 15.15,
+        "peer_pe_ndcg10": 15.96,
+        "peer_xsic_ndcg10": 9.93,
+        "ff5_corr": 14.9,
+        "ew_corr": 16.95,
+        "n_ret": 250,
+        "ev_sales_mdape": NaN,
+        "n_ev": 0
+      },
+      "dach_raw": {
+        "sec_1nn": 67.1,
+        "sec_p5": 66.0,
+        "intra_ff5": 3.12,
+        "med_evs_iqr": 1.094
+      },
+      "dach_masked": {
+        "sec_1nn": 69.9,
+        "sec_p5": 66.6,
+        "intra_ff5": 5.2,
+        "med_evs_iqr": 1.148
+      }
+    },
+    "OpenAI-3-S (1536d)": {
+      "ipo_raw": {
+        "peer_all_ndcg10": 15.74,
+        "peer_pe_ndcg10": 16.74,
+        "peer_xsic_ndcg10": 9.84,
+        "ff5_corr": 13.64,
+        "ew_corr": 15.84,
+        "n_ret": 249,
+        "ev_sales_mdape": 56.2,
+        "n_ev": 82,
+        "ev_sales_r2_oos": 4.5
+      },
+      "ipo_masked": {
+        "peer_all_ndcg10": 16.01,
+        "peer_pe_ndcg10": 16.85,
+        "peer_xsic_ndcg10": 10.42,
+        "ff5_corr": 15.14,
+        "ew_corr": 17.42,
+        "n_ret": 249,
+        "ev_sales_mdape": NaN,
+        "n_ev": 0
+      },
+      "dach_raw": {
+        "sec_1nn": 68.5,
+        "sec_p5": 66.3,
+        "intra_ff5": 3.36,
+        "med_evs_iqr": 1.155
+      },
+      "dach_masked": {
+        "sec_1nn": 69.9,
+        "sec_p5": 66.3,
+        "intra_ff5": 5.39,
+        "med_evs_iqr": 1.151
+      }
+    },
+    "OpenAI-3-L (512d)": {
+      "ipo_raw": {
+        "peer_all_ndcg10": 14.06,
+        "peer_pe_ndcg10": 14.69,
+        "peer_xsic_ndcg10": 10.11,
+        "ff5_corr": 13.46,
+        "ew_corr": 15.49,
+        "n_ret": 250,
+        "ev_sales_mdape": 58.3,
+        "n_ev": 77,
+        "ev_sales_r2_oos": 8.4
+      },
+      "ipo_masked": {
+        "peer_all_ndcg10": 15.01,
+        "peer_pe_ndcg10": 15.95,
+        "peer_xsic_ndcg10": 10.46,
+        "ff5_corr": 14.12,
+        "ew_corr": 16.13,
+        "n_ret": 254,
+        "ev_sales_mdape": NaN,
+        "n_ev": 0
+      },
+      "dach_raw": {
+        "sec_1nn": 60.3,
+        "sec_p5": 64.1,
+        "intra_ff5": 6.41,
+        "med_evs_iqr": 1.148
+      },
+      "dach_masked": {
+        "sec_1nn": 68.5,
+        "sec_p5": 63.6,
+        "intra_ff5": 6.6,
+        "med_evs_iqr": 1.236
+      }
+    },
+    "OpenAI-3-L (1024d)": {
+      "ipo_raw": {
+        "peer_all_ndcg10": 15.55,
+        "peer_pe_ndcg10": 16.39,
+        "peer_xsic_ndcg10": 10.77,
+        "ff5_corr": 14.25,
+        "ew_corr": 16.56,
+        "n_ret": 252,
+        "ev_sales_mdape": 55.4,
+        "n_ev": 76,
+        "ev_sales_r2_oos": 10.4
+      },
+      "ipo_masked": {
+        "peer_all_ndcg10": 15.5,
+        "peer_pe_ndcg10": 16.4,
+        "peer_xsic_ndcg10": 10.5,
+        "ff5_corr": 14.73,
+        "ew_corr": 16.78,
+        "n_ret": 254,
+        "ev_sales_mdape": NaN,
+        "n_ev": 0
+      },
+      "dach_raw": {
+        "sec_1nn": 69.9,
+        "sec_p5": 66.0,
+        "intra_ff5": 6.29,
+        "med_evs_iqr": 1.207
+      },
+      "dach_masked": {
+        "sec_1nn": 74.0,
+        "sec_p5": 66.0,
+        "intra_ff5": 6.53,
+        "med_evs_iqr": 1.195
+      }
+    },
+    "OpenAI-3-L (3072d)": {
+      "ipo_raw": {
+        "peer_all_ndcg10": 15.82,
+        "peer_pe_ndcg10": 16.44,
+        "peer_xsic_ndcg10": 11.04,
+        "ff5_corr": 14.86,
+        "ew_corr": 17.42,
+        "n_ret": 252,
+        "ev_sales_mdape": 58.6,
+        "n_ev": 78,
+        "ev_sales_r2_oos": 8.4
+      },
+      "ipo_masked": {
+        "peer_all_ndcg10": 16.2,
+        "peer_pe_ndcg10": 16.91,
+        "peer_xsic_ndcg10": 10.89,
+        "ff5_corr": 14.93,
+        "ew_corr": 17.35,
+        "n_ret": 257,
+        "ev_sales_mdape": NaN,
+        "n_ev": 0
+      },
+      "dach_raw": {
+        "sec_1nn": 69.9,
+        "sec_p5": 65.2,
+        "intra_ff5": 6.17,
+        "med_evs_iqr": 1.15
+      },
+      "dach_masked": {
+        "sec_1nn": 72.6,
+        "sec_p5": 64.4,
+        "intra_ff5": 6.55,
+        "med_evs_iqr": 1.141
+      }
+    }
+  },
+  "paired_sigtests_vs_CompanySimN_1024d": {
+    "OpenAI-3-L (1024d)": {
+      "FF5_returns_N286": {
+        "n_firms": 286,
+        "a": 20.15,
+        "b": 16.69,
+        "delta": 3.46,
+        "ci95": [
+          2.63,
+          4.41
+        ],
+        "cross_zero": 0,
+        "n_boot": 10000,
+        "p_boot_plus1": 0.0002
+      },
+      "FM_FF5_incremental_vs_OpenAI": {
+        "n_months": 24,
+        "mean_n_firms_per_month": 275.9,
+        "R2_SIC4_Size": 4.32,
+        "R2_SIC4_Size_ETNIC3": 9.19,
+        "R2_SIC4_Size_A5": 10.09,
+        "R2_Full_All": 11.82,
+        "delta_R2_adding_A5_to_SIC4_Size_ETNIC3": {
+          "mean_pp": 2.63,
+          "nw_t": 6.05,
+          "p_val": 4e-06
+        },
+        "delta_R2_A5_minus_ETNIC3_given_SIC4_Size": {
+          "mean_pp": 0.9,
+          "nw_t": 1.42,
+          "p_val": 0.169392,
+          "months_a5_wins": 11
+        },
+        "horse_race_slopes_FM": {
+          "gamma_A5": {
+            "mean": 0.371,
+            "nw_t": 11.16,
+            "p_val": 0.0
+          },
+          "gamma_ETNIC3": {
+            "mean": 0.296,
+            "nw_t": 8.08,
+            "p_val": 0.0
+          },
+          "gamma_SIC4": {
+            "mean": 0.124,
+            "nw_t": 3.87,
+            "p_val": 0.000769
+          }
+        }
+      },
+      "EV_Sales_R2_OOS_N226": {
+        "n": 226,
+        "a": 53.51,
+        "b": 40.03,
+        "diff": 13.49,
+        "ci95": [
+          5.65,
+          21.96
+        ],
+        "p_boot_2s": 0.0008
+      },
+      "MA_fairness_N120": {
+        "n": 120,
+        "a": 28.03,
+        "b": 19.1,
+        "delta": 8.93,
+        "ci95": [
+          5.47,
+          12.71
+        ],
+        "t": 4.8,
+        "p": 4.567798870162958e-06
+      },
+      "Form13F_Full_N397": {
+        "n": 397,
+        "a": 56.81,
+        "b": 49.7,
+        "delta": 7.12,
+        "ci95": [
+          5.87,
+          8.43
+        ],
+        "t": 10.81,
+        "p": 4.866416248972719e-24
+      },
+      "Form13F_le250_N397": {
+        "n": 397,
+        "a": 30.4,
+        "b": 23.4,
+        "delta": 7.0,
+        "ci95": [
+          5.62,
+          8.41
+        ],
+        "t": 9.7,
+        "p": 4.384878924199362e-20
+      },
+      "PE_IPO_Peers_N114": {
+        "n": 114,
+        "a": 26.3,
+        "b": 15.55,
+        "delta": 10.75,
+        "ci95": [
+          7.47,
+          14.15
+        ],
+        "t": 6.25,
+        "p": 7.657510057645745e-09
+      },
+      "PE_DACH_P5_N73": {
+        "n": 73,
+        "a": 75.89,
+        "b": 66.03,
+        "delta": 9.86,
+        "ci95": [
+          3.84,
+          16.16
+        ],
+        "t": 3.16,
+        "p": 0.002328063089115254
+      },
+      "PE_DACH_IntraFF5_N77": {
+        "n": 75,
+        "a": 7.46,
+        "b": 6.4,
+        "delta": 1.07,
+        "ci95": [
+          -1.38,
+          3.46
+        ],
+        "t": 0.85,
+        "p": 0.39597932428980986
+      },
+      "PE_IPO_FF5_N258": {
+        "n": 258,
+        "a": 17.03,
+        "b": 14.25,
+        "delta": 2.77,
+        "ci95": [
+          0.76,
+          4.52
+        ],
+        "cross_zero": 70,
+        "p_plus1": 0.0142
+      }
+    },
+    "OpenAI-3-L (3072d)": {
+      "FF5_returns_N286": {
+        "n_firms": 286,
+        "a": 20.15,
+        "b": 16.72,
+        "delta": 3.44,
+        "ci95": [
+          2.58,
+          4.36
+        ],
+        "cross_zero": 0,
+        "n_boot": 10000,
+        "p_boot_plus1": 0.0002
+      },
+      "FM_FF5_incremental_vs_OpenAI": {
+        "n_months": 24,
+        "mean_n_firms_per_month": 275.9,
+        "R2_SIC4_Size": 4.32,
+        "R2_SIC4_Size_ETNIC3": 8.93,
+        "R2_SIC4_Size_A5": 10.09,
+        "R2_Full_All": 11.62,
+        "delta_R2_adding_A5_to_SIC4_Size_ETNIC3": {
+          "mean_pp": 2.69,
+          "nw_t": 5.86,
+          "p_val": 6e-06
+        },
+        "delta_R2_A5_minus_ETNIC3_given_SIC4_Size": {
+          "mean_pp": 1.16,
+          "nw_t": 1.86,
+          "p_val": 0.076065,
+          "months_a5_wins": 12
+        },
+        "horse_race_slopes_FM": {
+          "gamma_A5": {
+            "mean": 0.38,
+            "nw_t": 10.46,
+            "p_val": 0.0
+          },
+          "gamma_ETNIC3": {
+            "mean": 0.274,
+            "nw_t": 7.76,
+            "p_val": 0.0
+          },
+          "gamma_SIC4": {
+            "mean": 0.127,
+            "nw_t": 3.89,
+            "p_val": 0.000731
+          }
+        }
+      },
+      "EV_Sales_R2_OOS_N226": {
+        "n": 226,
+        "a": 53.51,
+        "b": 38.54,
+        "diff": 14.97,
+        "ci95": [
+          6.93,
+          23.71
+        ],
+        "p_boot_2s": 0.0004
+      },
+      "MA_fairness_N120": {
+        "n": 120,
+        "a": 28.03,
+        "b": 18.52,
+        "delta": 9.51,
+        "ci95": [
+          5.96,
+          13.34
+        ],
+        "t": 4.91,
+        "p": 2.919287398082787e-06
+      },
+      "Form13F_Full_N397": {
+        "n": 397,
+        "a": 56.81,
+        "b": 50.09,
+        "delta": 6.72,
+        "ci95": [
+          5.49,
+          8.01
+        ],
+        "t": 10.29,
+        "p": 3.556519230625568e-22
+      },
+      "Form13F_le250_N397": {
+        "n": 397,
+        "a": 30.4,
+        "b": 23.7,
+        "delta": 6.69,
+        "ci95": [
+          5.35,
+          8.08
+        ],
+        "t": 9.43,
+        "p": 3.536250286928417e-19
+      },
+      "PE_IPO_Peers_N114": {
+        "n": 114,
+        "a": 26.3,
+        "b": 15.82,
+        "delta": 10.47,
+        "ci95": [
+          7.2,
+          13.88
+        ],
+        "t": 6.08,
+        "p": 1.6351088571613733e-08
+      },
+      "PE_DACH_P5_N73": {
+        "n": 73,
+        "a": 75.89,
+        "b": 65.21,
+        "delta": 10.68,
+        "ci95": [
+          5.21,
+          16.71
+        ],
+        "t": 3.59,
+        "p": 0.000593227851138587
+      },
+      "PE_DACH_IntraFF5_N77": {
+        "n": 76,
+        "a": 7.76,
+        "b": 6.33,
+        "delta": 1.43,
+        "ci95": [
+          -1.09,
+          3.91
+        ],
+        "t": 1.12,
+        "p": 0.2649891930735498
+      },
+      "PE_IPO_FF5_N258": {
+        "n": 258,
+        "a": 17.03,
+        "b": 14.86,
+        "delta": 2.17,
+        "ci95": [
+          -0.17,
+          4.14
+        ],
+        "cross_zero": 328,
+        "p_plus1": 0.06579
+      }
+    }
+  }
+}

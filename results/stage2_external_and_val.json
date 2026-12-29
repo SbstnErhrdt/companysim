@@ -1,0 +1,304 @@
+{
+  "N_val_comp": 253,
+  "models": {
+    "Base-Q": {
+      "val_comp_ndcg10": 19.88,
+      "sp500_all": {
+        "n_sec": 416,
+        "n_sub": 380,
+        "sec_1nn": 87.98,
+        "sub_1nn": 58.95,
+        "sub_ndcg10": 59.6
+      },
+      "sp500_test": {
+        "n_sec": 60,
+        "n_sub": 54,
+        "sec_1nn": 91.67,
+        "sub_1nn": 62.96,
+        "sub_ndcg10": 58.65
+      },
+      "finmteb": {
+        "v_measure": 67.84,
+        "std": 6.13
+      },
+      "ib_naics_l6": 49.08,
+      "ib_sic_l4": 41.66
+    },
+    "Base-N": {
+      "val_comp_ndcg10": 20.14,
+      "sp500_all": {
+        "n_sec": 416,
+        "n_sub": 380,
+        "sec_1nn": 86.3,
+        "sub_1nn": 58.42,
+        "sub_ndcg10": 54.5
+      },
+      "sp500_test": {
+        "n_sec": 60,
+        "n_sub": 54,
+        "sec_1nn": 85.0,
+        "sub_1nn": 51.85,
+        "sub_ndcg10": 51.19
+      },
+      "finmteb": {
+        "v_measure": 61.77,
+        "std": 4.23
+      },
+      "ib_naics_l6": 36.07,
+      "ib_sic_l4": 29.98
+    },
+    "TaxOnly-Q@250": {
+      "val_comp_ndcg10": 21.46,
+      "sp500_all": {
+        "n_sec": 416,
+        "n_sub": 380,
+        "sec_1nn": 88.7,
+        "sub_1nn": 70.79,
+        "sub_ndcg10": 66.73
+      },
+      "sp500_test": {
+        "n_sec": 60,
+        "n_sub": 54,
+        "sec_1nn": 88.33,
+        "sub_1nn": 74.07,
+        "sub_ndcg10": 67.75
+      },
+      "finmteb": {
+        "v_measure": 77.79,
+        "std": 2.45
+      },
+      "ib_naics_l6": 53.7,
+      "ib_sic_l4": 45.35
+    },
+    "TaxOnly-Q@500": {
+      "val_comp_ndcg10": 19.36,
+      "sp500_all": {
+        "n_sec": 416,
+        "n_sub": 380,
+        "sec_1nn": 91.59,
+        "sub_1nn": 73.42,
+        "sub_ndcg10": 68.71
+      },
+      "sp500_test": {
+        "n_sec": 60,
+        "n_sub": 54,
+        "sec_1nn": 91.67,
+        "sub_1nn": 72.22,
+        "sub_ndcg10": 69.47
+      },
+      "finmteb": {
+        "v_measure": 80.77,
+        "std": 0.44
+      },
+      "ib_naics_l6": 54.28,
+      "ib_sic_l4": 45.94
+    },
+    "CompanySim-Q": {
+      "val_comp_ndcg10": 30.23,
+      "sp500_all": {
+        "n_sec": 416,
+        "n_sub": 380,
+        "sec_1nn": 92.07,
+        "sub_1nn": 71.32,
+        "sub_ndcg10": 68.78
+      },
+      "sp500_test": {
+        "n_sec": 60,
+        "n_sub": 54,
+        "sec_1nn": 93.33,
+        "sub_1nn": 72.22,
+        "sub_ndcg10": 69.68
+      },
+      "finmteb": {
+        "v_measure": 80.52,
+        "std": 0.71
+      },
+      "ib_naics_l6": 53.03,
+      "ib_sic_l4": 45.16
+    },
+    "CompanySim-N": {
+      "val_comp_ndcg10": 32.42,
+      "sp500_all": {
+        "n_sec": 416,
+        "n_sub": 380,
+        "sec_1nn": 92.79,
+        "sub_1nn": 71.05,
+        "sub_ndcg10": 69.37
+      },
+      "sp500_test": {
+        "n_sec": 60,
+        "n_sub": 54,
+        "sec_1nn": 91.67,
+        "sub_1nn": 68.52,
+        "sub_ndcg10": 71.42
+      },
+      "finmteb": {
+        "v_measure": 77.44,
+        "std": 0.66
+      },
+      "ib_naics_l6": 50.13,
+      "ib_sic_l4": 41.75
+    },
+    "TaxOnly-N@200": {
+      "val_comp_ndcg10": 21.74,
+      "sp500_all": {
+        "n_sec": 416,
+        "n_sub": 380,
+        "sec_1nn": 91.35,
+        "sub_1nn": 69.47,
+        "sub_ndcg10": 69.14
+      },
+      "sp500_test": {
+        "n_sec": 60,
+        "n_sub": 54,
+        "sec_1nn": 90.0,
+        "sub_1nn": 75.93,
+        "sub_ndcg10": 71.34
+      },
+      "finmteb": {
+        "v_measure": 78.41,
+        "std": 0.71
+      },
+      "ib_naics_l6": 53.37,
+      "ib_sic_l4": 45.04
+    },
+    "TaxOnly-N@600": {
+      "val_comp_ndcg10": 20.05,
+      "sp500_all": {
+        "n_sec": 416,
+        "n_sub": 380,
+        "sec_1nn": 92.07,
+        "sub_1nn": 73.42,
+        "sub_ndcg10": 71.6
+      },
+      "sp500_test": {
+        "n_sec": 60,
+        "n_sub": 54,
+        "sec_1nn": 93.33,
+        "sub_1nn": 79.63,
+        "sub_ndcg10": 73.88
+      },
+      "finmteb": {
+        "v_measure": 77.26,
+        "std": 0.76
+      },
+      "ib_naics_l6": 53.79,
+      "ib_sic_l4": 45.77
+    },
+    "NoTax-N@600": {
+      "val_comp_ndcg10": 35.25,
+      "sp500_all": {
+        "n_sec": 416,
+        "n_sub": 380,
+        "sec_1nn": 91.59,
+        "sub_1nn": 67.89,
+        "sub_ndcg10": 65.46
+      },
+      "sp500_test": {
+        "n_sec": 60,
+        "n_sub": 54,
+        "sec_1nn": 90.0,
+        "sub_1nn": 66.67,
+        "sub_ndcg10": 66.7
+      },
+      "finmteb": {
+        "v_measure": 69.57,
+        "std": 5.47
+      },
+      "ib_naics_l6": 43.76,
+      "ib_sic_l4": 35.46
+    },
+    "TaxOnly-Q-RandNeg@250": {
+      "val_comp_ndcg10": 21.16,
+      "sp500_all": {
+        "n_sec": 416,
+        "n_sub": 380,
+        "sec_1nn": 91.11,
+        "sub_1nn": 71.05,
+        "sub_ndcg10": 69.62
+      },
+      "sp500_test": {
+        "n_sec": 60,
+        "n_sub": 54,
+        "sec_1nn": 91.67,
+        "sub_1nn": 72.22,
+        "sub_ndcg10": 69.22
+      },
+      "finmteb": {
+        "v_measure": 80.73,
+        "std": 0.7
+      },
+      "ib_naics_l6": 54.06,
+      "ib_sic_l4": 45.89
+    },
+    "TaxOnly-Q-RandNeg@500": {
+      "val_comp_ndcg10": 20.4,
+      "sp500_all": {
+        "n_sec": 416,
+        "n_sub": 380,
+        "sec_1nn": 91.35,
+        "sub_1nn": 71.05,
+        "sub_ndcg10": 70.41
+      },
+      "sp500_test": {
+        "n_sec": 60,
+        "n_sub": 54,
+        "sec_1nn": 93.33,
+        "sub_1nn": 75.93,
+        "sub_ndcg10": 71.16
+      },
+      "finmteb": {
+        "v_measure": 77.28,
+        "std": 1.93
+      },
+      "ib_naics_l6": 54.29,
+      "ib_sic_l4": 46.19
+    },
+    "TaxOnly-Q-RandNeg@600": {
+      "val_comp_ndcg10": 20.32,
+      "sp500_all": {
+        "n_sec": 416,
+        "n_sub": 380,
+        "sec_1nn": 91.11,
+        "sub_1nn": 70.79,
+        "sub_ndcg10": 70.32
+      },
+      "sp500_test": {
+        "n_sec": 60,
+        "n_sub": 54,
+        "sec_1nn": 93.33,
+        "sub_1nn": 77.78,
+        "sub_ndcg10": 71.1
+      },
+      "finmteb": {
+        "v_measure": 78.32,
+        "std": 2.97
+      },
+      "ib_naics_l6": 54.32,
+      "ib_sic_l4": 46.17
+    },
+    "CompanySim-N-Pre2021": {
+      "val_comp_ndcg10": 31.57,
+      "sp500_all": {
+        "n_sec": 416,
+        "n_sub": 380,
+        "sec_1nn": 92.79,
+        "sub_1nn": 71.32,
+        "sub_ndcg10": 69.62
+      },
+      "sp500_test": {
+        "n_sec": 60,
+        "n_sub": 54,
+        "sec_1nn": 91.67,
+        "sub_1nn": 72.22,
+        "sub_ndcg10": 71.8
+      },
+      "finmteb": {
+        "v_measure": 77.57,
+        "std": 0.06
+      },
+      "ib_naics_l6": 50.42,
+      "ib_sic_l4": 42.24
+    }
+  }
+}

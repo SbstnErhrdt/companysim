@@ -1,0 +1,1014 @@
+{
+  "overlap_audits": {
+    "de_hr": {
+      "n_p6_train_groups": 15202,
+      "n_p6_unique_hashes": 15191,
+      "n_hr_test_total": 4656,
+      "n_hr_test_exact_hash_in_p6_train": 6,
+      "pct_hr_test_exact_hash_in_p6_train": 0.13,
+      "n_hr_test_nace4_valid": 4584
+    },
+    "finmteb": {
+      "n_unique_texts": 4562,
+      "exact_hash_overlap_wd_train": 58,
+      "prefix80_overlap_wd_train": 146,
+      "lead_entity_name_overlap_train": 80,
+      "any_overlap_total": 198,
+      "pct_any_overlap": 4.34,
+      "v_measure_strictly_nonoverlapping": {
+        "A0 Qwen3 (1024d)": {
+          "V_measure_nonoverlap": 76.11,
+          "std": 2.15,
+          "mean_n_clean": 3623.0
+        },
+        "A0 Nemo3 (1024d)": {
+          "V_measure_nonoverlap": 63.8,
+          "std": 5.76,
+          "mean_n_clean": 3623.0
+        },
+        "A0 Nemo3 (4096d)": {
+          "V_measure_nonoverlap": 66.94,
+          "std": 0.64,
+          "mean_n_clean": 3623.0
+        },
+        "A1 TaxOnly (1024d)": {
+          "V_measure_nonoverlap": 78.16,
+          "std": 2.83,
+          "mean_n_clean": 3623.0
+        },
+        "A3 CompanySim-Qwen3 (1024d)": {
+          "V_measure_nonoverlap": 77.42,
+          "std": 0.31,
+          "mean_n_clean": 3623.0
+        },
+        "A5 CompanySim-Nemo3 (1024d)": {
+          "V_measure_nonoverlap": 76.24,
+          "std": 2.92,
+          "mean_n_clean": 3623.0
+        },
+        "A5 CompanySim-Nemo3 (4096d)": {
+          "V_measure_nonoverlap": 72.09,
+          "std": 5.14,
+          "mean_n_clean": 3623.0
+        }
+      }
+    },
+    "industrybench": {
+      "n_ib_unique_queries": 12413,
+      "exact_hash_in_exio_train": 0,
+      "prefix60_in_exio_train": 0,
+      "exact_hash_in_sec_train": 0,
+      "pct_any_exact": 0.0
+    },
+    "umap_indices": {
+      "dax40_in_p3_train_by_qid": 29,
+      "dax40_in_p3_valtest_by_qid": 10,
+      "sp100_in_sec2020_train": 48,
+      "sp100_in_sec2020_valtest": 14,
+      "sp100_not_in_sec2020": 38,
+      "sp100_ward_k_sweep": {
+        "A0_Nemo3_4096d": {
+          "k=11": {
+            "sil_cos": 0.098,
+            "nmi_gics": 0.699,
+            "ari_gics": 0.452
+          },
+          "k=12": {
+            "sil_cos": 0.102,
+            "nmi_gics": 0.725,
+            "ari_gics": 0.476
+          },
+          "k=13": {
+            "sil_cos": 0.105,
+            "nmi_gics": 0.721,
+            "ari_gics": 0.458
+          },
+          "k=14": {
+            "sil_cos": 0.108,
+            "nmi_gics": 0.723,
+            "ari_gics": 0.48
+          },
+          "k=15": {
+            "sil_cos": 0.101,
+            "nmi_gics": 0.712,
+            "ari_gics": 0.433
+          }
+        },
+        "A5_Nemo3_4096d": {
+          "k=11": {
+            "sil_cos": 0.313,
+            "nmi_gics": 0.764,
+            "ari_gics": 0.591
+          },
+          "k=12": {
+            "sil_cos": 0.324,
+            "nmi_gics": 0.763,
+            "ari_gics": 0.587
+          },
+          "k=13": {
+            "sil_cos": 0.341,
+            "nmi_gics": 0.775,
+            "ari_gics": 0.593
+          },
+          "k=14": {
+            "sil_cos": 0.331,
+            "nmi_gics": 0.762,
+            "ari_gics": 0.548
+          },
+          "k=15": {
+            "sil_cos": 0.341,
+            "nmi_gics": 0.776,
+            "ari_gics": 0.559
+          }
+        }
+      }
+    }
+  },
+  "ma_and_coldstart_forensics": {
+    "counts": {
+      "def14a_all_test_src": 358,
+      "def14a_in_10k_test_src": 356,
+      "ma_edges_in_10k": 5413,
+      "ma_edges_also_in_def14a": 1412,
+      "ma_pct_overlap_def14a": 26.09,
+      "fo_test_all": 120,
+      "fo_test_post2020": 111,
+      "fo_test_pre2021": 9,
+      "fo_hp_post2020": 626,
+      "fo_test_novel_non_def14a": 112
+    },
+    "models": {
+      "Size-Matched": {
+        "DEF14A_cold_test2test": {
+          "n": 288,
+          "NDCG@10": 2.16
+        },
+        "MA_test_all": {
+          "n": 120,
+          "NDCG@10": 0.0
+        },
+        "MA_test_post2020": {
+          "n": 111,
+          "NDCG@10": 0.0
+        },
+        "MA_hp_post2020": {
+          "n": 626,
+          "NDCG@10": 0.01
+        },
+        "MA_test_novel_non14A": {
+          "n": 112,
+          "NDCG@10": 0.0
+        },
+        "MA_hp_novel_non14A": {
+          "n": 617,
+          "NDCG@10": 0.0
+        },
+        "MA_cold_test2test": {
+          "n": 71,
+          "NDCG@10": 0.0
+        }
+      },
+      "SIC-4 + Size": {
+        "DEF14A_cold_test2test": {
+          "n": 288,
+          "NDCG@10": 18.42
+        },
+        "MA_test_all": {
+          "n": 120,
+          "NDCG@10": 6.91
+        },
+        "MA_test_post2020": {
+          "n": 111,
+          "NDCG@10": 7.09
+        },
+        "MA_hp_post2020": {
+          "n": 626,
+          "NDCG@10": 9.12
+        },
+        "MA_test_novel_non14A": {
+          "n": 112,
+          "NDCG@10": 5.8
+        },
+        "MA_hp_novel_non14A": {
+          "n": 617,
+          "NDCG@10": 6.29
+        },
+        "MA_cold_test2test": {
+          "n": 71,
+          "NDCG@10": 8.35
+        }
+      },
+      "HP TNIC-3": {
+        "DEF14A_cold_test2test": {
+          "n": 288,
+          "NDCG@10": 23.37
+        },
+        "MA_test_all": {
+          "n": 120,
+          "NDCG@10": 17.81
+        },
+        "MA_test_post2020": {
+          "n": 111,
+          "NDCG@10": 18.89
+        },
+        "MA_hp_post2020": {
+          "n": 626,
+          "NDCG@10": 25.17
+        },
+        "MA_test_novel_non14A": {
+          "n": 112,
+          "NDCG@10": 10.86
+        },
+        "MA_hp_novel_non14A": {
+          "n": 617,
+          "NDCG@10": 17.4
+        },
+        "MA_cold_test2test": {
+          "n": 71,
+          "NDCG@10": 20.7
+        }
+      },
+      "HP ETNIC-3": {
+        "DEF14A_cold_test2test": {
+          "n": 288,
+          "NDCG@10": 32.27
+        },
+        "MA_test_all": {
+          "n": 120,
+          "NDCG@10": 21.23
+        },
+        "MA_test_post2020": {
+          "n": 111,
+          "NDCG@10": 22.23
+        },
+        "MA_hp_post2020": {
+          "n": 626,
+          "NDCG@10": 26.66
+        },
+        "MA_test_novel_non14A": {
+          "n": 112,
+          "NDCG@10": 14.29
+        },
+        "MA_hp_novel_non14A": {
+          "n": 617,
+          "NDCG@10": 18.61
+        },
+        "MA_cold_test2test": {
+          "n": 71,
+          "NDCG@10": 26.0
+        }
+      },
+      "A0 Qwen3 (1024d)": {
+        "DEF14A_cold_test2test": {
+          "n": 288,
+          "NDCG@10": 32.28
+        },
+        "MA_test_all": {
+          "n": 120,
+          "NDCG@10": 23.42
+        },
+        "MA_test_post2020": {
+          "n": 111,
+          "NDCG@10": 23.94
+        },
+        "MA_hp_post2020": {
+          "n": 626,
+          "NDCG@10": 27.25
+        },
+        "MA_test_novel_non14A": {
+          "n": 112,
+          "NDCG@10": 17.53
+        },
+        "MA_hp_novel_non14A": {
+          "n": 617,
+          "NDCG@10": 20.14
+        },
+        "MA_cold_test2test": {
+          "n": 71,
+          "NDCG@10": 29.24
+        }
+      },
+      "A0 Qwen3 (4096d)": {
+        "DEF14A_cold_test2test": {
+          "n": 288,
+          "NDCG@10": 35.6
+        },
+        "MA_test_all": {
+          "n": 120,
+          "NDCG@10": 25.52
+        },
+        "MA_test_post2020": {
+          "n": 111,
+          "NDCG@10": 26.01
+        },
+        "MA_hp_post2020": {
+          "n": 626,
+          "NDCG@10": 28.47
+        },
+        "MA_test_novel_non14A": {
+          "n": 112,
+          "NDCG@10": 18.69
+        },
+        "MA_hp_novel_non14A": {
+          "n": 617,
+          "NDCG@10": 20.83
+        },
+        "MA_cold_test2test": {
+          "n": 71,
+          "NDCG@10": 30.54
+        }
+      },
+      "A0 Nemo3 (1024d)": {
+        "DEF14A_cold_test2test": {
+          "n": 288,
+          "NDCG@10": 30.29
+        },
+        "MA_test_all": {
+          "n": 120,
+          "NDCG@10": 20.16
+        },
+        "MA_test_post2020": {
+          "n": 111,
+          "NDCG@10": 21.13
+        },
+        "MA_hp_post2020": {
+          "n": 626,
+          "NDCG@10": 23.62
+        },
+        "MA_test_novel_non14A": {
+          "n": 112,
+          "NDCG@10": 13.03
+        },
+        "MA_hp_novel_non14A": {
+          "n": 617,
+          "NDCG@10": 16.95
+        },
+        "MA_cold_test2test": {
+          "n": 71,
+          "NDCG@10": 24.95
+        }
+      },
+      "A0 Nemo3 (4096d)": {
+        "DEF14A_cold_test2test": {
+          "n": 288,
+          "NDCG@10": 32.75
+        },
+        "MA_test_all": {
+          "n": 120,
+          "NDCG@10": 22.75
+        },
+        "MA_test_post2020": {
+          "n": 111,
+          "NDCG@10": 24.03
+        },
+        "MA_hp_post2020": {
+          "n": 626,
+          "NDCG@10": 26.08
+        },
+        "MA_test_novel_non14A": {
+          "n": 112,
+          "NDCG@10": 14.79
+        },
+        "MA_hp_novel_non14A": {
+          "n": 617,
+          "NDCG@10": 18.77
+        },
+        "MA_cold_test2test": {
+          "n": 71,
+          "NDCG@10": 26.67
+        }
+      },
+      "A1 TaxOnly (1024d)": {
+        "DEF14A_cold_test2test": {
+          "n": 288,
+          "NDCG@10": 30.13
+        },
+        "MA_test_all": {
+          "n": 120,
+          "NDCG@10": 22.49
+        },
+        "MA_test_post2020": {
+          "n": 111,
+          "NDCG@10": 23.31
+        },
+        "MA_hp_post2020": {
+          "n": 626,
+          "NDCG@10": 24.99
+        },
+        "MA_test_novel_non14A": {
+          "n": 112,
+          "NDCG@10": 16.21
+        },
+        "MA_hp_novel_non14A": {
+          "n": 617,
+          "NDCG@10": 17.88
+        },
+        "MA_cold_test2test": {
+          "n": 71,
+          "NDCG@10": 29.77
+        }
+      },
+      "A3 CompanySim-Qwen3 (1024d)": {
+        "DEF14A_cold_test2test": {
+          "n": 288,
+          "NDCG@10": 46.96
+        },
+        "MA_test_all": {
+          "n": 120,
+          "NDCG@10": 30.17
+        },
+        "MA_test_post2020": {
+          "n": 111,
+          "NDCG@10": 30.11
+        },
+        "MA_hp_post2020": {
+          "n": 626,
+          "NDCG@10": 34.68
+        },
+        "MA_test_novel_non14A": {
+          "n": 112,
+          "NDCG@10": 18.74
+        },
+        "MA_hp_novel_non14A": {
+          "n": 617,
+          "NDCG@10": 24.16
+        },
+        "MA_cold_test2test": {
+          "n": 71,
+          "NDCG@10": 36.05
+        }
+      },
+      "A3 CompanySim-Qwen3 (4096d)": {
+        "DEF14A_cold_test2test": {
+          "n": 288,
+          "NDCG@10": 48.43
+        },
+        "MA_test_all": {
+          "n": 120,
+          "NDCG@10": 30.61
+        },
+        "MA_test_post2020": {
+          "n": 111,
+          "NDCG@10": 30.67
+        },
+        "MA_hp_post2020": {
+          "n": 626,
+          "NDCG@10": 35.04
+        },
+        "MA_test_novel_non14A": {
+          "n": 112,
+          "NDCG@10": 20.41
+        },
+        "MA_hp_novel_non14A": {
+          "n": 617,
+          "NDCG@10": 24.68
+        },
+        "MA_cold_test2test": {
+          "n": 71,
+          "NDCG@10": 38.11
+        }
+      },
+      "A5 CompanySim-Nemo3 (1024d)": {
+        "DEF14A_cold_test2test": {
+          "n": 288,
+          "NDCG@10": 49.69
+        },
+        "MA_test_all": {
+          "n": 120,
+          "NDCG@10": 27.83
+        },
+        "MA_test_post2020": {
+          "n": 111,
+          "NDCG@10": 28.72
+        },
+        "MA_hp_post2020": {
+          "n": 626,
+          "NDCG@10": 34.78
+        },
+        "MA_test_novel_non14A": {
+          "n": 112,
+          "NDCG@10": 18.68
+        },
+        "MA_hp_novel_non14A": {
+          "n": 617,
+          "NDCG@10": 23.29
+        },
+        "MA_cold_test2test": {
+          "n": 71,
+          "NDCG@10": 34.84
+        }
+      },
+      "A5 CompanySim-Nemo3 (4096d)": {
+        "DEF14A_cold_test2test": {
+          "n": 288,
+          "NDCG@10": 50.45
+        },
+        "MA_test_all": {
+          "n": 120,
+          "NDCG@10": 28.09
+        },
+        "MA_test_post2020": {
+          "n": 111,
+          "NDCG@10": 28.85
+        },
+        "MA_hp_post2020": {
+          "n": 626,
+          "NDCG@10": 35.41
+        },
+        "MA_test_novel_non14A": {
+          "n": 112,
+          "NDCG@10": 18.5
+        },
+        "MA_hp_novel_non14A": {
+          "n": 617,
+          "NDCG@10": 23.75
+        },
+        "MA_cold_test2test": {
+          "n": 71,
+          "NDCG@10": 37.29
+        }
+      }
+    }
+  },
+  "ma_failure_cases_sample": [
+    {
+      "cik": "0001836190",
+      "name": "Queen's Gambit Growth Capital",
+      "sic4": "6770",
+      "filing_date": "2022-03-15",
+      "advisor": "Guggenheim Securities",
+      "n_gold": 6,
+      "gold_names": [
+        "Airbnb, Inc.",
+        "Uber Technologies, Inc",
+        "DUCK CREEK TECHNOLOGIES, INC.",
+        "VEEVA SYSTEMS INC",
+        "DoorDash, Inc.",
+        "Lyft, Inc."
+      ],
+      "a5_top5": [
+        "Decarbonization Plus Acquisition Corp II (6770)",
+        "Spartan Acquisition Corp. III (6770)",
+        "Sunlight Financial Holdings Inc. (6199)",
+        "Switchback II Corp (6770)",
+        "Matterport, Inc./DE (7372)"
+      ],
+      "etnic_ndcg": 0.0
+    },
+    {
+      "cik": "0001828326",
+      "name": "Frazier Lifesciences Acquisition Corp",
+      "sic4": "6770",
+      "filing_date": "2022-10-18",
+      "advisor": "Lincoln",
+      "n_gold": 7,
+      "gold_names": [
+        "MADRIGAL PHARMACEUTICALS, INC.",
+        "Esperion Therapeutics, Inc.",
+        "REATA PHARMACEUTICALS INC",
+        "LEXICON PHARMACEUTICALS, INC.",
+        "NGM BIOPHARMACEUTICALS INC",
+        "Tricida, Inc.",
+        "Akero Therapeutics, Inc."
+      ],
+      "a5_top5": [
+        "Tango Therapeutics, Inc. (2834)",
+        "BCLS Acquisition Corp. (6770)",
+        "TURMERIC ACQUISITION CORP. (6770)",
+        "5:01 Acquisition Corp. (6770)",
+        "Population Health Investment Co., Inc. (6770)"
+      ],
+      "etnic_ndcg": 0.0
+    },
+    {
+      "cik": "0000891293",
+      "name": "CTI BIOPHARMA CORP",
+      "sic4": "2834",
+      "filing_date": "2023-05-25",
+      "advisor": "Centerview",
+      "n_gold": 5,
+      "gold_names": [
+        "SpringWorks Therapeutics, Inc.",
+        "AGIOS PHARMACEUTICALS, INC.",
+        "Deciphera Pharmaceuticals, Inc.",
+        "GERON CORP",
+        "IOVANCE BIOTHERAPEUTICS, INC."
+      ],
+      "a5_top5": [
+        "Sierra Oncology, Inc. (2834)",
+        "CONSTELLATION PHARMACEUTICALS INC (2834)",
+        "RIGEL PHARMACEUTICALS INC (2834)",
+        "Kinnate Biopharma Inc. (2834)",
+        "Lite Strategy, Inc. (6199)"
+      ],
+      "etnic_ndcg": 0.0
+    },
+    {
+      "cik": "0001095315",
+      "name": "PFSWEB INC",
+      "sic4": "7389",
+      "filing_date": "2023-09-21",
+      "advisor": "Raymond James",
+      "n_gold": 10,
+      "gold_names": [
+        "LANDSTAR SYSTEM INC",
+        "RYDER SYSTEM INC",
+        "EXPEDITORS INTERNATIONAL OF WASHINGTON INC",
+        "UNIVERSAL LOGISTICS HOLDINGS, INC.",
+        "Hub Group, Inc.",
+        "UNITED PARCEL SERVICE INC",
+        "FEDEX CORP",
+        "HARTE HANKS INC",
+        "C. H. ROBINSON WORLDWIDE, INC.",
+        "RADIANT LOGISTICS, INC"
+      ],
+      "a5_top5": [
+        "Advantage Solutions Inc. (7389)",
+        "SPAR Group, Inc. (7389)",
+        "Steel Connect LLC (7389)",
+        "Startek, Inc. (7363)",
+        "Concentrix Corp (7389)"
+      ],
+      "etnic_ndcg": 0.0
+    },
+    {
+      "cik": "0001528930",
+      "name": "Franchise Group, Inc.",
+      "sic4": "6794",
+      "filing_date": "2023-07-14",
+      "advisor": "Jefferies",
+      "n_gold": 14,
+      "gold_names": [
+        "Shake Shack Inc.",
+        "Natural Grocers by Vitamin Cottage, Inc.",
+        "Bath & Body Works, Inc.",
+        "Container Store Group, Inc.",
+        "ETHAN ALLEN INTERIORS INC",
+        "El Pollo Loco Holdings, Inc.",
+        "UPBOUND GROUP, INC.",
+        "HAVERTY FURNITURE COMPANIES INC",
+        "Walgreens Boots Alliance, Inc.",
+        "Aaron's Company, Inc.",
+        "BEST BUY CO INC",
+        "Ulta Beauty, Inc.",
+        "WILLIAMS SONOMA INC",
+        "Sally Beauty Holdings, Inc."
+      ],
+      "a5_top5": [
+        "Driven Brands Holdings Inc. (7500)",
+        "REGIS CORP (7200)",
+        "Planet Fitness, Inc. (7997)",
+        "Fat Brands, Inc (5812)",
+        "BAB, INC. (5812)"
+      ],
+      "etnic_ndcg": 13.57
+    },
+    {
+      "cik": "0000868271",
+      "name": "SEVERN BANCORP INC",
+      "sic4": "6021",
+      "filing_date": "2021-09-16",
+      "advisor": "Piper Sandler",
+      "n_gold": 10,
+      "gold_names": [
+        "NATIONAL BANKSHARES INC",
+        "BLUE RIDGE BANKSHARES, INC.",
+        "Capital Bancorp Inc",
+        "PARTNERS BANCORP",
+        "OLD POINT FINANCIAL CORP",
+        "MainStreet Bancshares, Inc.",
+        "FVCBankcorp, Inc.",
+        "Community Bankers Trust Corp",
+        "C & F FINANCIAL CORP",
+        "Howard Bancorp Inc"
+      ],
+      "a5_top5": [
+        "GLEN BURNIE BANCORP (6022)",
+        "COMMUNITY FINANCIAL CORP /MD/ (6022)",
+        "CBM BANCORP, INC. (6035)",
+        "Mid-Southern Bancorp, Inc. (6035)",
+        "Cincinnati Bancorp, Inc. (6035)"
+      ],
+      "etnic_ndcg": 0.0
+    },
+    {
+      "cik": "0001819394",
+      "name": "Matterport, Inc./DE",
+      "sic4": "7372",
+      "filing_date": "2024-06-10",
+      "advisor": "Qatalyst Partners",
+      "n_gold": 5,
+      "gold_names": [
+        "COGNEX CORP",
+        "TRIMBLE INC.",
+        "APPFOLIO INC",
+        "ADOBE INC.",
+        "Spire Global, Inc."
+      ],
+      "a5_top5": [
+        "Ardagh MP USA Inc. (6770)",
+        "Decarbonization Plus Acquisition Corp II (6770)",
+        "ChargePoint Holdings, Inc. (3690)",
+        "Spartan Acquisition Corp. III (6770)",
+        "Sunlight Financial Holdings Inc. (6199)"
+      ],
+      "etnic_ndcg": 0.0
+    },
+    {
+      "cik": "0001826333",
+      "name": "Poema Global Holdings Corp.",
+      "sic4": "6770",
+      "filing_date": "2022-03-18",
+      "advisor": "None",
+      "n_gold": 6,
+      "gold_names": [
+        "EVgo Inc.",
+        "ROKU, INC",
+        "Volta Inc.",
+        "ChargePoint Holdings, Inc.",
+        "STEM, INC.",
+        "PELOTON INTERACTIVE, INC."
+      ],
+      "a5_top5": [
+        "Epiphany Technology Acquisition Corp. (6770)",
+        "Burgundy Technology Acquisition Corp (6770)",
+        "E.Merge Technology Acquisition Corp. (6770)",
+        "NORTHERN REVIVAL ACQUISITION Corp (6770)",
+        "Golden Falcon Acquisition Corp. (6770)"
+      ],
+      "etnic_ndcg": 0.0
+    }
+  ],
+  "paired_152_deen": {
+    "n_firms": 120,
+    "EN10K_on_152::A0 Qwen3 (1024d)": 25.24,
+    "EN10K_on_152::A0 Nemo3 (1024d)": 23.89,
+    "EN10K_on_152::A0 Nemo3 (4096d)": 24.57,
+    "EN10K_on_152::A1 TaxOnly (1024d)": 21.71,
+    "EN10K_on_152::A3 CompanySim-Qwen3 (1024d)": 38.3,
+    "EN10K_on_152::A5 CompanySim-Nemo3 (512d)": 43.76,
+    "EN10K_on_152::A5 CompanySim-Nemo3 (1024d)": 43.27,
+    "EN10K_on_152::A5 CompanySim-Nemo3 (4096d)": 43.29,
+    "A0_Nemo3": {
+      "d512": {
+        "n": 119,
+        "DE_wiki": 15.06,
+        "DE_wiki_name_masked": 14.31,
+        "EN_wiki": 18.19,
+        "EN_wiki_name_masked": 15.23,
+        "EN_10K_same152": 22.68,
+        "paired_DE_minus_ENwiki": {
+          "n": 119,
+          "a": 15.06,
+          "b": 18.19,
+          "diff": -3.14,
+          "ci95": [
+            -6.02,
+            -0.36
+          ],
+          "p_boot_2s": 0.0276
+        },
+        "paired_DE_minus_EN10K": {
+          "n": 119,
+          "a": 15.06,
+          "b": 22.68,
+          "diff": -7.62,
+          "ci95": [
+            -10.68,
+            -4.65
+          ],
+          "p_boot_2s": 0.0
+        },
+        "paired_DEmasked_minus_ENmasked": {
+          "n": 119,
+          "a": 14.31,
+          "b": 15.23,
+          "diff": -0.92,
+          "ci95": [
+            -3.93,
+            2.04
+          ],
+          "p_boot_2s": 0.5372
+        }
+      },
+      "d1024": {
+        "n": 119,
+        "DE_wiki": 16.8,
+        "DE_wiki_name_masked": 16.06,
+        "EN_wiki": 20.0,
+        "EN_wiki_name_masked": 17.01,
+        "EN_10K_same152": 23.86,
+        "paired_DE_minus_ENwiki": {
+          "n": 119,
+          "a": 16.8,
+          "b": 20.0,
+          "diff": -3.2,
+          "ci95": [
+            -5.67,
+            -0.64
+          ],
+          "p_boot_2s": 0.0108
+        },
+        "paired_DE_minus_EN10K": {
+          "n": 119,
+          "a": 16.8,
+          "b": 23.86,
+          "diff": -7.06,
+          "ci95": [
+            -10.07,
+            -4.14
+          ],
+          "p_boot_2s": 0.0
+        },
+        "paired_DEmasked_minus_ENmasked": {
+          "n": 119,
+          "a": 16.06,
+          "b": 17.01,
+          "diff": -0.95,
+          "ci95": [
+            -3.9,
+            1.94
+          ],
+          "p_boot_2s": 0.5236
+        }
+      },
+      "d4096": {
+        "n": 119,
+        "DE_wiki": 19.97,
+        "DE_wiki_name_masked": 18.98,
+        "EN_wiki": 20.7,
+        "EN_wiki_name_masked": 20.55,
+        "EN_10K_same152": 24.57,
+        "paired_DE_minus_ENwiki": {
+          "n": 119,
+          "a": 19.97,
+          "b": 20.7,
+          "diff": -0.72,
+          "ci95": [
+            -2.85,
+            1.44
+          ],
+          "p_boot_2s": 0.502
+        },
+        "paired_DE_minus_EN10K": {
+          "n": 119,
+          "a": 19.97,
+          "b": 24.57,
+          "diff": -4.59,
+          "ci95": [
+            -7.38,
+            -1.75
+          ],
+          "p_boot_2s": 0.0012
+        },
+        "paired_DEmasked_minus_ENmasked": {
+          "n": 119,
+          "a": 18.98,
+          "b": 20.55,
+          "diff": -1.57,
+          "ci95": [
+            -4.05,
+            0.85
+          ],
+          "p_boot_2s": 0.2132
+        }
+      }
+    },
+    "A5_Nemo3": {
+      "d512": {
+        "n": 119,
+        "DE_wiki": 34.05,
+        "DE_wiki_name_masked": 28.03,
+        "EN_wiki": 27.79,
+        "EN_wiki_name_masked": 24.34,
+        "EN_10K_same152": 43.76,
+        "paired_DE_minus_ENwiki": {
+          "n": 119,
+          "a": 34.05,
+          "b": 27.79,
+          "diff": 6.27,
+          "ci95": [
+            3.84,
+            8.88
+          ],
+          "p_boot_2s": 0.0
+        },
+        "paired_DE_minus_EN10K": {
+          "n": 119,
+          "a": 34.05,
+          "b": 43.76,
+          "diff": -9.7,
+          "ci95": [
+            -12.42,
+            -6.98
+          ],
+          "p_boot_2s": 0.0
+        },
+        "paired_DEmasked_minus_ENmasked": {
+          "n": 119,
+          "a": 28.03,
+          "b": 24.34,
+          "diff": 3.69,
+          "ci95": [
+            0.33,
+            7.28
+          ],
+          "p_boot_2s": 0.0312
+        }
+      },
+      "d1024": {
+        "n": 119,
+        "DE_wiki": 35.3,
+        "DE_wiki_name_masked": 29.35,
+        "EN_wiki": 32.59,
+        "EN_wiki_name_masked": 27.35,
+        "EN_10K_same152": 43.27,
+        "paired_DE_minus_ENwiki": {
+          "n": 119,
+          "a": 35.3,
+          "b": 32.59,
+          "diff": 2.71,
+          "ci95": [
+            0.48,
+            4.92
+          ],
+          "p_boot_2s": 0.0164
+        },
+        "paired_DE_minus_EN10K": {
+          "n": 119,
+          "a": 35.3,
+          "b": 43.27,
+          "diff": -7.97,
+          "ci95": [
+            -10.51,
+            -5.53
+          ],
+          "p_boot_2s": 0.0
+        },
+        "paired_DEmasked_minus_ENmasked": {
+          "n": 119,
+          "a": 29.35,
+          "b": 27.35,
+          "diff": 2.0,
+          "ci95": [
+            -1.27,
+            5.37
+          ],
+          "p_boot_2s": 0.2264
+        }
+      },
+      "d4096": {
+        "n": 119,
+        "DE_wiki": 36.03,
+        "DE_wiki_name_masked": 31.13,
+        "EN_wiki": 34.48,
+        "EN_wiki_name_masked": 29.83,
+        "EN_10K_same152": 43.29,
+        "paired_DE_minus_ENwiki": {
+          "n": 119,
+          "a": 36.03,
+          "b": 34.48,
+          "diff": 1.54,
+          "ci95": [
+            -0.32,
+            3.46
+          ],
+          "p_boot_2s": 0.1044
+        },
+        "paired_DE_minus_EN10K": {
+          "n": 119,
+          "a": 36.03,
+          "b": 43.29,
+          "diff": -7.26,
+          "ci95": [
+            -9.52,
+            -4.99
+          ],
+          "p_boot_2s": 0.0
+        },
+        "paired_DEmasked_minus_ENmasked": {
+          "n": 119,
+          "a": 31.13,
+          "b": 29.83,
+          "diff": 1.3,
+          "ci95": [
+            -1.65,
+            4.35
+          ],
+          "p_boot_2s": 0.414
+        }
+      }
+    },
+    "A5_vs_A0_DE_wiki_name_masked_1024d": {
+      "n": 119,
+      "a": 29.35,
+      "b": 16.06,
+      "diff": 13.29,
+      "ci95": [
+        10.03,
+        16.63
+      ],
+      "p_boot_2s": 0.0
+    }
+  }
+}

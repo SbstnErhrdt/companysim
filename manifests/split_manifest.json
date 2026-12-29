@@ -1,0 +1,61 @@
+{
+  "split_seed": "companysim_v1_20261211",
+  "split_ratios": {
+    "train": 0.75,
+    "val": 0.1,
+    "test": 0.15
+  },
+  "total_train_query_groups": 82137,
+  "train_by_pillar": {
+    "exionaics_naics6": 21192,
+    "def14a_board_peer": 16097,
+    "de_hr_nace4": 15202,
+    "crosslingual_de_en": 12624,
+    "multiview_10k_gemma": 8634,
+    "sec_sic4": 8388
+  },
+  "eval_corpora": {
+    "sec_10k_total": 5724,
+    "sec_10k_splits": {
+      "train": 4317,
+      "test": 832,
+      "val": 575
+    },
+    "def14a_val_queries": 254,
+    "def14a_test_queries": 358,
+    "wikidata_de_en_total": 8028,
+    "wikidata_de_en_splits": {
+      "train": 5984,
+      "test": 1233,
+      "val": 811
+    },
+    "exionaics_total": 14140,
+    "exionaics_splits": {
+      "train": 10616,
+      "test": 2089,
+      "val": 1435
+    },
+    "de_handelsregister_eval": 7705,
+    "de_handelsregister_eval_splits": {
+      "test": 4656,
+      "val": 3049
+    }
+  },
+  "leakage_audit": {
+    "corporate_group_overlap": 0,
+    "sec_text_hash_overlap": 0,
+    "exionaics_text_hash_overlap": 0,
+    "wikidata_text_hash_overlap": 0
+  },
+  "sha256": {
+    "train_query_groups.parquet": "5845b17a3037893fbb04077adf97e5cb2bce2bae4b8c53d94d60cb4cc1cead39",
+    "eval_sec_corpus.parquet": "bdd9ec4edd7673a0bb92463a194e871723effa831e6f075377623fbb86978048",
+    "eval_def14a_edges.parquet": "ec193836c40f6afd696548766f75371391be97408a7085891a9e3a483cd37046",
+    "eval_wikidata_de_en.parquet": "4165e9207ada5336f00c19bae3d2918bdbf3ce08c700359a8aea954b7f10d905",
+    "eval_exionaics.parquet": "47933e8b35ef71afdfaf337705fd58e21b9b92d8ec46a6aed688ae02d5600099",
+    "eval_de_handelsregister.parquet": "033c5f1f76f4ca17c498bcd248583b91ec8d3545e38e1c9ad57492d8b057a29f",
+    "train_query_groups_pre2021.parquet": "cbffa81037b1c6eea905a19136fbfb59b9fa3368683dfdd9d1ee78d259c561dd",
+    "train_query_groups_randneg.parquet": "78db68a6dba27a00e1d4e187294b9bf829326bafe97baaa044300610a6648f71",
+    "defm14a_test120_dual_audit.parquet": "76e44d0427051ddd637718346bacedfc2b64d1651b892638432e9884c352d9fc"
+  }
+}

@@ -1,0 +1,1316 @@
+{
+  "corpus_stats": {
+    "full_10k_firms": 5724,
+    "full_def14a_queries": 2407,
+    "full_def14a_mutual_queries": 1754,
+    "in_corpus_directed_edges": 28968,
+    "in_corpus_cross_sic_edges": 19269,
+    "ab_paired_firms": 3900,
+    "ab_def14a_queries": 1618
+  },
+  "full_def14a_zeroshot": [
+    {
+      "model": "bge-m3 (sym)",
+      "mode": "symmetric",
+      "dim": 1024,
+      "encode_sec": 45.4,
+      "all_peers": {
+        "n_queries": 2407,
+        "NDCG@10": 11.34,
+        "NDCG@20": 12.58,
+        "MRR": 28.11,
+        "R@10": 10.76,
+        "R@20": 13.55,
+        "R@50": 22.94,
+        "Hit@10": 56.04,
+        "K90": 85
+      },
+      "cross_sic_peers": {
+        "n_queries": 2266,
+        "NDCG@10": 6.2,
+        "NDCG@20": 7.65,
+        "MRR": 15.71,
+        "R@10": 6.54,
+        "R@20": 9.86,
+        "R@50": 18.46,
+        "Hit@10": 34.77,
+        "K90": 235
+      },
+      "mutual_peers": {
+        "n_queries": 1754,
+        "NDCG@10": 10.22,
+        "NDCG@20": 12.49,
+        "MRR": 18.3,
+        "R@10": 12.99,
+        "R@20": 19.08,
+        "R@50": 30.67,
+        "Hit@10": 37.06,
+        "K90": 356
+      }
+    },
+    {
+      "model": "qwen3-8b (sym)",
+      "mode": "symmetric",
+      "dim": 512,
+      "encode_sec": 897.3,
+      "all_peers": {
+        "n_queries": 2407,
+        "NDCG@10": 18.42,
+        "NDCG@20": 20.6,
+        "MRR": 39.39,
+        "R@10": 17.55,
+        "R@20": 22.36,
+        "R@50": 35.5,
+        "Hit@10": 71.96,
+        "K90": 38
+      },
+      "cross_sic_peers": {
+        "n_queries": 2266,
+        "NDCG@10": 10.51,
+        "NDCG@20": 13.05,
+        "MRR": 22.69,
+        "R@10": 11.56,
+        "R@20": 17.17,
+        "R@50": 29.98,
+        "Hit@10": 48.94,
+        "K90": 134
+      },
+      "mutual_peers": {
+        "n_queries": 1754,
+        "NDCG@10": 17.87,
+        "NDCG@20": 21.68,
+        "MRR": 27.46,
+        "R@10": 22.64,
+        "R@20": 32.61,
+        "R@50": 47.18,
+        "Hit@10": 52.51,
+        "K90": 168
+      }
+    },
+    {
+      "model": "qwen3-8b (asym)",
+      "mode": "asymmetric",
+      "dim": 512,
+      "encode_sec": 897.3,
+      "all_peers": {
+        "n_queries": 2407,
+        "NDCG@10": 19.92,
+        "NDCG@20": 22.48,
+        "MRR": 41.82,
+        "R@10": 19.03,
+        "R@20": 24.62,
+        "R@50": 38.81,
+        "Hit@10": 75.95,
+        "K90": 31
+      },
+      "cross_sic_peers": {
+        "n_queries": 2266,
+        "NDCG@10": 12.03,
+        "NDCG@20": 14.88,
+        "MRR": 24.98,
+        "R@10": 13.13,
+        "R@20": 19.37,
+        "R@50": 33.14,
+        "Hit@10": 54.02,
+        "K90": 105
+      },
+      "mutual_peers": {
+        "n_queries": 1754,
+        "NDCG@10": 18.46,
+        "NDCG@20": 22.52,
+        "MRR": 28.43,
+        "R@10": 23.65,
+        "R@20": 34.14,
+        "R@50": 50.54,
+        "Hit@10": 55.87,
+        "K90": 138
+      }
+    },
+    {
+      "model": "qwen3-8b (sym)",
+      "mode": "symmetric",
+      "dim": 1024,
+      "encode_sec": 897.3,
+      "all_peers": {
+        "n_queries": 2407,
+        "NDCG@10": 19.11,
+        "NDCG@20": 21.33,
+        "MRR": 40.19,
+        "R@10": 18.35,
+        "R@20": 23.19,
+        "R@50": 36.81,
+        "Hit@10": 74.62,
+        "K90": 37
+      },
+      "cross_sic_peers": {
+        "n_queries": 2266,
+        "NDCG@10": 10.91,
+        "NDCG@20": 13.47,
+        "MRR": 23.28,
+        "R@10": 11.97,
+        "R@20": 17.66,
+        "R@50": 30.93,
+        "Hit@10": 51.46,
+        "K90": 122
+      },
+      "mutual_peers": {
+        "n_queries": 1754,
+        "NDCG@10": 18.41,
+        "NDCG@20": 22.32,
+        "MRR": 27.93,
+        "R@10": 23.56,
+        "R@20": 33.75,
+        "R@50": 48.72,
+        "Hit@10": 54.73,
+        "K90": 156
+      }
+    },
+    {
+      "model": "qwen3-8b (asym)",
+      "mode": "asymmetric",
+      "dim": 1024,
+      "encode_sec": 897.3,
+      "all_peers": {
+        "n_queries": 2407,
+        "NDCG@10": 21.13,
+        "NDCG@20": 23.79,
+        "MRR": 43.71,
+        "R@10": 20.18,
+        "R@20": 25.92,
+        "R@50": 41.1,
+        "Hit@10": 76.86,
+        "K90": 28
+      },
+      "cross_sic_peers": {
+        "n_queries": 2266,
+        "NDCG@10": 12.57,
+        "NDCG@20": 15.55,
+        "MRR": 26.17,
+        "R@10": 13.66,
+        "R@20": 20.13,
+        "R@50": 35.44,
+        "Hit@10": 54.46,
+        "K90": 93
+      },
+      "mutual_peers": {
+        "n_queries": 1754,
+        "NDCG@10": 19.8,
+        "NDCG@20": 23.97,
+        "MRR": 30.05,
+        "R@10": 25.37,
+        "R@20": 36.06,
+        "R@50": 53.06,
+        "Hit@10": 57.75,
+        "K90": 127
+      }
+    },
+    {
+      "model": "qwen3-8b (sym)",
+      "mode": "symmetric",
+      "dim": 4096,
+      "encode_sec": 897.3,
+      "all_peers": {
+        "n_queries": 2407,
+        "NDCG@10": 19.43,
+        "NDCG@20": 21.98,
+        "MRR": 40.56,
+        "R@10": 18.5,
+        "R@20": 23.95,
+        "R@50": 38.23,
+        "Hit@10": 73.29,
+        "K90": 34
+      },
+      "cross_sic_peers": {
+        "n_queries": 2266,
+        "NDCG@10": 11.1,
+        "NDCG@20": 14.04,
+        "MRR": 23.69,
+        "R@10": 11.94,
+        "R@20": 18.54,
+        "R@50": 32.65,
+        "Hit@10": 50.93,
+        "K90": 117
+      },
+      "mutual_peers": {
+        "n_queries": 1754,
+        "NDCG@10": 18.91,
+        "NDCG@20": 22.99,
+        "MRR": 28.58,
+        "R@10": 23.95,
+        "R@20": 34.49,
+        "R@50": 50.78,
+        "Hit@10": 54.79,
+        "K90": 136
+      }
+    },
+    {
+      "model": "qwen3-8b (asym)",
+      "mode": "asymmetric",
+      "dim": 4096,
+      "encode_sec": 897.3,
+      "all_peers": {
+        "n_queries": 2407,
+        "NDCG@10": 22.21,
+        "NDCG@20": 25.1,
+        "MRR": 44.7,
+        "R@10": 21.36,
+        "R@20": 27.56,
+        "R@50": 43.02,
+        "Hit@10": 78.6,
+        "K90": 24
+      },
+      "cross_sic_peers": {
+        "n_queries": 2266,
+        "NDCG@10": 13.15,
+        "NDCG@20": 16.43,
+        "MRR": 26.46,
+        "R@10": 14.56,
+        "R@20": 21.71,
+        "R@50": 37.29,
+        "Hit@10": 56.62,
+        "K90": 90
+      },
+      "mutual_peers": {
+        "n_queries": 1754,
+        "NDCG@10": 21.12,
+        "NDCG@20": 25.62,
+        "MRR": 31.32,
+        "R@10": 27.06,
+        "R@20": 38.62,
+        "R@50": 55.16,
+        "Hit@10": 59.75,
+        "K90": 103
+      }
+    },
+    {
+      "model": "nemotron-3-8b (sym)",
+      "mode": "symmetric",
+      "dim": 512,
+      "encode_sec": 924.2,
+      "all_peers": {
+        "n_queries": 2407,
+        "NDCG@10": 19.47,
+        "NDCG@20": 21.63,
+        "MRR": 42.07,
+        "R@10": 18.25,
+        "R@20": 22.94,
+        "R@50": 36.43,
+        "Hit@10": 74.86,
+        "K90": 31
+      },
+      "cross_sic_peers": {
+        "n_queries": 2266,
+        "NDCG@10": 11.29,
+        "NDCG@20": 14.0,
+        "MRR": 24.97,
+        "R@10": 11.75,
+        "R@20": 17.81,
+        "R@50": 31.55,
+        "Hit@10": 51.54,
+        "K90": 115
+      },
+      "mutual_peers": {
+        "n_queries": 1754,
+        "NDCG@10": 18.75,
+        "NDCG@20": 22.29,
+        "MRR": 29.18,
+        "R@10": 23.58,
+        "R@20": 32.54,
+        "R@50": 47.2,
+        "Hit@10": 55.7,
+        "K90": 178
+      }
+    },
+    {
+      "model": "nemotron-3-8b (asym)",
+      "mode": "asymmetric",
+      "dim": 512,
+      "encode_sec": 924.2,
+      "all_peers": {
+        "n_queries": 2407,
+        "NDCG@10": 19.45,
+        "NDCG@20": 21.46,
+        "MRR": 41.83,
+        "R@10": 18.36,
+        "R@20": 22.82,
+        "R@50": 36.21,
+        "Hit@10": 75.36,
+        "K90": 31
+      },
+      "cross_sic_peers": {
+        "n_queries": 2266,
+        "NDCG@10": 11.26,
+        "NDCG@20": 13.84,
+        "MRR": 24.65,
+        "R@10": 12.01,
+        "R@20": 17.71,
+        "R@50": 31.15,
+        "Hit@10": 52.78,
+        "K90": 103
+      },
+      "mutual_peers": {
+        "n_queries": 1754,
+        "NDCG@10": 18.6,
+        "NDCG@20": 22.15,
+        "MRR": 29.36,
+        "R@10": 23.14,
+        "R@20": 32.13,
+        "R@50": 46.75,
+        "Hit@10": 55.59,
+        "K90": 170
+      }
+    },
+    {
+      "model": "nemotron-3-8b (sym)",
+      "mode": "symmetric",
+      "dim": 1024,
+      "encode_sec": 924.2,
+      "all_peers": {
+        "n_queries": 2407,
+        "NDCG@10": 20.81,
+        "NDCG@20": 23.17,
+        "MRR": 43.81,
+        "R@10": 19.58,
+        "R@20": 24.72,
+        "R@50": 38.72,
+        "Hit@10": 76.24,
+        "K90": 30
+      },
+      "cross_sic_peers": {
+        "n_queries": 2266,
+        "NDCG@10": 11.9,
+        "NDCG@20": 14.85,
+        "MRR": 25.74,
+        "R@10": 12.54,
+        "R@20": 19.07,
+        "R@50": 33.51,
+        "Hit@10": 53.13,
+        "K90": 103
+      },
+      "mutual_peers": {
+        "n_queries": 1754,
+        "NDCG@10": 19.95,
+        "NDCG@20": 23.87,
+        "MRR": 31.2,
+        "R@10": 24.58,
+        "R@20": 34.75,
+        "R@50": 49.97,
+        "Hit@10": 56.56,
+        "K90": 150
+      }
+    },
+    {
+      "model": "nemotron-3-8b (asym)",
+      "mode": "asymmetric",
+      "dim": 1024,
+      "encode_sec": 924.2,
+      "all_peers": {
+        "n_queries": 2407,
+        "NDCG@10": 20.68,
+        "NDCG@20": 23.04,
+        "MRR": 43.33,
+        "R@10": 19.52,
+        "R@20": 24.71,
+        "R@50": 38.67,
+        "Hit@10": 76.11,
+        "K90": 29
+      },
+      "cross_sic_peers": {
+        "n_queries": 2266,
+        "NDCG@10": 11.77,
+        "NDCG@20": 14.68,
+        "MRR": 25.17,
+        "R@10": 12.67,
+        "R@20": 18.97,
+        "R@50": 33.42,
+        "Hit@10": 53.4,
+        "K90": 101
+      },
+      "mutual_peers": {
+        "n_queries": 1754,
+        "NDCG@10": 19.64,
+        "NDCG@20": 23.57,
+        "MRR": 30.67,
+        "R@10": 24.47,
+        "R@20": 34.54,
+        "R@50": 49.68,
+        "Hit@10": 56.56,
+        "K90": 146
+      }
+    },
+    {
+      "model": "nemotron-3-8b (sym)",
+      "mode": "symmetric",
+      "dim": 4096,
+      "encode_sec": 924.2,
+      "all_peers": {
+        "n_queries": 2407,
+        "NDCG@10": 22.04,
+        "NDCG@20": 24.63,
+        "MRR": 44.92,
+        "R@10": 20.84,
+        "R@20": 26.44,
+        "R@50": 40.85,
+        "Hit@10": 77.86,
+        "K90": 27
+      },
+      "cross_sic_peers": {
+        "n_queries": 2266,
+        "NDCG@10": 12.37,
+        "NDCG@20": 15.53,
+        "MRR": 25.75,
+        "R@10": 13.25,
+        "R@20": 20.25,
+        "R@50": 35.37,
+        "Hit@10": 54.46,
+        "K90": 95
+      },
+      "mutual_peers": {
+        "n_queries": 1754,
+        "NDCG@10": 21.2,
+        "NDCG@20": 25.6,
+        "MRR": 32.0,
+        "R@10": 26.57,
+        "R@20": 37.83,
+        "R@50": 53.69,
+        "Hit@10": 59.98,
+        "K90": 124
+      }
+    },
+    {
+      "model": "nemotron-3-8b (asym)",
+      "mode": "asymmetric",
+      "dim": 4096,
+      "encode_sec": 924.2,
+      "all_peers": {
+        "n_queries": 2407,
+        "NDCG@10": 21.9,
+        "NDCG@20": 24.46,
+        "MRR": 44.59,
+        "R@10": 20.76,
+        "R@20": 26.29,
+        "R@50": 40.63,
+        "Hit@10": 77.94,
+        "K90": 27
+      },
+      "cross_sic_peers": {
+        "n_queries": 2266,
+        "NDCG@10": 12.32,
+        "NDCG@20": 15.44,
+        "MRR": 25.55,
+        "R@10": 13.24,
+        "R@20": 20.13,
+        "R@50": 35.01,
+        "Hit@10": 54.72,
+        "K90": 93
+      },
+      "mutual_peers": {
+        "n_queries": 1754,
+        "NDCG@10": 20.94,
+        "NDCG@20": 25.3,
+        "MRR": 31.7,
+        "R@10": 26.3,
+        "R@20": 37.46,
+        "R@50": 53.16,
+        "Hit@10": 59.75,
+        "K90": 125
+      }
+    }
+  ],
+  "ab_raw_vs_gemma": [
+    {
+      "model": "bge-m3",
+      "mode": "symmetric",
+      "dim": 1024,
+      "n_corpus": 3900,
+      "prof_encode_sec": 7.3,
+      "raw_10k": {
+        "def14a_all": {
+          "n_queries": 1618,
+          "NDCG@10": 11.34,
+          "NDCG@20": 13.81,
+          "MRR": 25.99,
+          "R@10": 11.46,
+          "R@20": 16.63,
+          "R@50": 28.48,
+          "Hit@10": 51.67,
+          "K90": 112
+        },
+        "def14a_cross_sic": {
+          "n_queries": 1479,
+          "NDCG@10": 6.66,
+          "NDCG@20": 8.6,
+          "MRR": 15.35,
+          "R@10": 7.65,
+          "R@20": 12.22,
+          "R@50": 23.29,
+          "Hit@10": 32.72,
+          "K90": 256
+        },
+        "sic_hierarchy": {
+          "n_queries": 3829,
+          "NDCG@10_graded": 35.04,
+          "MRR_sic4": 44.48,
+          "R@10_sic4": 28.82,
+          "Hit@10_sic4": 64.14,
+          "K90_sic4": 182
+        }
+      },
+      "gemma_profile": {
+        "def14a_all": {
+          "n_queries": 1618,
+          "NDCG@10": 20.11,
+          "NDCG@20": 24.4,
+          "MRR": 38.33,
+          "R@10": 20.84,
+          "R@20": 29.95,
+          "R@50": 46.3,
+          "Hit@10": 69.53,
+          "K90": 41
+        },
+        "def14a_cross_sic": {
+          "n_queries": 1479,
+          "NDCG@10": 11.85,
+          "NDCG@20": 15.46,
+          "MRR": 22.05,
+          "R@10": 14.38,
+          "R@20": 22.99,
+          "R@50": 39.86,
+          "Hit@10": 48.14,
+          "K90": 115
+        },
+        "sic_hierarchy": {
+          "n_queries": 3829,
+          "NDCG@10_graded": 45.19,
+          "MRR_sic4": 54.22,
+          "R@10_sic4": 38.85,
+          "Hit@10_sic4": 74.64,
+          "K90_sic4": 106
+        }
+      },
+      "delta_gemma_minus_raw": {
+        "def14a_NDCG@10": 8.77,
+        "def14a_R@10": 9.38,
+        "def14a_CrossSIC_NDCG@10": 5.19,
+        "sic_NDCG@10": 10.15,
+        "sic_Hit@10": 10.5
+      }
+    },
+    {
+      "model": "qwen3-8b",
+      "mode": "symmetric",
+      "dim": 1024,
+      "n_corpus": 3900,
+      "prof_encode_sec": 110.7,
+      "raw_10k": {
+        "def14a_all": {
+          "n_queries": 1618,
+          "NDCG@10": 19.12,
+          "NDCG@20": 23.3,
+          "MRR": 37.9,
+          "R@10": 19.69,
+          "R@20": 28.37,
+          "R@50": 43.52,
+          "Hit@10": 69.53,
+          "K90": 41
+        },
+        "def14a_cross_sic": {
+          "n_queries": 1479,
+          "NDCG@10": 12.24,
+          "NDCG@20": 15.79,
+          "MRR": 23.7,
+          "R@10": 14.05,
+          "R@20": 22.24,
+          "R@50": 37.96,
+          "Hit@10": 48.95,
+          "K90": 122
+        },
+        "sic_hierarchy": {
+          "n_queries": 3829,
+          "NDCG@10_graded": 40.58,
+          "MRR_sic4": 51.43,
+          "R@10_sic4": 34.41,
+          "Hit@10_sic4": 73.0,
+          "K90_sic4": 98
+        }
+      },
+      "gemma_profile": {
+        "def14a_all": {
+          "n_queries": 1618,
+          "NDCG@10": 22.14,
+          "NDCG@20": 26.76,
+          "MRR": 40.95,
+          "R@10": 23.05,
+          "R@20": 32.75,
+          "R@50": 49.79,
+          "Hit@10": 73.92,
+          "K90": 31
+        },
+        "def14a_cross_sic": {
+          "n_queries": 1479,
+          "NDCG@10": 13.57,
+          "NDCG@20": 17.65,
+          "MRR": 24.49,
+          "R@10": 16.34,
+          "R@20": 26.05,
+          "R@50": 42.88,
+          "Hit@10": 52.87,
+          "K90": 94
+        },
+        "sic_hierarchy": {
+          "n_queries": 3829,
+          "NDCG@10_graded": 45.17,
+          "MRR_sic4": 54.36,
+          "R@10_sic4": 38.66,
+          "Hit@10_sic4": 75.19,
+          "K90_sic4": 92
+        }
+      },
+      "delta_gemma_minus_raw": {
+        "def14a_NDCG@10": 3.02,
+        "def14a_R@10": 3.36,
+        "def14a_CrossSIC_NDCG@10": 1.33,
+        "sic_NDCG@10": 4.59,
+        "sic_Hit@10": 2.19
+      }
+    },
+    {
+      "model": "qwen3-8b",
+      "mode": "asymmetric",
+      "dim": 1024,
+      "n_corpus": 3900,
+      "prof_encode_sec": 110.7,
+      "raw_10k": {
+        "def14a_all": {
+          "n_queries": 1618,
+          "NDCG@10": 21.67,
+          "NDCG@20": 26.09,
+          "MRR": 41.4,
+          "R@10": 22.35,
+          "R@20": 31.7,
+          "R@50": 48.44,
+          "Hit@10": 74.41,
+          "K90": 31
+        },
+        "def14a_cross_sic": {
+          "n_queries": 1479,
+          "NDCG@10": 14.23,
+          "NDCG@20": 18.21,
+          "MRR": 26.42,
+          "R@10": 16.5,
+          "R@20": 25.86,
+          "R@50": 43.04,
+          "Hit@10": 54.36,
+          "K90": 93
+        },
+        "sic_hierarchy": {
+          "n_queries": 3829,
+          "NDCG@10_graded": 42.78,
+          "MRR_sic4": 52.87,
+          "R@10_sic4": 36.19,
+          "Hit@10_sic4": 74.33,
+          "K90_sic4": 80
+        }
+      },
+      "gemma_profile": {
+        "def14a_all": {
+          "n_queries": 1618,
+          "NDCG@10": 22.22,
+          "NDCG@20": 27.01,
+          "MRR": 41.18,
+          "R@10": 22.98,
+          "R@20": 33.02,
+          "R@50": 50.08,
+          "Hit@10": 73.3,
+          "K90": 34
+        },
+        "def14a_cross_sic": {
+          "n_queries": 1479,
+          "NDCG@10": 13.95,
+          "NDCG@20": 18.27,
+          "MRR": 25.46,
+          "R@10": 16.54,
+          "R@20": 26.82,
+          "R@50": 43.86,
+          "Hit@10": 53.01,
+          "K90": 86
+        },
+        "sic_hierarchy": {
+          "n_queries": 3829,
+          "NDCG@10_graded": 45.03,
+          "MRR_sic4": 53.72,
+          "R@10_sic4": 38.43,
+          "Hit@10_sic4": 74.8,
+          "K90_sic4": 97
+        }
+      },
+      "delta_gemma_minus_raw": {
+        "def14a_NDCG@10": 0.55,
+        "def14a_R@10": 0.63,
+        "def14a_CrossSIC_NDCG@10": -0.28,
+        "sic_NDCG@10": 2.25,
+        "sic_Hit@10": 0.47
+      }
+    },
+    {
+      "model": "qwen3-8b",
+      "mode": "symmetric",
+      "dim": 4096,
+      "n_corpus": 3900,
+      "prof_encode_sec": 110.7,
+      "raw_10k": {
+        "def14a_all": {
+          "n_queries": 1618,
+          "NDCG@10": 19.82,
+          "NDCG@20": 24.06,
+          "MRR": 38.63,
+          "R@10": 20.4,
+          "R@20": 29.36,
+          "R@50": 45.19,
+          "Hit@10": 70.4,
+          "K90": 38
+        },
+        "def14a_cross_sic": {
+          "n_queries": 1479,
+          "NDCG@10": 12.59,
+          "NDCG@20": 16.33,
+          "MRR": 23.89,
+          "R@10": 14.52,
+          "R@20": 23.41,
+          "R@50": 39.41,
+          "Hit@10": 50.1,
+          "K90": 113
+        },
+        "sic_hierarchy": {
+          "n_queries": 3829,
+          "NDCG@10_graded": 41.06,
+          "MRR_sic4": 51.63,
+          "R@10_sic4": 35.1,
+          "Hit@10_sic4": 73.28,
+          "K90_sic4": 89
+        }
+      },
+      "gemma_profile": {
+        "def14a_all": {
+          "n_queries": 1618,
+          "NDCG@10": 22.43,
+          "NDCG@20": 26.93,
+          "MRR": 41.1,
+          "R@10": 23.38,
+          "R@20": 32.87,
+          "R@50": 50.09,
+          "Hit@10": 74.1,
+          "K90": 32
+        },
+        "def14a_cross_sic": {
+          "n_queries": 1479,
+          "NDCG@10": 13.83,
+          "NDCG@20": 17.83,
+          "MRR": 24.77,
+          "R@10": 16.59,
+          "R@20": 26.13,
+          "R@50": 43.26,
+          "Hit@10": 52.67,
+          "K90": 96
+        },
+        "sic_hierarchy": {
+          "n_queries": 3829,
+          "NDCG@10_graded": 45.39,
+          "MRR_sic4": 54.31,
+          "R@10_sic4": 38.95,
+          "Hit@10_sic4": 75.19,
+          "K90_sic4": 92
+        }
+      },
+      "delta_gemma_minus_raw": {
+        "def14a_NDCG@10": 2.61,
+        "def14a_R@10": 2.98,
+        "def14a_CrossSIC_NDCG@10": 1.24,
+        "sic_NDCG@10": 4.33,
+        "sic_Hit@10": 1.91
+      }
+    },
+    {
+      "model": "qwen3-8b",
+      "mode": "asymmetric",
+      "dim": 4096,
+      "n_corpus": 3900,
+      "prof_encode_sec": 110.7,
+      "raw_10k": {
+        "def14a_all": {
+          "n_queries": 1618,
+          "NDCG@10": 23.02,
+          "NDCG@20": 27.58,
+          "MRR": 42.45,
+          "R@10": 23.91,
+          "R@20": 33.52,
+          "R@50": 50.74,
+          "Hit@10": 75.77,
+          "K90": 27
+        },
+        "def14a_cross_sic": {
+          "n_queries": 1479,
+          "NDCG@10": 15.21,
+          "NDCG@20": 19.29,
+          "MRR": 27.13,
+          "R@10": 17.97,
+          "R@20": 27.53,
+          "R@50": 45.38,
+          "Hit@10": 57.0,
+          "K90": 86
+        },
+        "sic_hierarchy": {
+          "n_queries": 3829,
+          "NDCG@10_graded": 43.32,
+          "MRR_sic4": 53.23,
+          "R@10_sic4": 36.87,
+          "Hit@10_sic4": 74.77,
+          "K90_sic4": 72
+        }
+      },
+      "gemma_profile": {
+        "def14a_all": {
+          "n_queries": 1618,
+          "NDCG@10": 22.39,
+          "NDCG@20": 27.34,
+          "MRR": 41.16,
+          "R@10": 23.33,
+          "R@20": 33.7,
+          "R@50": 50.82,
+          "Hit@10": 73.36,
+          "K90": 33
+        },
+        "def14a_cross_sic": {
+          "n_queries": 1479,
+          "NDCG@10": 14.13,
+          "NDCG@20": 18.54,
+          "MRR": 25.12,
+          "R@10": 16.95,
+          "R@20": 27.42,
+          "R@50": 44.4,
+          "Hit@10": 52.87,
+          "K90": 81
+        },
+        "sic_hierarchy": {
+          "n_queries": 3829,
+          "NDCG@10_graded": 45.3,
+          "MRR_sic4": 54.23,
+          "R@10_sic4": 38.7,
+          "Hit@10_sic4": 75.11,
+          "K90_sic4": 94
+        }
+      },
+      "delta_gemma_minus_raw": {
+        "def14a_NDCG@10": -0.63,
+        "def14a_R@10": -0.58,
+        "def14a_CrossSIC_NDCG@10": -1.08,
+        "sic_NDCG@10": 1.98,
+        "sic_Hit@10": 0.34
+      }
+    },
+    {
+      "model": "nemotron-3-8b",
+      "mode": "symmetric",
+      "dim": 1024,
+      "n_corpus": 3900,
+      "prof_encode_sec": 117.5,
+      "raw_10k": {
+        "def14a_all": {
+          "n_queries": 1618,
+          "NDCG@10": 21.02,
+          "NDCG@20": 25.25,
+          "MRR": 40.8,
+          "R@10": 21.36,
+          "R@20": 30.17,
+          "R@50": 45.68,
+          "Hit@10": 72.62,
+          "K90": 39
+        },
+        "def14a_cross_sic": {
+          "n_queries": 1479,
+          "NDCG@10": 13.2,
+          "NDCG@20": 17.11,
+          "MRR": 25.04,
+          "R@10": 15.18,
+          "R@20": 24.23,
+          "R@50": 39.99,
+          "Hit@10": 51.32,
+          "K90": 115
+        },
+        "sic_hierarchy": {
+          "n_queries": 3829,
+          "NDCG@10_graded": 41.16,
+          "MRR_sic4": 50.95,
+          "R@10_sic4": 34.45,
+          "Hit@10_sic4": 70.15,
+          "K90_sic4": 121
+        }
+      },
+      "gemma_profile": {
+        "def14a_all": {
+          "n_queries": 1618,
+          "NDCG@10": 21.62,
+          "NDCG@20": 25.96,
+          "MRR": 40.26,
+          "R@10": 22.44,
+          "R@20": 31.51,
+          "R@50": 46.93,
+          "Hit@10": 72.0,
+          "K90": 36
+        },
+        "def14a_cross_sic": {
+          "n_queries": 1479,
+          "NDCG@10": 13.18,
+          "NDCG@20": 16.82,
+          "MRR": 23.97,
+          "R@10": 15.86,
+          "R@20": 24.15,
+          "R@50": 40.6,
+          "Hit@10": 50.91,
+          "K90": 104
+        },
+        "sic_hierarchy": {
+          "n_queries": 3829,
+          "NDCG@10_graded": 44.32,
+          "MRR_sic4": 53.12,
+          "R@10_sic4": 37.5,
+          "Hit@10_sic4": 74.01,
+          "K90_sic4": 111
+        }
+      },
+      "delta_gemma_minus_raw": {
+        "def14a_NDCG@10": 0.6,
+        "def14a_R@10": 1.08,
+        "def14a_CrossSIC_NDCG@10": -0.02,
+        "sic_NDCG@10": 3.16,
+        "sic_Hit@10": 3.86
+      }
+    },
+    {
+      "model": "nemotron-3-8b",
+      "mode": "asymmetric",
+      "dim": 1024,
+      "n_corpus": 3900,
+      "prof_encode_sec": 117.5,
+      "raw_10k": {
+        "def14a_all": {
+          "n_queries": 1618,
+          "NDCG@10": 20.72,
+          "NDCG@20": 24.96,
+          "MRR": 39.83,
+          "R@10": 21.26,
+          "R@20": 30.08,
+          "R@50": 45.69,
+          "Hit@10": 72.37,
+          "K90": 38
+        },
+        "def14a_cross_sic": {
+          "n_queries": 1479,
+          "NDCG@10": 12.99,
+          "NDCG@20": 16.86,
+          "MRR": 24.45,
+          "R@10": 15.09,
+          "R@20": 24.14,
+          "R@50": 40.29,
+          "Hit@10": 51.66,
+          "K90": 109
+        },
+        "sic_hierarchy": {
+          "n_queries": 3829,
+          "NDCG@10_graded": 41.08,
+          "MRR_sic4": 50.71,
+          "R@10_sic4": 34.43,
+          "Hit@10_sic4": 70.28,
+          "K90_sic4": 122
+        }
+      },
+      "gemma_profile": {
+        "def14a_all": {
+          "n_queries": 1618,
+          "NDCG@10": 21.27,
+          "NDCG@20": 25.65,
+          "MRR": 39.8,
+          "R@10": 22.07,
+          "R@20": 31.31,
+          "R@50": 46.94,
+          "Hit@10": 72.56,
+          "K90": 37
+        },
+        "def14a_cross_sic": {
+          "n_queries": 1479,
+          "NDCG@10": 12.8,
+          "NDCG@20": 16.82,
+          "MRR": 23.46,
+          "R@10": 15.37,
+          "R@20": 24.99,
+          "R@50": 40.71,
+          "Hit@10": 50.98,
+          "K90": 106
+        },
+        "sic_hierarchy": {
+          "n_queries": 3829,
+          "NDCG@10_graded": 44.21,
+          "MRR_sic4": 53.04,
+          "R@10_sic4": 37.32,
+          "Hit@10_sic4": 74.04,
+          "K90_sic4": 107
+        }
+      },
+      "delta_gemma_minus_raw": {
+        "def14a_NDCG@10": 0.55,
+        "def14a_R@10": 0.81,
+        "def14a_CrossSIC_NDCG@10": -0.19,
+        "sic_NDCG@10": 3.13,
+        "sic_Hit@10": 3.76
+      }
+    },
+    {
+      "model": "nemotron-3-8b",
+      "mode": "symmetric",
+      "dim": 4096,
+      "n_corpus": 3900,
+      "prof_encode_sec": 117.5,
+      "raw_10k": {
+        "def14a_all": {
+          "n_queries": 1618,
+          "NDCG@10": 22.37,
+          "NDCG@20": 26.96,
+          "MRR": 41.99,
+          "R@10": 22.79,
+          "R@20": 32.28,
+          "R@50": 48.52,
+          "Hit@10": 75.03,
+          "K90": 37
+        },
+        "def14a_cross_sic": {
+          "n_queries": 1479,
+          "NDCG@10": 13.91,
+          "NDCG@20": 18.14,
+          "MRR": 25.8,
+          "R@10": 16.13,
+          "R@20": 25.99,
+          "R@50": 42.8,
+          "Hit@10": 53.89,
+          "K90": 98
+        },
+        "sic_hierarchy": {
+          "n_queries": 3829,
+          "NDCG@10_graded": 42.19,
+          "MRR_sic4": 51.92,
+          "R@10_sic4": 35.4,
+          "Hit@10_sic4": 70.88,
+          "K90_sic4": 114
+        }
+      },
+      "gemma_profile": {
+        "def14a_all": {
+          "n_queries": 1618,
+          "NDCG@10": 21.84,
+          "NDCG@20": 26.21,
+          "MRR": 40.71,
+          "R@10": 22.63,
+          "R@20": 31.84,
+          "R@50": 47.71,
+          "Hit@10": 72.81,
+          "K90": 36
+        },
+        "def14a_cross_sic": {
+          "n_queries": 1479,
+          "NDCG@10": 13.15,
+          "NDCG@20": 16.82,
+          "MRR": 23.68,
+          "R@10": 15.97,
+          "R@20": 24.47,
+          "R@50": 41.35,
+          "Hit@10": 51.99,
+          "K90": 98
+        },
+        "sic_hierarchy": {
+          "n_queries": 3829,
+          "NDCG@10_graded": 44.84,
+          "MRR_sic4": 53.49,
+          "R@10_sic4": 38.09,
+          "Hit@10_sic4": 74.54,
+          "K90_sic4": 107
+        }
+      },
+      "delta_gemma_minus_raw": {
+        "def14a_NDCG@10": -0.53,
+        "def14a_R@10": -0.16,
+        "def14a_CrossSIC_NDCG@10": -0.76,
+        "sic_NDCG@10": 2.65,
+        "sic_Hit@10": 3.66
+      }
+    },
+    {
+      "model": "nemotron-3-8b",
+      "mode": "asymmetric",
+      "dim": 4096,
+      "n_corpus": 3900,
+      "prof_encode_sec": 117.5,
+      "raw_10k": {
+        "def14a_all": {
+          "n_queries": 1618,
+          "NDCG@10": 22.22,
+          "NDCG@20": 26.69,
+          "MRR": 41.62,
+          "R@10": 22.77,
+          "R@20": 32.08,
+          "R@50": 48.51,
+          "Hit@10": 74.85,
+          "K90": 35
+        },
+        "def14a_cross_sic": {
+          "n_queries": 1479,
+          "NDCG@10": 13.86,
+          "NDCG@20": 17.88,
+          "MRR": 25.45,
+          "R@10": 16.19,
+          "R@20": 25.65,
+          "R@50": 42.58,
+          "Hit@10": 53.82,
+          "K90": 100
+        },
+        "sic_hierarchy": {
+          "n_queries": 3829,
+          "NDCG@10_graded": 42.17,
+          "MRR_sic4": 51.95,
+          "R@10_sic4": 35.38,
+          "Hit@10_sic4": 71.17,
+          "K90_sic4": 114
+        }
+      },
+      "gemma_profile": {
+        "def14a_all": {
+          "n_queries": 1618,
+          "NDCG@10": 21.69,
+          "NDCG@20": 26.31,
+          "MRR": 40.38,
+          "R@10": 22.62,
+          "R@20": 32.3,
+          "R@50": 47.67,
+          "Hit@10": 73.11,
+          "K90": 34
+        },
+        "def14a_cross_sic": {
+          "n_queries": 1479,
+          "NDCG@10": 13.02,
+          "NDCG@20": 17.09,
+          "MRR": 23.53,
+          "R@10": 15.92,
+          "R@20": 25.51,
+          "R@50": 41.38,
+          "Hit@10": 51.05,
+          "K90": 99
+        },
+        "sic_hierarchy": {
+          "n_queries": 3829,
+          "NDCG@10_graded": 45.03,
+          "MRR_sic4": 54.09,
+          "R@10_sic4": 38.23,
+          "Hit@10_sic4": 74.41,
+          "K90_sic4": 100
+        }
+      },
+      "delta_gemma_minus_raw": {
+        "def14a_NDCG@10": -0.53,
+        "def14a_R@10": -0.15,
+        "def14a_CrossSIC_NDCG@10": -0.84,
+        "sic_NDCG@10": 2.86,
+        "sic_Hit@10": 3.24
+      }
+    }
+  ],
+  "reranker_validation": [
+    {
+      "label": "raw_10k_excerpts",
+      "reranker": "Qwen/Qwen3-Reranker-4B",
+      "n_queries": 300,
+      "top_k": 50,
+      "n_pairs": 15000,
+      "wall_sec": 1526.1,
+      "results": {
+        "stage1_biencoder": {
+          "NDCG@10": 21.82,
+          "MRR@10": 41.75,
+          "R@5": 19.94,
+          "R@10": 22.14,
+          "R@20": 32.66
+        },
+        "fusion_30_70": {
+          "NDCG@10": 23.89,
+          "MRR@10": 43.74,
+          "R@5": 23.13,
+          "R@10": 24.3,
+          "R@20": 34.89
+        },
+        "fusion_50_50": {
+          "NDCG@10": 25.16,
+          "MRR@10": 45.17,
+          "R@5": 24.09,
+          "R@10": 25.52,
+          "R@20": 35.91
+        },
+        "fusion_70_30": {
+          "NDCG@10": 25.85,
+          "MRR@10": 47.01,
+          "R@5": 24.53,
+          "R@10": 25.97,
+          "R@20": 36.89
+        },
+        "pure_reranker": {
+          "NDCG@10": 25.96,
+          "MRR@10": 48.23,
+          "R@5": 25.29,
+          "R@10": 25.68,
+          "R@20": 37.05
+        }
+      }
+    },
+    {
+      "label": "gemma_canonical_profiles",
+      "reranker": "Qwen/Qwen3-Reranker-4B",
+      "n_queries": 300,
+      "top_k": 50,
+      "n_pairs": 15000,
+      "wall_sec": 698.1,
+      "results": {
+        "stage1_biencoder": {
+          "NDCG@10": 22.79,
+          "MRR@10": 42.39,
+          "R@5": 21.72,
+          "R@10": 22.92,
+          "R@20": 33.22
+        },
+        "fusion_30_70": {
+          "NDCG@10": 23.73,
+          "MRR@10": 43.01,
+          "R@5": 22.02,
+          "R@10": 24.31,
+          "R@20": 33.8
+        },
+        "fusion_50_50": {
+          "NDCG@10": 23.41,
+          "MRR@10": 43.08,
+          "R@5": 21.76,
+          "R@10": 23.7,
+          "R@20": 34.17
+        },
+        "fusion_70_30": {
+          "NDCG@10": 23.35,
+          "MRR@10": 42.86,
+          "R@5": 22.09,
+          "R@10": 23.6,
+          "R@20": 34.55
+        },
+        "pure_reranker": {
+          "NDCG@10": 22.12,
+          "MRR@10": 40.64,
+          "R@5": 19.62,
+          "R@10": 23.31,
+          "R@20": 33.48
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+# Stage-2 Ablation: TaxOnly-N (Nemotron-3-Embed-8B, P4-P6 only, matched 600-step budget)
+run:
+  name: stage2_taxonly_nemotron_600
+  seed: 42
+  output_dir: artifacts/runs
+
+dataset:
+  train_path: data/benchmarks/train_query_groups.parquet
+  max_negatives: 1
+  pillars:
+    - exionaics_naics6
+    - sec_sic4
+    - de_hr_nace4
+  pillar_weights:
+    exionaics_naics6: 1.0
+    sec_sic4: 0.8
+    de_hr_nace4: 0.6
+
+model:
+  preset: nemotron-3-8b
+  local_files_only: false
+
+training:
+  bf16: true
+  gradient_checkpointing: true
+  max_length: 768
+  queries_per_chunk: 8
+  learning_rate: 1.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.08
+  max_grad_norm: 1.0
+  max_steps: 600
+  log_every_steps: 10
+  save_every_steps: 200
+  max_nonfinite_steps: 3
+  num_workers: 0
+
+grad_cache:
+  temperature: 0.04
+  super_batch_chunks: 16
+  query_micro_batch_size: 8
+  candidate_micro_batch_size: 16
+  length_sorted_microbatch: true
+  max_tokens_per_microbatch: 12288
+  max_seqs_per_microbatch: 64
+  mask_same_corporate_group: true
+  mask_same_text: true
+  mask_observed_positives: true
+  mask_same_fine_industry: true
+  mask_duplicate_candidates: true
+  matryoshka_dims: [512, 1024, 4096]
+  matryoshka_weights: [0.2, 0.4, 0.4]
+  margin_mse_coeff: 0.0
+  margin_mse_teacher_scale: 0.15
+
+peft:
+  enabled: true
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  bias: none
+  target_modules: [q_proj, k_proj, v_proj, o_proj]
