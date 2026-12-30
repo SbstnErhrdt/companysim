@@ -3,6 +3,7 @@
 [![arXiv](https://img.shields.io/badge/arXiv-2612.46667-b31b1b.svg)](https://arxiv.org/abs/2612.46667)
 [![Hugging Face CompanySim](https://img.shields.io/badge/%F0%9F%A4%97%20Model-CompanySim-blue)](https://huggingface.co/SbstnErhrdt/CompanySim)
 [![Hugging Face CompanySim-Qwen](https://img.shields.io/badge/%F0%9F%A4%97%20Apache--2.0-CompanySim--Qwen-teal)](https://huggingface.co/SbstnErhrdt/CompanySim-Qwen)
+[![Release](https://img.shields.io/badge/Release-v1.0.0-0A7E8C.svg)](https://github.com/SbstnErhrdt/companysim/releases/tag/v1.0.0)
 [![License](https://img.shields.io/badge/Code%20License-Apache%202.0-green.svg)](LICENSE)
 
 Official open-data code, split manifests, SEC edge lists, and verification results for the paper **"CompanySim: Beyond Industry Taxonomies with Open Embeddings for Comparable-Company Retrieval"** ([arXiv:2612.46667](https://arxiv.org/abs/2612.46667), Sebastian Erhardt, December 2026).
@@ -71,6 +72,8 @@ print("Cosine similarity:", float(q @ d.T))
 
 ## Repository Layout
 
+- `paper/`: Reproducible LaTeX manuscript (`main.tex`, `references.bib`, and all 8 vector PDF figures for [arXiv:2612.46667](https://arxiv.org/abs/2612.46667)).
+- `examples/`: Standalone inference script (`encode_companies.py`) for `SbstnErhrdt/CompanySim` and `SbstnErhrdt/CompanySim-Qwen`.
 - `src/companysim/`: Core library (`train.py`, `grad_cache.py`, `dataset.py`, `pooling.py`).
 - `configs/`: Training configurations for `CompanySim`, `CompanySim-Qwen`, `CompanySim-Pre2021`, `TaxoOnly-Q`, `TaxoOnly-Q-RandNeg`, `TaxoOnly-N`, and `CompanySim-NoTaxo`.
 - `tests/`: Unit tests verifying exact gradient equivalence of three-pass GradCache (`pytest`).

@@ -1,0 +1,898 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{placeins}
+\usepackage{pdflscape}
+\usepackage{afterpage}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\captionsetup{font=small,labelfont=bf}
+\setlist{nosep,topsep=3pt,leftmargin=1.4em}
+\emergencystretch=2.2em
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\textfloatsep}{11pt plus 2pt minus 3pt}
+\setlength{\intextsep}{9pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{4}
+\setcounter{totalnumber}{6}
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.4ex \@plus.4ex \@minus.2ex}{-1em}{\normalfont\normalsize\bfseries}}
+\makeatother
+
+\title{\textbf{CompanySim: Beyond Industry Taxonomies with Open Embeddings for Comparable-Company Retrieval}}
+
+\author{
+  Sebastian Erhardt\\
+  \small \texttt{research@erhardt.net}
+}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Industry codes miss most economically comparable companies: in US SEC filings, 66.5\% of board-selected compensation peers and 56.4\% of M\&A fairness-opinion peers cross four-digit SIC boundaries. We introduce CompanySim, an open-weight 8B embedding model for comparable-company retrieval trained solely on public data: compensation peers, short and long company descriptions in English and German, and industry classifications. Fine-tuning on industry codes alone triggers what we call the Taxonomy Trap: classification rises, but cross-industry peer retrieval, German--English transfer, and market alignment fall below the base model. Joint training across all signals avoids this trade-off. On held-out US firms, \texttt{CompanySim} lifts compensation-peer NDCG@10 from 21.9\% to 35.5\% and beats Hoberg--Phillips \texttt{ETNIC-3} and OpenAI's \texttt{text-embedding-3-large} on audited M\&A peers, factor-adjusted return comovement, institutional co-holdings, and cross-sectional \texttt{EV/Sales} explanatory power. These retrospective market gains persist when peer labels are restricted to pre-2021 filings. Outside static public-filing networks, \texttt{CompanySim} generalizes to peer recovery and return comovement for post-2020 US IPOs and to German-language descriptions of private equity portfolio companies.
+\end{abstract}
+
+% ==============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Identifying economically comparable companies is a recurring empirical problem in corporate finance and asset pricing. Investment bankers select public trading comparables to value acquisition targets in M\&A fairness opinions \citep{eaton2022peer,guo2023neglected}. Corporate boards choose compensation peers to benchmark executive pay against product- and labor-market rivals \citep{faulkender2010inside,albuquerque2013peer}. Equity analysts predict valuation multiples from peer medians \citep{bhojraj2002who,geertsema2023relative}, and asset managers measure portfolio substitutability through residual return comovement and institutional ownership overlap \citep{bhojraj2003line,gabaix2025asset}. Across borders, European analysts also map short native-language descriptions of private companies against long English SEC Form~10-K filings.
+
+Static industry codes such as SIC, NAICS, NACE, and GICS remain informative priors, yet strict code filters exclude a majority of practitioner-selected peers \citep{bhojraj2003line,hoberg2016tnic}. In our 5,724-firm US SEC corpus, 66.5\% of in-corpus compensation-peer links and 56.4\% of fairness-opinion links cross 4-digit SIC boundaries. Although observed peers remain far more concentrated within industries than random candidates (97.8\% and 97.3\% cross-SIC), rigid partitions cannot capture multi-segment business models or emerging verticals. Text-based peer networks, such as Hoberg and Phillips' lexical \texttt{TNIC} \citep{hoberg2010product,hoberg2016tnic} and Doc2Vec-based \texttt{ETNIC} \citep{hoberg2024scope}, showed that continuous similarity over Form~10-K business descriptions improves over static codes. Still, these networks are monolingual, sensitive to document register, and restricted to public US firms inside historical filing snapshots.
+
+\begin{figure}[!tbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig7_umap_sp100.pdf}
+  \caption{\textbf{Exploratory out-of-time economic map of the US S\&P~100 from 2025--2026 SEC Form~10-K filings (\texttt{CompanySim}, 4,096d).} Encoded five years past our FY2020 corpus (48 of 100 constituents appeared in 2020 \texttt{train}, 14 in \texttt{val+test}, and 38 were absent), Ward clustering \citep{ward1963hierarchical} ($k{=}15$) more than triples unsupervised cosine silhouette over \texttt{Base-N} (0.341 vs.\ 0.101), lifts normalized mutual information against GICS (NMI) from 0.712 to 0.776, widens the mean intra- minus inter-sector cosine gap from $+0.10$ to $+0.17$, and raises GICS 1-NN from 88.0\% to 93.0\%. Embeddings are projected via MDS-initialized cosine UMAP \citep{mcinnes2018umap} (raw trustworthiness@5 $= 0.977$, raw Spearman $\rho{=}0.603$; displayed overlap-adjusted layout $\rho{=}0.518$). Soft-Voronoi regions denote clusters; corner diamonds flag cross-GICS ties such as \emph{American Tower} inside wireless telecom and \emph{Home Depot}/\emph{Lowe's} with \emph{Walmart} and \emph{Costco}. All quantitative validation uses held-out firms in Section~\ref{sec:results}.}
+  \label{fig:umap_sp100}
+\end{figure}
+
+This paper addresses a central empirical question: \emph{can open-weight 8B embedding models, adapted solely on publicly disclosed compensation peers, multilingual company descriptions, and open registries, generalize across distinct definitions of economic comparability for unseen public and private firms?} Different peer definitions capture distinct economic relationships. Compensation peers may reflect executive labor markets and firm scale, whereas fairness-opinion peers reflect transaction-specific valuation judgments. Return comovement and institutional ownership capture additional dimensions of relatedness. Agreement across these measures provides evidence of genuine transfer, while divergences between them remain economically informative. Figure~\ref{fig:umap_sp100} previews the resulting representation geometry on 2025--2026 SEC filings for the S\&P~100, organizing recent spin-offs and cross-sector competitors without index-level supervision.
+
+Adapting large neural encoders to comparable-company retrieval faces two obstacles. First, open benchmarks remain fragmented: prior finance embedding studies rely on commercial databases such as CRSP, Compustat, or FactSet \citep{vamvourellis2023company,molinari2025sae,alvi2026adaptive}, CompanyKG \citep{cao2023companykg} omits text, and FinMTEB \citep{tang2025finmteb} lacks comparable-company retrieval tasks. Second, because industry labels are abundant, fine-tuning encoders directly on SIC, NAICS, or NACE codes is a natural default. Our controlled ablations show that code-only fine-tuning induces a sharp trade-off, which we term the \emph{Taxonomy Trap}: static classification rises while cross-industry peer retrieval, cross-format matching, German--English alignment, return comovement, and institutional co-holdings fall below the unadapted base model.
+
+We introduce CompanySim, an open comparable-company retrieval model trained and evaluated solely on public data, released in two 8B variants: \texttt{CompanySim} (primary model, on \texttt{Nemotron-3-Embed-8B}) and \texttt{CompanySim-Qwen} (Apache-2.0 variant, on \texttt{Qwen3-Embedding-8B}). Core retrieval, primary capital-market, and verified IPO scores are computed through a deterministic evaluation pipeline with uniform 10,000-draw inference (with 500-draw two-way 13F cluster bootstraps, Newey--West HAC regressions, and matched HP-overlap auxiliary diagnostics noted explicitly). This paper makes three contributions:
+\begin{enumerate}
+  \item \textbf{A leak-audited public benchmark and independently dual-audited M\&A suite.} We assemble 82,137 training groups across six public signals under GLEIF corporate-group and text-hash split closure, paired with a frozen evaluation suite spanning held-out compensation peers, deduplicated masked German--English retrieval ($N{=}116$), and an automatically extracted benchmark of 849 M\&A fairness opinions (120 held-out test targets) validated via a complete 120-target independent \texttt{GPT-4.1} dual-audit (edge F1 $= 87.3\%$, Jaccard $= 77.5\%$, sparse-matrix $\kappa{=}0.873$, 99.3\% verbatim source presence).
+  \item \textbf{Mechanism analysis of the Taxonomy Trap and multi-signal Pareto frontier.} Using matched-budget ablations across both backbones (\texttt{TaxoOnly-N} and \texttt{CompanySim-NoTaxo} at 600 steps; \texttt{TaxoOnly-Q-RandNeg} at 250 and 500 steps), we provide direct experimental evidence that the negative-sampling strategy (same-sector hard negatives vs.\ cross-sector random negatives) accounts for a substantial share of code-only economic-peer, return, and institutional-ownership declines, while persistent cross-format and German--English drops under random negatives are consistent with task forgetting when multi-view and cross-lingual supervision are omitted. Combining all six signals establishes a favorable Pareto trade-off across both market comparability and fine-grained classification.
+  \item \textbf{Pre-2021 peer-label replication, econometric depth, and out-of-corpus transfer.} On held-out public firms, \texttt{CompanySim} outperforms \texttt{ETNIC-3} across four primary market endpoints (all passing Holm--Bonferroni correction) and beats OpenAI's \texttt{text-embedding-3-large} across all four, with gains persisting under 60-month Fama--MacBeth regressions with full fundamental controls, Text+Fundamentals \texttt{EV/Sales} valuation, dual-audited M\&A peers, and two-way firm $\times$ manager-quarter clustered Form~13F inference. A pre-2021 peer-label replication trained with zero post-2020 compensation-peer (P1) labels (\texttt{CompanySim-Pre2021}) reproduces all four market gains over \texttt{ETNIC-3} (24m/60m FF5, \texttt{EV/Sales}, dual-audited M\&A, and Form~13F) as well as verified post-2020 IPO retrieval. Outside the 2020 corpus, where static 2020 text networks have 0\% coverage, \texttt{CompanySim} transfers to 469 verified 2021--2025 US first-time IPOs and German-language descriptions of 77 DBAG and INDUS portfolio holdings, evaluated under both sector-to-SIC mapping and a blinded \texttt{GPT-4.1-mini} four-criterion rubric.
+\end{enumerate}
+
+% ==============================================================================
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Industry classifications and text-based peer networks.}
+Empirical finance evaluates peer definitions by how well peers explain stock returns, valuation multiples, and operating ratios \citep{bhojraj2002who,bhojraj2003line}. \citet{bhojraj2003line} showed that GICS outperforms SIC, NAICS, and Fama--French buckets, while \citet{bhojraj2002who} selected peers from accounting fundamentals via warranted multiples. Moving beyond static partitions, \citet{hoberg2010product,hoberg2016tnic} built Text-Based Network Industry Classifications (\texttt{TNIC}) from cosine similarity over screened product words in Form~10-K Item~1 descriptions, and \citet{hoberg2024scope} introduced Doc2Vec-based \texttt{ETNIC}.
+
+Other studies measure firm relatedness through revealed practitioner choices: board-selected compensation peers in DEF~14A proxies \citep{faulkender2010inside,albuquerque2013peer}, EDGAR investor co-searches \citep{lee2015search}, investment-banker fairness-opinion peers \citep{eaton2022peer,guo2023neglected}, shared analyst coverage \citep{kaustia2021common,ali2020shared}, and institutional Form~13F holdings \citep{gabaix2025asset}. In private equity, public trading comparables anchor Level-3 fair-value marks under ASC~820 and the IPEV guidelines \citep{ipev2022guidelines,bourveau2023public}, alongside public-market replication benchmarks \citep{stafford2022replicating}. CompanySim links these literatures by training neural encoders on public filings and compensation peers, then evaluating transfer against \texttt{TNIC-3}, \texttt{ETNIC-3}, and industry-plus-size controls across returns \citep{fama1973risk,fama2015five}, valuation multiples, fairness opinions, 13F co-holdings, and unlisted issuers.
+
+\paragraph{Neural company embeddings and open benchmarks.}
+Prior financial NLP work built open filing corpora such as \texttt{EDGAR-CORPUS} \citep{loukas2021edgar}, encoded Form~10-Ks with transformers to recover GICS sectors and return comovement \citep{vamvourellis2023company}, and examined sparse autoencoders on LLM company representations \citep{molinari2025sae}. For private European firms, studies have encoded corporate websites with Word2Vec, Doc2Vec, or BERT \citep{kinne2021predicting,gerling2023company2vec}. Tabular machine-learning models predict multiples from historical financials \citep{geertsema2023relative} or weight peers adaptively \citep{alvi2026adaptive}; text embeddings complement these models both jointly (Section~\ref{sec:res_capital}) and when financial statements are private.
+
+Open benchmarks remain narrow. CompanyKG \citep{cao2023companykg} distributes anonymized vectors without text, and FinMTEB \citep{tang2025finmteb} spans 64 datasets but includes only one short Wikipedia clustering task. ExioNAICS \citep{guo2025exionaics} and IndustryBench \citep{industrybench2025} score static code retrieval under BEIR protocols \citep{thakur2021beir} rather than market comparability. Evaluating modern encoders on historical markets also raises pretraining look-ahead concerns \citep{glasserman2023assessing}, which we probe through pre-2021 peer-label restriction, anonymized profiles, and company-name masking.
+
+\paragraph{Adapting 8B embedding models.}
+Modern bi-encoders \citep{reimers2019sbert,oord2018cpc} adapt 7B--8B language models via contrastive fine-tuning \citep{ma2024repllama,wang2024e5mistral,lee2025nvembed,chen2024bgem3,zhang2025qwen3embed,nvidia2026nemotron}. Practical adaptation combines LoRA \citep{hu2021lora}, GradCache for memory-efficient large batches \citep{gao2021scaling}, false-negative filtering \citep{qu2021rocketqa,zhao2024dense}, and Matryoshka Representation Learning (MRL) for compact truncation \citep{kusupati2022matryoshka}, with two-stage cross-encoder distillation \citep{hofstatter2020marginmse} as a natural extension. Narrow domain fine-tuning has been observed to hurt transfer in patent retrieval \citep{yousefiramandi2026benchmarking}; we document and analyze its counterpart in comparable-company search.
+
+% ==============================================================================
+\section{Method}
+\label{sec:method}
+
+Figure~\ref{fig:overview} summarizes the CompanySim pipeline across its three stages: public six-signal training data under corporate-group split closure, parameter-efficient contrastive adaptation with collision-masked GradCache and Matryoshka prefixes, and deterministic evaluation across public markets and out-of-corpus private equity.
+
+\begin{figure}[!tbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_overview.pdf}
+  \caption{\textbf{Overview of CompanySim.} \textbf{(I)}~We assemble 82,137 training groups across six public supervision signals (plus a pre-2021 P1 variant of 77,677 groups) and enforce corporate-group split closure via GLEIF LEIs and text hashes. \textbf{(II)}~Frozen 8B backbones (\texttt{Nemotron-3-Embed-8B} and \texttt{Qwen3-Embedding-8B}) are adapted with attention LoRA ($r{=}16$, 0.18--0.19\% tuned parameters) using length-sorted GradCache ($B{=}128$), a 7-rule in-batch false-negative mask, and nested Matryoshka InfoNCE loss at 512, 1,024, and 4,096 dimensions. \textbf{(III)}~Checkpoints are evaluated via cosine top-$K$ retrieval across core multilingual tasks, public capital markets, external suites, and verified out-of-corpus private equity.}
+  \label{fig:overview}
+\end{figure}
+
+\subsection{Six Public Supervision Signals, Provenance, and Split Closure}
+\label{sec:method_data}
+
+Comparable-company retrieval requires four capabilities: capturing economic links across industry codes, matching short summaries to long filings, aligning German and English business descriptions, and preserving fine-grained classifications for private SMEs. We assemble 82,137 training query groups across six public supervision signals, constructed solely from the \texttt{train} partition after split assignment (Table~\ref{tab:pillars}). Each group contains one query firm, one positive peer, and one hard negative.
+
+\begin{table}[!tbp]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4.0pt}
+  \caption{\textbf{Six public supervision signals in the training corpus (82,137 groups; 77,677 in the pre-2021 P1 variant).} All groups are built solely from the \texttt{train} partition after corporate-group split closure.}
+  \label{tab:pillars}
+  \begin{tabularx}{\textwidth}{@{}llrrL@{}}
+    \toprule
+    \textbf{Signal} & \textbf{Source / Annotation} & \textbf{Groups} & \textbf{Wt.} & \textbf{Positive Pair \& Format} \\
+    \midrule
+    P1: Comp.\ Peers & SEC DEF~14A + 10-K & 16,097 & 2.0 & Board-selected compensation peers (raw 10-K, profile, cross-format; 66.1\% cross-SIC in train) \\
+    P2: Multi-View & SEC 10-K $\leftrightarrow$ Gemma-4 & 8,634 & 1.2 & Same firm across raw 10-K ($\sim$6,000 chars) and anonymized $\sim$200-token profile \\
+    P3: DE--EN Pairs & Wikidata / Wiki + SEC & 12,624 & 1.5 & 11,968 parallel DE$\leftrightarrow$EN Wikipedia pairs + 656 DE Wikipedia$\to$SEC 10-K bridges \\
+    P4: Short Global & ExioNAICS (Apache 2.0) & 21,192 & 1.0 & Short global descriptions ($\sim$36 words) sharing 6-digit NAICS (978 classes) \\
+    P5: Long US Taxo. & SEC 10-K SIC-4 & 8,388 & 0.8 & Raw 10-Ks and profiles sharing 4-digit SIC (391 classes); negative pool excludes comp.\ peers \\
+    P6: German SMEs & DE Handelsregister (LLM NACE) & 15,202 & 0.6 & Statutory German purpose (\emph{Unternehmensgegenstand}) sharing 4-digit NACE (564 classes; 99.8\% LLM-annotated) \\
+    \midrule
+    \textbf{Full (6 signals)} & \texttt{CompanySim}, \texttt{CompanySim-Qwen} & \textbf{82,137} & --- & All six signals (P1--P6) \\
+    Pre-2021 P1 & \texttt{CompanySim-Pre2021} & 77,677 & --- & P2--P6 positives/splits + 11,637 $\le$2020-12-30 P1 groups (re-mined P2/P5 negs) \\
+    No-Taxonomy & \texttt{CompanySim-NoTaxo} (P1--P3 only) & 37,355 & --- & Economic peers, multi-view, and DE--EN only (no industry-code pillars) \\
+    Codes Only & \texttt{TaxoOnly-Q}, \texttt{TaxoOnly-N}, \texttt{RandNeg} & 44,782 & --- & Industry-code positives (P4--P6); \texttt{RandNeg} uses 0\% same-2-digit random negatives \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\paragraph{Profile canonicalization, compensation peers, P6 label provenance, and temporal vintage.}
+Raw Form~10-K Item~1 filings mix operational detail with legal boilerplate (capped at 6,000 characters). Using local open-weight \texttt{Gemma-4-26B-A4B-it} \citep{google2026gemma4}, we distill all 5,724 firms in our FY2020 SEC 10-K corpus into structured, name- and geography-scrubbed profiles of roughly 200 tokens (median 961 characters; 0.8\% residual name-token leak rate). Including same-firm raw-to-profile pairs (P2) and mixed-format peer pairs (P1) aligns short summaries with full filings and supplies scrubbed inputs for identifier-removal checks. For P1, we extract compensation peer groups across 7,170 SEC DEF~14A proxies (3,209 unique source CIKs after self-edge deduplication), yielding 28,968 directed in-corpus links (66.5\% cross-SIC across the full corpus; 66.1\% across the 16,097 training groups).
+
+For Pillar~6 (German SMEs), corporate business-purpose texts (\emph{Unternehmensgegenstand}) originate from public German Handelsregister disclosures, whereas 99.8\% of the 4-digit NACE labels in the processed 142,930-firm corpus are model-annotated (135,436 via \texttt{gpt-6-luna}, 7,177 via \texttt{gpt-5.4-nano-2026-03-17}, and 317 via deterministic WZ~2008 rules; 4,650 of 4,656 test rows carry model-assigned labels). Pillar~6 retrieval therefore evaluates alignment with model-annotated NACE categories over statutory German text rather than an official government NACE ground truth.
+
+In addition, the FY2020 vintage refers to the Form~10-K text gallery rather than the filing date of every compensation proxy. Auditing all 16,097 P1 training groups against proxy filing dates reveals that 14,233 (88.4\%) originate from proxy statements filed after 2022, with 11,651 (72.4\%) from 2026 and only 322 (2.0\%) from 2020 or earlier (Appendix Table~\ref{tab:app_p1_years}). Historical market tests on full \texttt{CompanySim} therefore measure retrospective cross-sectional alignment. To test directly whether post-2020 compensation-peer supervision drives market performance, we build a pre-2021 P1 training set (\texttt{CompanySim-Pre2021}): scanning historical SEC EDGAR submissions up to December~30, 2020 and extracting peer tables with \texttt{GPT-4.1-mini} recovers 11,637 P1 training groups exclusively from pre-2021 DEF~14A proxies (0.0\% post-2020 P1 labels). It retains identical P2--P6 positive pairs and corporate splits while regenerating SEC negative pools against the pre-2021 peer exclusion set (updating negatives for 8,417 of 8,634 P2 groups and 8,163 of 8,388 P5 groups; P2--P6 texts and auxiliary annotations themselves remain from the main corpus vintage).
+
+\paragraph{Split closure and negative sampling.}
+To prevent corporate-affiliate or duplicate-text leakage, we ingest the CC0 GLEIF registry (3.52M Legal Entity Identifiers forming 43,272 multi-entity groups) and run Union-Find equivalence closure over GLEIF corporate groups and exact text hashes within SEC, ExioNAICS, and Wikidata. Connected components are assigned atomically to \texttt{train} (75\%), \texttt{val} (10\%), and \texttt{test} (15\%). Manifest audits confirm zero within-corpus split overlap across group IDs and whitespace-/case-normalized hashes; two minor post-hoc edge cases (6 punctuation-stripped overlaps in P6 and 3 split-discordant Wikipedia--SEC CIK joins) are documented in Appendix~\ref{app:provenance}, and paired German--English evaluations use only deduplicated SEC-\texttt{test} CIKs ($N{=}116$).
+
+Hard negatives are sampled only within \texttt{train}. For SEC pillars (P1, P2, P5), we mine semantically similar training firms with different 4-digit SIC codes using frozen Qwen3 embeddings, excluding known compensation peers and GLEIF corporate affiliates, with same-SIC-2 and global sampling as fallbacks. Empirically, this produces same-SIC-2 negatives for 35.5\% of P1 groups, 31.4\% of P2 groups, and 31.6\% of P5 groups (Appendix Table~\ref{tab:app_neg_rates}). For P3, the 11,968 parallel Wikipedia pairs use random cross-group Wikipedia negatives, while the 656 Wikipedia-to-SEC bridges draw from the SEC negative pool (1.6\% same-2-digit overall). For P4 and P6, 100\% of negatives are drawn from the same 2-digit sector with a different fine-grained code. To test the role of the negative-sampling strategy, we build a matched counterfactual dataset (\texttt{train\_query\_\allowbreak groups\_randneg.parquet}) replacing all P4--P6 hard negatives with uniform random training firms from different 2-digit sectors (0.0\% same-2-digit).
+
+\subsection{Backbones, LoRA, GradCache, and Matryoshka Loss}
+\label{sec:method_arch}
+
+We adapt two open-weight 8B embedding models with 4,096-dimensional outputs: \texttt{Nemotron-3-\allowbreak Embed-8B-BF16} \citep{nvidia2026nemotron} (bidirectional attention, \texttt{"query: "} and \texttt{"passage: "} prefixes, FP32 mean pooling) and \texttt{Qwen3-\allowbreak Embedding-8B} \citep{zhang2025qwen3embed} (causal attention, task-prefixed queries, FP32 last-token pooling). We freeze all base weights and attach BF16 LoRA adapters \citep{hu2021lora} to the four self-attention projections (\texttt{q}, \texttt{k}, \texttt{v}, \texttt{o}; $r{=}16$, $\alpha{=}32$, dropout 0.05), updating 14.5M parameters (0.18\%) on Nemotron and 15.3M (0.19\%) on Qwen3.
+
+Because contrastive training over 768-token filings is memory-bound, we use three-pass GradCache \citep{gao2021scaling} with deterministic RNG replay and length-sorted micro-batches (12,288-token budget) at effective batch size $B{=}128$ queries (256 in-batch passages). To avoid false negatives inside a batch \citep{qu2021rocketqa}, we mask any in-batch candidate sharing an entity ID, query group, GLEIF corporate group, text hash, training peer edge, duplicate text, or fine industry code whenever that code is populated on both query and candidate (which applies across SEC and taxonomy pillars alike, including \texttt{CompanySim-NoTaxo}).
+
+To support compact vector indexes without retraining, we optimize a nested Matryoshka InfoNCE loss \citep{oord2018cpc,kusupati2022matryoshka}, which trains the first 512 and 1,024 coordinates of each 4,096d vector to act as standalone L2-normalized embeddings. With prefix dimensions $\mathcal{M} = \{512, 1024, 4096\}$, weights $(0.2, 0.4, 0.4)$, temperature $\tau{=}0.04$, and signal weights $\omega_i$ (Table~\ref{tab:pillars}), we minimize
+\begin{equation}
+  \mathcal{L} = \frac{1}{\sum_{i=1}^{B} \omega_i} \sum_{i=1}^{B} \omega_i \sum_{k \in \mathcal{M}} w_k \left( - \log \frac{\exp\!\big(s^{(k)}(q_i, p_i)\big)}{\exp\!\big(s^{(k)}(q_i, p_i)\big) + \sum_{j \in \mathcal{V}_i} \exp\!\big(s^{(k)}(q_i, d_j)\big)} \right),
+  \label{eq:mrl}
+\end{equation}
+where $s^{(k)}(q, d) = \mathbf{e}^{(k)}(q)^\top \mathbf{e}^{(k)}(d) / \tau$, $p_i$ is query $i$'s positive, and $\mathcal{V}_i$ is its unmasked negative set.
+
+\subsection{Evaluated Models and Controlled Ablation Suite}
+\label{sec:method_models}
+
+We compare three baseline families against nine adapted checkpoints spanning both backbones and controlled ablations. Baselines include classical and finance benchmarks (\texttt{SIC-4}, \texttt{SIC-4+Size}, \texttt{BM25} \citep{robertson2009bm25}, and Hoberg--Phillips \texttt{TNIC-3} and \texttt{ETNIC-3}), compact open encoders (\texttt{bge-m3} \citep{chen2024bgem3} and \texttt{FinLang-Investopedia} \citep{finlang2024investopedia}), and OpenAI's proprietary APIs (\texttt{OpenAI-3-S} at 1,536d and \texttt{OpenAI-3-L} at 512d, 1,024d, and 3,072d \citep{openai2024embeddings}, passed full stored descriptions up to 6,000 characters). Our open-weight 8B models are:
+\begin{itemize}
+  \item \texttt{Base-N} and \texttt{Base-Q}: unadapted \texttt{Nemotron-3-Embed-8B} and \texttt{Qwen3-Embedding-8B}.
+  \item \texttt{CompanySim} (primary model, \texttt{Nemotron-3-Embed-8B}) and \texttt{CompanySim-Qwen} (Apache-2.0 variant, \texttt{Qwen3-Embedding-8B}): six-signal adaptation (P1--P6) for 600 steps (76,800 query draws; peak LR $1.0{\times}10^{-5}$ for Nemotron, $1.5{\times}10^{-5}$ for Qwen3).
+  \item \texttt{CompanySim-Pre2021}: pre-2021 peer-label replication on \texttt{Nemotron-3-Embed-8B} using identical schedule (600 steps) and P2--P6 positive pairs/splits, with 11,637 $\le$2020-12-30 P1 groups (77,677 total groups).
+  \item \texttt{TaxoOnly-Q} (@250, @500) and \texttt{TaxoOnly-Q-\allowbreak RandNeg} (@250, @500): \texttt{Qwen3-\allowbreak Embedding-8B} trained on P4--P6 only (44,782 groups) with original hard negatives versus 0\% same-2-digit random negatives.
+  \item \texttt{TaxoOnly-N@600} and \texttt{CompanySim-\allowbreak NoTaxo@600}: matched-budget 600-step ablations on \texttt{Nemotron-3-Embed-8B} isolating taxonomy-only (P4--P6) versus non-taxonomy (P1--P3, 37,355 groups) supervision.
+\end{itemize}
+
+% ==============================================================================
+\section{Evaluation Design}
+\label{sec:setup}
+
+Table~\ref{tab:eval_overview} summarizes our evaluation suite across retrieval, empirical finance, external benchmarks, and out-of-corpus private equity. Detailed sample flows, pre-winsorization filters, econometric specifications, and construction rules appear in Appendix~\ref{app:provenance}.
+
+\begin{table}[!tbp]
+  \centering
+  \caption{\textbf{Overview of the CompanySim evaluation suite.} Retrieval tests score held-out \texttt{test} queries against full galleries (plus unseen-candidate cold-start checks). Primary capital-market benchmarks evaluate all models on identical common-support focal cohorts.}
+  \label{tab:eval_overview}
+  \resizebox{\textwidth}{!}{%
+  \setlength{\tabcolsep}{4.0pt}
+  \begin{tabular}{@{}lllllc@{}}
+    \toprule
+    \textbf{Benchmark} & \textbf{Question Tested} & \textbf{Data Source} & \textbf{Test $N$} & \textbf{Metric} & \textbf{In Train?} \\
+    \midrule
+    Comp.\ Peers (All / x-SIC) & Recover board-selected peers from 10-Ks & SEC DEF~14A & 356 / 335 & NDCG@10 & Yes (train) \\
+    Cross-Format (Prof.$\to$10-K) & Match 200-token profiles to raw 10-Ks & Gemma-4 + 10-K & 356 & NDCG@10 & Yes (train) \\
+    DE$\to$EN Identity & Match same firm across German \& English & Wikidata / Wiki & 1,233 & Recall@1 & Yes (train) \\
+    Masked DE $\to$ US Peers & Find US 10-K peers from masked DE Wiki & Wiki DE + DEF~14A & 116 (dedup.) & NDCG@10 & Bridge (P3) \\
+    ExioNAICS / German SMEs & Retrieve NAICS-6 / LLM-annotated NACE-4 & ExioNAICS / DE-HR & 2,087 / 4,619 & Graded NDCG & Yes (train) \\
+    \midrule
+    FF5 Return Comovement & Do peers co-move after factor controls? & Yahoo + FF5 & 293 (24m \& 60m) & FF5 Corr., FM & No \\
+    EV/Sales \& P/B Multiples & Do peers predict multiples (+Fundamentals)? & SEC XBRL + MCap & 227 / 251 & $R^2_{\text{OOS}}$, MdAPE & No \\
+    Operating Fundamentals & Do peers share margins, ROA, and R\&D? & SEC XBRL & 126--421 & Pearson $r^2$ & No \\
+    M\&A Fairness Opinions & Recover GPT-4.1 dual-audited banker comps & SEC DEFM14A/14D9 & 120 (96 aud.\ non-SPAC) & NDCG@10 & No \\
+    Form 13F Co-Holdings & Do institutions co-hold retrieved peers? & SEC Form~13F & 398 (full \& $\le$250) & Graded NDCG & No \\
+    \midrule
+    External NLP \& GICS & Transfer to unseen public suites & S\&P~500 / FinMTEB / IB & 60 / 4.6k / 12.4k & 1-NN / V-M / NDCG & 0--4.3\% \\
+    Market Geometry Maps & Organize 25--26 S\&P~100 \& DAX~40 (DE) & 25--26 10-K / DE Wiki & 100 / 40 & Silhouette, 1-NN & Partial \\
+    \midrule
+    Verified 2021--25 US IPOs & Find public comps from pre-IPO 424B4 text & SEC 424B4 / DEF~14A / YF & 469 (108 / 254 / 116) & NDCG, FF5, EV/S & No (0\%) \\
+    DBAG \& INDUS (DE $\to$ US) & Map 77 German descriptions to US comps & DBAG / INDUS (DE) & 77 (73 map; 77 LLM) & P@5, 4-Crit.\ Rubric & No (0\% US) \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+\paragraph{Metric definitions.}
+We briefly define each evaluation metric once:
+\begin{itemize}
+  \item \textbf{NDCG@10 and Recall@1:} Normalized Discounted Cumulative Gain at rank~10 scores top-10 ranking quality with heavier weight near rank~1 (exponential gains $2^{\text{rel}}-1$ for graded taxonomy hierarchies). Recall@1 is the share of queries whose rank-1 match is correct.
+  \item \textbf{FF5-residualized return correlation:} Following \citet{fama2015five}, we estimate pre-formation five-factor betas over 2019--2020 monthly excess returns, then compute post-formation residual return correlations between each focal firm and its top-10 peers over both 24 months (2021--2022) and 60 months (2021--2025). For 2021--2025 first-time IPOs without pre-2021 trading history, Section~\ref{sec:res_pe} and Appendix~\ref{app:provenance} compute in-sample FF5 residuals over available post-IPO months (Feb~2021--Dec~2025).
+  \item \textbf{Fama--MacBeth regressions:} Following \citet{fama1973risk}, we run contemporaneous monthly cross-sectional regressions of focal-firm residual returns on peer-portfolio returns to measure relatedness, testing mean monthly adjusted $R^2$, 5-fold cross-validated out-of-sample $R^2$, and slope differences via Newey--West HAC standard errors \citep{newey1987simple}.
+  \item \textbf{Held-out log-multiple prediction ($R^2_{\text{OOS}}$ and MdAPE):} Each firm's log \texttt{EV/Sales} or \texttt{P/B} ratio is predicted by its top-10 peer median (and, in Section~\ref{sec:res_capital}, jointly with accounting fundamentals via ridge regression fit on non-test firms, \texttt{train+val}, $N{=}1{,}985$ for \texttt{EV/Sales} and $N{=}2{,}072$ for \texttt{P/B}, using full-gallery peer medians). $R^2_{\text{OOS}} = 1 - \text{SSE}/\text{SST}$ measures cross-sectional variance explained relative to the test mean, while MdAPE is median absolute percentage error on exponentiated levels.
+  \item \textbf{Form~13F institutional co-holdings:} Following \citet{gabaix2025asset}, each issuer is represented by its L2-normalized TF-IDF institutional ownership vector across SEC Form~13F filings. We evaluate both \emph{full-sample institutional co-holdings} (all filers) and \emph{breadth-filtered institutional co-holdings} ($\le 250$ corpus issuers per manager-quarter, used as an imperfect proxy for active management).
+\end{itemize}
+
+\paragraph{Deterministic scoring, retrospective scope, and statistical inference.}
+Core retrieval, primary capital-market, and verified IPO tables (Tables~\ref{tab:trap_ablation}--\ref{tab:sigtests}, \ref{tab:pe_bench}, and~\ref{tab:app_dim_scaling}) are computed through deterministic scoring scripts using fixed candidate/affiliate exclusions, lexicographic tie-breaking (\texttt{np.lexsort}), and uniform 10,000-draw inference. Auxiliary diagnostics on anonymized profiles (Table~\ref{tab:anon_gemma}) and operating fundamentals (Table~\ref{tab:app_fundamentals}) retain their matched HP-overlap canonicalization cohorts. Displayed values are rounded to one decimal place; differences are calculated from unrounded scores and may therefore differ by 0.1\,pp from arithmetic differences of printed entries.
+
+Because our 8B base models were pretrained in 2025--2026, auxiliary pillars (P2--P6) postdate 2020, and FY2020 Form~10-Ks extend into early 2021, all historical market tests remain retrospective benchmarks rather than live point-in-time trading tests, though \texttt{CompanySim-Pre2021} eliminates post-2020 compensation-peer (P1) label leakage. For our \emph{four primary comparisons} between \texttt{CompanySim} (1,024d) and \texttt{ETNIC-3} (24m FF5 return comovement, \texttt{EV/Sales} $R^2_{\text{OOS}}$, held-out fairness-opinion NDCG@10, and full-sample Form~13F NDCG@10), we apply Holm--Bonferroni family-wise error control at $\alpha{=}0.05$; all other model, horizon, dimension, and robustness contrasts are exploratory. Return gaps are tested via 10,000-draw circular calendar-month block bootstraps (block length~3; \citealp{politis1992circular,politis1994stationary}). When zero of 10,000 draws cross zero, we report the finite Monte Carlo resolution bound $p_{\text{MC}} = 2/10{,}001 = 0.0002$ (reflecting resample resolution rather than an exact analytical bound). Valuation differences use 10,000-draw paired firm bootstraps; retrieval uses paired $t$-tests with 10,000-draw CIs; and Form~13F adds a 500-draw two-way firm $\times$ manager-quarter cluster bootstrap to account for shared institutional investors.
+
+% ==============================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Disentangling the Taxonomy Trap and Multi-Signal Pareto Frontier}
+\label{sec:res_trap}
+
+Controlled ablations across both backbones, matched budgets, and alternative negative-sampling schemes isolate why code-only fine-tuning degrades economic and multilingual comparability (Figure~\ref{fig:tax_trap}; Table~\ref{tab:trap_ablation}).
+
+\begin{figure}[!tbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_taxonomy_trap_ablation.pdf}
+  \caption{\textbf{Mechanism analysis of the Taxonomy Trap and multi-signal Pareto frontier (1,024d, $\Delta$ vs.\ own base model).} \textbf{(a) Qwen3 hard vs.\ random negatives (250 steps):} Replacing same-sector hard negatives (\texttt{TaxoOnly-Q}) with 0\% same-2-digit random negatives (\texttt{TaxoOnly-Q-RandNeg}) eliminates the overall compensation-peer loss (Table~\ref{tab:trap_ablation}) and recovers 43--73\% of cross-SIC, Form~13F, and FF5-60m declines, while leaving cross-format and \texttt{DE$\to$EN} forgetting unchanged. \textbf{(b) Nemotron matched 600-step ablation:} Code-only training (\texttt{TaxoOnly-N}) replicates the Taxonomy Trap on bidirectional Nemotron. Removing taxonomy pillars (\texttt{CompanySim-NoTaxo}) boosts in-distribution P1--P3 tasks but drops sharply on German SMEs ($-12.8$\,pp) and S\&P~500 GICS Sub-Industry NDCG@10.}
+  \label{fig:tax_trap}
+\end{figure}
+
+\begin{table}[!tbp]
+  \centering
+  \caption{\textbf{Controlled Taxonomy Trap and Pareto-frontier ablation suite (1,024d, all values in \%).} Qwen3 block isolates hard negatives (\texttt{TaxoOnly-Q}) versus 0\% same-2-digit random negatives (\texttt{RandNeg}) at 250 and 500 steps. Nemotron block compares code-only (\texttt{TaxoOnly-N}), non-taxonomy (\texttt{CompanySim-NoTaxo}), and full six-signal (\texttt{CompanySim}) at matched 600-step budgets (76,800 draws). Note that \texttt{S\&P Sub NDCG} reports held-out GICS Sub-Industry NDCG@10 (Table~\ref{tab:external_bench} reports 1-NN). Best per backbone block in \textbf{bold}.}
+  \label{tab:trap_ablation}
+  \resizebox{\textwidth}{!}{%
+  \setlength{\tabcolsep}{3.3pt}
+  \begin{tabular}{@{}lcccccccccc@{}}
+    \toprule
+    \textbf{Model (1,024d)} & \textbf{Comp.} & \textbf{x-SIC} & \textbf{P$\to$10-K} & \textbf{DE$\to$EN} & \textbf{DE-HR} & \textbf{S\&P Sub} & \textbf{FinMTEB} & \textbf{FF5 60m} & \textbf{M\&A 120} & \textbf{13F Full} \\
+    & \textbf{(356)} & \textbf{(335)} & \textbf{(356)} & \textbf{(R@1)} & \textbf{(4.6k)} & \textbf{NDCG (54)} & \textbf{(V-Meas)} & \textbf{(293)} & \textbf{(Aud.\ 96)} & \textbf{(398)} \\
+    \midrule
+    \texttt{Base-Q} & 21.5 & 13.2 & 17.3 & 93.3 & 42.5 & 58.7 & 67.8 & 16.8 & 23.6 (27.0) & 50.7 \\
+    \texttt{TaxoOnly-Q@250} (hard neg.) & 19.2 & 9.4 & 12.4 & 75.6 & 56.3 & 67.8 & 77.8 & 15.3 & 22.6 (26.8) & 47.5 \\
+    \texttt{TaxoOnly-Q-RandNeg@250} & 21.9 & 11.0 & 12.8 & 75.1 & 56.9 & 69.2 & 80.7 & 16.4 & 23.9 (28.0) & 49.2 \\
+    \texttt{TaxoOnly-Q@500} (hard neg.) & 19.1 & 10.0 & 11.1 & 68.8 & 57.4 & 69.5 & \textbf{80.8} & 14.5 & 23.2 (27.2) & 47.0 \\
+    \texttt{TaxoOnly-Q-RandNeg@500} & 21.5 & 10.9 & 11.8 & 66.3 & \textbf{58.5} & \textbf{71.2} & 77.3 & 15.9 & 23.9 (27.5) & 48.2 \\
+    \texttt{CompanySim-Qwen@600} (6 signals) & \textbf{32.8} & \textbf{19.1} & \textbf{27.7} & \textbf{98.7} & 54.1 & 69.7 & 80.5 & \textbf{18.8} & \textbf{30.4 (35.6)} & \textbf{55.8} \\
+    \midrule
+    \texttt{Base-N} & 21.9 & 12.1 & 17.3 & 98.7 & 38.1 & 51.2 & 61.8 & 16.1 & 20.5 (23.7) & 52.4 \\
+    \texttt{TaxoOnly-N@600} (P4--P6) & 19.8 & 9.9 & 14.0 & 95.5 & \textbf{62.5} & \textbf{73.9} & 77.3 & 15.4 & 21.5 (25.1) & 48.4 \\
+    \texttt{CompanySim-NoTaxo@600} (P1--P3) & \textbf{38.0} & \textbf{24.0} & \textbf{31.9} & \textbf{98.9} & 44.1 & 66.7 & 69.6 & \textbf{18.9} & 27.7 (32.2) & \textbf{58.3} \\
+    \texttt{CompanySim@600} (6 signals) & 35.5 & 21.5 & 30.6 & \textbf{98.9} & 56.9 & 71.4 & \textbf{77.4} & 18.8 & \textbf{28.3 (33.1)} & 56.7 \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+\paragraph{Backbone replication at matched compute.}
+The Taxonomy Trap is not specific to causal Qwen3 or early stopping. Training bidirectional \texttt{Nemotron-3-Embed-8B} solely on P4--P6 for the full 600 steps (\texttt{TaxoOnly-N@600}) lifts German Handelsregister by $+24.4$\,pp (38.1\% to 62.5\%), held-out S\&P~500 GICS Sub-Industry NDCG@10 by $+22.7$\,pp (51.2\% to 73.9\%), and ExioNAICS by $+9.0$\,pp. Yet relative to \texttt{Base-N}, it significantly degrades compensation peers ($-2.1$\,pp, $p{=}0.013$), cross-SIC peers ($-2.2$\,pp, $p{=}0.0022$), cross-format \texttt{P$\to$10-K} ($-3.3$\,pp, $p{=}0.0003$), Form~13F co-holdings ($-4.0$\,pp, $p < 10^{-13}$), and 60-month FF5 return comovement ($-0.8$\,pp, $p_{\text{MC}}{=}0.0082$), while lowering \texttt{DE$\to$EN} identity by $-3.2$\,pp (98.7\% to 95.5\%, milder than Qwen3's $-17.8$\,pp drop). As on Qwen3, \texttt{TaxoOnly-N} does not degrade standalone \texttt{EV/Sales} ($49.6\%$ vs.\ $42.4\%$, $p{=}0.11$) or M\&A ($+1.1$\,pp, $p{=}0.58$).
+
+\paragraph{Separating negative-sampling repulsion from task forgetting.}
+Replacing same-sector hard negatives with 0\% same-2-digit random negatives on Qwen3 (\texttt{TaxoOnly-Q-RandNeg@250} vs.\ \texttt{TaxoOnly-Q@250}) directly tests the effect of the negative-sampling strategy. At step~250, switching to random negatives eliminates the overall compensation-peer loss ($+2.8$\,pp, 19.2\% to 21.9\%, $p < 10^{-7}$, matching \texttt{Base-Q}), recovers 42.9\% of the cross-SIC loss ($+1.6$\,pp, $p < 10^{-4}$), 55.5\% of the Form~13F loss ($+1.8$\,pp, $p < 10^{-7}$), and 73.0\% of the FF5-60m loss ($+1.2$\,pp, $p_{\text{MC}}{=}0.0002$), while lifting \texttt{EV/Sales} $R^2_{\text{OOS}}$ by $+5.6$\,pp ($p{=}0.023$). At step~500, \texttt{RandNeg} still removes the compensation-peer drop ($+2.3$\,pp) and recovers 58.9\% of the FF5-60m drop, while recovery moderates to 28.2\% on cross-SIC and 34.4\% on 13F, consistent with additional contributions from same-code positive clustering and in-batch negatives as training continues. Cross-format \texttt{P$\to$10-K} ($12.8\%$ vs.\ $12.4\%$, $p{=}0.13$) and \texttt{DE$\to$EN} identity ($75.1\%$ vs.\ $75.6\%$; $66.3\%$ vs.\ $68.8\%$ at step~500), however, remain depressed under random negatives, consistent with task forgetting when multi-view and cross-lingual supervision are omitted.
+
+\paragraph{The multi-signal Pareto frontier.}
+Training on P1--P3 without taxonomy pillars (\texttt{CompanySim-\allowbreak NoTaxo@600}) pushes in-distribution P1--P3 metrics and 13F even higher than six-signal \texttt{CompanySim} (compensation peers 38.0\% vs.\ 35.5\%; cross-SIC 24.0\% vs.\ 21.5\%; 13F 58.3\% vs.\ 56.7\%), because all 76,800 query draws focus on P1--P3. However, dropping taxonomy supervision severely weakens private-SME and external industry benchmarks, lowering German Handelsregister by $-12.8$\,pp (44.1\% vs.\ 56.9\%), FinMTEB by $-7.9$\,pp (69.6\% vs.\ 77.4\%), IndustryBench NAICS-6 by $-6.4$\,pp, and S\&P~500 GICS NDCG@10 by $-4.7$\,pp. On zero-shot M\&A (27.7\% vs.\ 28.3\%, $p{=}0.45$) and \texttt{EV/Sales} (53.0\% vs.\ 53.6\%, $p{=}0.74$), \texttt{CompanySim-NoTaxo} sits slightly below \texttt{CompanySim} within sampling noise. Joint six-signal training does not eliminate all trade-offs against single-objective specialists (for example, \texttt{TaxoOnly-N} still leads on German Handelsregister by $+5.6$\,pp), but achieves a strong Pareto balance across market comparability and fine-grained classification.
+
+\subsection{Core Retrieval, Matryoshka Compression, and German--English Transfer}
+\label{sec:res_core}
+
+Table~\ref{tab:core_results} reports primary 1,024-dimensional core retrieval scores (full 512d/1,024d/4,096d dimension scaling appears in Appendix Table~\ref{tab:app_dim_scaling}).
+
+\begin{table}[!tbp]
+  \centering
+  \caption{\textbf{Core retrieval on frozen \texttt{test} splits at matched 1,024d (all values in \%, NDCG@10 unless noted).} \texttt{Comp.}: raw 10-K compensation peers ($N{=}356$); \texttt{x-SIC}: cross-SIC relevance over full gallery ($N{=}335$); \texttt{Cold}: unseen \texttt{test}$\to$\texttt{test} ($N{=}288$); \texttt{P$\to$10-K}: profile querying 10-Ks ($N{=}356$); \texttt{Exio.}: ExioNAICS ($N{=}2,087$); \texttt{DE-HR}: German SMEs ($N{=}4,619$); \texttt{DE$\to$EN}: Recall@1 ($N{=}1,233$); \texttt{DE-Mask / EN-Mask}: paired company-name-masked German vs.\ English Wikipedia querying US 10-K peers on deduplicated SEC-\texttt{test} CIKs ($N{=}116$). Best per column in \textbf{bold}.}
+  \label{tab:core_results}
+  \resizebox{\textwidth}{!}{%
+  \setlength{\tabcolsep}{3.8pt}
+  \begin{tabular}{@{}lccccccccc@{}}
+    \toprule
+    \textbf{Model (1,024d$^*$)} & \textbf{Comp.} & \textbf{x-SIC} & \textbf{Cold t$\to$t} & \textbf{P$\to$10-K} & \textbf{Exio.} & \textbf{DE-HR} & \textbf{DE$\to$EN} & \textbf{DE-Mask} & \textbf{EN-Mask} \\
+    & \textbf{(356)} & \textbf{(335)} & \textbf{(288)} & \textbf{(356)} & \textbf{(2,087)} & \textbf{(4,619)} & \textbf{(R@1)} & \textbf{(116)} & \textbf{(116)} \\
+    \midrule
+    \texttt{bge-m3} & 10.9 & 6.2 & --- & 10.1 & 14.9 & 33.7 & 98.7 & --- & --- \\
+    \texttt{OpenAI-3-S} (1536d)$^*$ & 17.3 & 9.9 & 23.8 & 17.9 & 16.8 & 42.0 & 98.9 & 13.5 & 14.0 \\
+    \texttt{OpenAI-3-L} (1024d) & 18.6 & 10.5 & 23.6 & 18.9 & 18.9 & 46.9 & \textbf{99.0} & 17.3 & 16.9 \\
+    \texttt{OpenAI-3-L} (3072d)$^*$ & 18.9 & 11.0 & 24.1 & 19.4 & 18.9 & 47.0 & 98.9 & 17.8 & 17.3 \\
+    \midrule
+    \texttt{Base-Q} & 21.5 & 13.2 & 32.7 & 17.3 & 21.1 & 42.5 & 93.3 & 16.8 & 20.6 \\
+    \texttt{Base-N} & 21.9 & 12.1 & 30.5 & 17.3 & 17.9 & 38.1 & 98.7 & 15.7 & 18.5 \\
+    \texttt{TaxoOnly-Q@250} & 19.2 & 9.4 & 30.2 & 12.4 & 25.2 & 56.3 & 75.6 & 14.5 & 16.9 \\
+    \texttt{TaxoOnly-N@600} & 19.8 & 9.9 & 32.6 & 14.0 & \textbf{26.9} & \textbf{62.5} & 95.5 & 13.9 & 11.2 \\
+    \midrule
+    \texttt{CompanySim-Qwen} & 32.8 & 19.1 & 47.4 & 27.7 & 24.9 & 54.1 & 98.7 & 22.5 & 24.5 \\
+    \texttt{CompanySim-Pre2021} & 34.7 & 20.5 & 47.8 & \textbf{30.9} & 26.2 & 57.9 & 98.9 & 27.8 & 25.4 \\
+    \textbf{\texttt{CompanySim}} (512d)$^*$ & 35.4 & \textbf{21.8} & 47.8 & 29.9 & 25.5 & 56.2 & 98.8 & 26.7 & 21.9 \\
+    \textbf{\texttt{CompanySim}} (1024d) & \textbf{35.5} & 21.5 & \textbf{50.1} & 30.6 & 26.1 & 56.9 & 98.9 & \textbf{28.3} & \textbf{26.8} \\
+    \bottomrule
+  \end{tabular}%
+  }
+  \vspace{2pt}
+  {\scriptsize $^*$All rows use 1,024d except where noted. \texttt{bge-m3} comes from the standalone base-model run; OpenAI \texttt{DE-Mask}/\texttt{EN-Mask} come from the paired 116-firm OpenAI evaluation (on \texttt{DE$\to$EN} identity, $N{=}1{,}233$, single-step rounded scores from exact hit counts are 99.0\% [1,221/1,233] for \texttt{OpenAI-3-L} 1,024d and \texttt{CompanySim} 4,096d vs.\ 98.9\% [1,220/1,233] for \texttt{CompanySim} 1,024d, \texttt{CompanySim-Pre2021}, \texttt{OpenAI-3-S}, and \texttt{OpenAI-3-L} 3,072d).}
+\end{table}
+
+\paragraph{Compensation peers, cold-start, and Matryoshka scaling.}
+Six-signal adaptation raises \texttt{Base-N} compensation-peer NDCG@10 from 21.9\% to 35.5\% at 1,024d ($+13.6$\,pp) and lifts cross-SIC retrieval from 12.1\% to 21.5\%, roughly double \texttt{OpenAI-3-L} (10.5\% at 1,024d; 11.0\% at 3,072d). Restricting both queries and candidates to unseen \texttt{test} firms ($N{=}288$) confirms that gains do not rely on seen training candidates: \texttt{CompanySim} reaches 50.1\% NDCG@10 versus 30.5\% for \texttt{Base-N} and 23.6\% for \texttt{OpenAI-3-L}. Matryoshka truncation to 512d (an eightfold storage reduction from 4,096d) preserves 99.8\% of full-width compensation-peer accuracy (35.35\% vs.\ 35.42\% unrounded, Figure~\ref{fig:mrl_cl}a) and outperforms every full-width open base model and 3,072d \texttt{OpenAI-3-L}.
+
+\paragraph{Cross-format alignment and deduplicated masked German--English transfer.}
+Multi-view supervision lifts cross-format \texttt{P$\to$10-K} retrieval from 17.3\% to 30.6\% at 1,024d ($+11.6$\,pp over \texttt{OpenAI-3-L}; Figure~\ref{fig:mrl_cl}b). On our clean deduplicated sample of 116 SEC-\texttt{test} firms with parallel German and English Wikipedia pages, replacing all company names with language-matched placeholders (\emph{``Das Unternehmen''} and \emph{``The company''}) tests whether cross-lingual gains depend on entity-name strings. Before adaptation, masked German trails masked English on \texttt{Base-N} (15.7\% vs.\ 18.5\%), and \texttt{OpenAI-3-L} scores 17.3\% versus 16.9\%. After adaptation, \texttt{CompanySim} raises masked German retrieval by $+12.6$\,pp to 28.3\% (and 35.1\% unmasked), beating masked \texttt{OpenAI-3-L} by $+11.0$\,pp. Comparing masked German (28.3\%) against masked English (26.8\%) on \texttt{CompanySim}, we find no statistically significant difference ($\Delta{=}+1.5$\,pp, 95\% CI [$-2.0$, $+4.9$], $p{=}0.40$). On \texttt{DE$\to$EN} identity Recall@1 ($N{=}1{,}233$), \texttt{OpenAI-3-L} at 1,024d reaches 99.0\% (1,221/1,233) versus 98.9\% (1,220/1,233) for \texttt{CompanySim} at 1,024d (and 99.0\%, 1,221/1,233, at 4,096d), while \texttt{CompanySim} leads German Handelsregister SMEs by $+10.0$\,pp (56.9\% vs.\ 46.9\%).
+
+\begin{figure}[!tbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig4_matryoshka_and_crosslingual.pdf}
+  \caption{\textbf{Matryoshka scaling, cross-format, and German--English retrieval (test).} \textbf{(a)}~\texttt{CompanySim} retains 99.8\% of full-width compensation-peer NDCG@10 at 512d and outperforms both open base models and \texttt{OpenAI-3-L} (512d--3,072d) across all widths (1,024d points match Table~\ref{tab:core_results}; 512d/4,096d points for non-primary models use the multi-width evaluation run). \textbf{(b)}~Among the seven plotted systems at 1,024d, \texttt{CompanySim} leads cross-format and deduplicated masked \texttt{DE$\to$US} retrieval ($N{=}116$), sits one query behind \texttt{OpenAI-3-L} on \texttt{DE$\to$EN} identity (98.9\% vs.\ 99.0\%; \texttt{CompanySim} at 4,096d matches \texttt{OpenAI-3-L} at 1,024d at 99.0\%), and trails only code-only \texttt{TaxoOnly-N} on German SMEs (Table~\ref{tab:core_results} also reports \texttt{CompanySim-Pre2021}).}
+  \label{fig:mrl_cl}
+\end{figure}
+
+\subsection{Capital Markets, Pre-2021 Replication, Econometrics, and Dual-Audited M\&A}
+\label{sec:res_capital}
+
+Across our four primary comparisons against \texttt{ETNIC-3} at 1,024d, \texttt{CompanySim} passes Holm--Bonferroni correction at $\alpha{=}0.05$ on every endpoint (Tables~\ref{tab:public_firms} and~\ref{tab:sigtests}; Figure~\ref{fig:capital}). In addition, \texttt{CompanySim-Pre2021} (trained with zero post-2020 compensation-peer labels) reproduces every primary market gain over \texttt{ETNIC-3}.
+
+\begin{table}[!tbp]
+  \centering
+  \caption{\textbf{Common-support public-firm capital-market validation at 1,024d (all values in \%).} All columns evaluate identical held-out \texttt{test} cohorts across every model. \texttt{FF5 24m / 60m}: pre-formation five-factor residual correlation over 2021--2022 and 2021--2025 ($N{=}293$); \texttt{EV/Sales} ($N{=}227$) and \texttt{P/B} ($N{=}251$): pure peer-median $R^2_{\text{OOS}}$ and MdAPE; \texttt{M\&A Test}: all 120 targets / 106 ETNIC-covered / 96 \texttt{GPT-4.1} dual-audited non-SPAC targets; \texttt{13F}: full-sample / breadth $\le 250$ ($N{=}398$). Full 512d/4,096d rows appear in Appendix Table~\ref{tab:app_dim_scaling}. Best per column in \textbf{bold}.}
+  \label{tab:public_firms}
+  \resizebox{\textwidth}{!}{%
+  \setlength{\tabcolsep}{3.4pt}
+  \begin{tabular}{@{}lccccccccc@{}}
+    \toprule
+    \textbf{Model / Baseline (1,024d$^*$)} & \textbf{EW 24m} & \textbf{FF5 24m} & \textbf{FF5 60m} & \textbf{EV/S $R^2_{\text{OOS}}$} & \textbf{EV/S MdAPE$\downarrow$} & \textbf{P/B $R^2_{\text{OOS}}$} & \textbf{M\&A Test NDCG@10} & \textbf{13F Full} & \textbf{13F $\le$250} \\
+    & \textbf{(313)} & \textbf{(293)} & \textbf{(293)} & \textbf{(227)} & \textbf{(227)} & \textbf{(251)} & \textbf{120 / 106 ETNIC / 96 Aud.} & \textbf{(398)} & \textbf{(398)} \\
+    \midrule
+    \texttt{SIC-4 + Size} & 20.7 & 14.1 & 13.6 & 38.7 & 62.2 & 39.2 & 6.9 / 7.4 / 8.5 & 44.7 & 18.1 \\
+    \texttt{TNIC-3} & 25.8 & 17.6 & 17.7 & 41.5 & 63.1 & 35.2 & 17.8 / 20.2 / 21.1 & 48.7 & 24.3 \\
+    \texttt{ETNIC-3} & 25.4 & 16.8 & 16.7 & 42.7 & 58.2 & 40.3 & 21.2 / 24.0 / 24.2 & 50.7 & 25.2 \\
+    \midrule
+    \texttt{OpenAI-3-S} (1536d)$^*$ & 22.7 & 14.3 & 14.4 & 34.1 & 64.5 & 37.1 & 17.8 / 19.8 / 21.3 & 48.8 & 22.5 \\
+    \texttt{OpenAI-3-L} (1024d) & 24.0 & 15.9 & 15.5 & 39.7 & 64.2 & 38.8 & 19.0 / 21.0 / 22.2 & 49.6 & 23.4 \\
+    \texttt{OpenAI-3-L} (3072d)$^*$ & 24.0 & 16.1 & 15.7 & 37.9 & 64.4 & 40.2 & 18.5 / 20.2 / 21.9 & 50.0 & 23.7 \\
+    \midrule
+    \texttt{Base-Q} & 25.6 & 17.1 & 16.8 & 40.3 & 57.7 & 37.3 & 23.6 / 25.6 / 27.0 & 50.7 & 24.1 \\
+    \texttt{Base-N} & 25.0 & 16.2 & 16.1 & 42.4 & 59.5 & 41.5 & 20.5 / 22.3 / 23.7 & 52.4 & 25.7 \\
+    \texttt{TaxoOnly-Q@250} & 22.8 & 15.1 & 15.3 & 41.0 & 63.1 & 39.2 & 22.6 / 24.7 / 26.8 & 47.5 & 22.0 \\
+    \texttt{TaxoOnly-N@600} & 23.3 & 15.8 & 15.4 & 49.6 & 57.0 & 41.4 & 21.5 / 23.5 / 25.1 & 48.4 & 23.3 \\
+    \texttt{CompanySim-NoTaxo@600} & \textbf{29.2} & 19.6 & \textbf{18.9} & 53.0 & 55.4 & \textbf{43.8} & 27.7 / 30.0 / 32.2 & \textbf{58.3} & \textbf{31.3} \\
+    \midrule
+    \texttt{CompanySim-Qwen} & 28.5 & 19.1 & 18.8 & 53.5 & 55.6 & 39.7 & \textbf{30.4} / \textbf{32.7} / \textbf{35.6} & 55.8 & 29.5 \\
+    \texttt{CompanySim-Pre2021} & 28.9 & \textbf{19.7} & \textbf{18.9} & 52.2 & \textbf{54.7} & 42.3 & 28.6 / 31.0 / 33.3 & 56.4 & 29.9 \\
+    \textbf{\texttt{CompanySim}} & 28.7 & \textbf{19.7} & 18.8 & \textbf{53.6} & \textbf{54.7} & 43.5 & 28.3 / 30.8 / 33.1 & 56.7 & 30.3 \\
+    \bottomrule
+  \end{tabular}%
+  }
+  \vspace{2pt}
+  {\scriptsize $^*$All rows at 1,024d except \texttt{OpenAI-3-S} (1,536d) and \texttt{OpenAI-3-L} (3,072d). On \texttt{M\&A Test}, 14 targets lack 2020 \texttt{ETNIC-3} coverage (scored 0 in 120); joint \texttt{TNIC-3}/\texttt{ETNIC-3} coverage ($N{=}95$; audited non-SPAC $N{=}84$) gives 30.7\% / 33.9\% for \texttt{CompanySim} versus 25.1\% / 26.6\% for \texttt{ETNIC-3}.}
+\end{table}
+
+\begin{figure}[!tbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_capital_markets_and_ma.pdf}
+  \caption{\textbf{Common-support capital-market validation at 1,024d (zero-based axes; dashed gold line: \texttt{ETNIC-3}).} Unadapted 8B backbones and \texttt{OpenAI-3-L} hover near or below \texttt{ETNIC-3}; code-only models (\texttt{TaxoOnly-Q}, \texttt{TaxoOnly-N}) drop on returns and 13F; and both \texttt{CompanySim} and pre-2021 peer-label \texttt{CompanySim-Pre2021} lead across 24m/60m returns, \texttt{EV/Sales} $R^2_{\text{OOS}}$, original and dual-audited M\&A peers, and Form~13F co-holdings.}
+  \label{fig:capital}
+\end{figure}
+
+\paragraph{Pre-2021 peer-label replication (\texttt{CompanySim-Pre2021}).}
+Restricting compensation-peer training to pre-2021 DEF~14A proxies (0.0\% post-2020 P1 labels) reproduces the market gains over \texttt{ETNIC-3} at comparable magnitude (Tables~\ref{tab:public_firms} and~\ref{tab:sigtests}). Relative to \texttt{ETNIC-3}, \texttt{CompanySim-Pre2021} achieves $+2.8$\,pp on 24m FF5 ($p_{\text{MC}}{=}0.0002$), $+2.1$\,pp on 60m FF5 ($p_{\text{MC}}{=}0.0002$), $+9.5$\,pp on \texttt{EV/Sales} $R^2_{\text{OOS}}$ ($p_{\text{MC}}{=}0.029$), $+7.3$\,pp on all 120 M\&A targets ($p{=}0.0006$; 33.3\% vs.\ 24.2\% on the 96 dual-audited non-SPAC targets), and $+5.6$\,pp on Form~13F ($p < 10^{-18}$). Against full \texttt{CompanySim}, differences are small on 24m FF5 ($+0.03$\,pp, $p_{\text{MC}}{=}0.91$), 60m FF5 ($+0.06$\,pp, $p_{\text{MC}}{=}0.60$), \texttt{EV/Sales} ($-1.5$\,pp, $p_{\text{MC}}{=}0.29$), and M\&A ($+0.2$\,pp, $p{=}0.68$), with a slight nominal deficit on Form~13F ($-0.4$\,pp, $p{=}0.029$). The capital-market gains over \texttt{ETNIC-3} therefore persist under pre-2021 compensation-peer supervision and regenerated SEC negative pools.
+
+\paragraph{Return comovement and 60-month Fama--MacBeth regressions with fundamental controls.}
+Peers retrieved by \texttt{CompanySim} co-move more closely with focal firms than peers from any baseline across both horizons (Table~\ref{tab:public_firms}). On 24-month FF5 residuals ($N{=}293$), \texttt{CompanySim} reaches 19.7\% versus 16.8\% for \texttt{ETNIC-3} ($+2.8$\,pp, 95\% CI [$+2.2$, $+3.6$], 0/10,000 block-bootstrap draws) and 15.9\% for \texttt{OpenAI-3-L} ($+3.8$\,pp). Extending the panel to 60 months (2021--2025, $N{=}293$) preserves the ranking: \texttt{CompanySim} reaches 18.8\% versus 16.7\% for \texttt{ETNIC-3} ($+2.0$\,pp, 95\% CI [$+1.5$, $+2.6$], 0/10,000 draws; on the $N{=}292$ Fama--MacBeth cohort, portfolio-level FF5 correlation is 33.3\% vs.\ 30.1\%, $+3.2$\,pp).
+
+To avoid the mechanical bias of unadjusted nested in-sample $R^2$, we evaluate contemporaneous 60-month Fama--MacBeth relatedness regressions ($N{=}292$) controlling for \texttt{SIC-4+Size}, $\log(\text{MCap})$, operating margin, revenue growth, leverage, and $\log(\text{EV/Sales})$ using direct same-degree-of-freedom substitution (adjusted $R^2$ and 5-fold cross-validated out-of-sample $R^2$) plus formal joint slope-difference tests (Table~\ref{tab:sigtests}; specification details in Appendix~\ref{app:provenance}). Substituting \texttt{CompanySim} directly for \texttt{ETNIC-3} raises mean monthly adjusted $R^2$ by $+1.2$\,pp (8.5\% vs.\ 7.3\%, Newey--West HAC(3) $t{=}3.21$, $p{=}0.0022$) and 5-fold CV OOS $R^2$ by $+1.1$\,pp (2.5\% vs.\ 1.4\%, $t{=}2.47$, $p{=}0.016$). Substituting \texttt{CompanySim} for \texttt{OpenAI-3-L} adds $+0.9$\,pp adjusted $R^2$ ($t{=}2.88$, $p{=}0.0055$; CV OOS $+0.8$\,pp, $p{=}0.067$). In joint regressions including both peer portfolios, \texttt{CompanySim}'s slope significantly exceeds \texttt{ETNIC-3}'s ($\hat{\beta}{=}0.340$ vs.\ $0.216$, $\Delta\beta{=}+0.124$, $t{=}2.48$, $p{=}0.016$) and \texttt{OpenAI-3-L}'s ($\Delta\beta{=}+0.102$, $t{=}2.30$, $p{=}0.025$).
+
+\paragraph{Held-out valuation: standalone trade-off and Text+Fundamentals combination.}
+On standalone held-out \texttt{EV/Sales} log-multiple prediction ($N{=}227$), \texttt{CompanySim} explains 53.6\% of cross-sectional variance ($R^2_{\text{OOS}}$), beating \texttt{ETNIC-3} by $+10.9$\,pp (95\% CI [$+2.7$, $+19.4$], $p_{\text{MC}}{=}0.0092$) and \texttt{OpenAI-3-L} by $+13.9$\,pp ($p_{\text{MC}}{=}0.0004$). Computed using true $R^2_{\text{OOS}}$ throughout, the lead over \texttt{ETNIC-3} persists across non-financial firms ($N{=}167$: 61.0\% vs.\ 53.5\%), profitable firms ($N{=}97$: 56.0\% vs.\ 50.8\%), and loss-making firms ($N{=}78$: 55.3\% vs.\ 41.9\%). However, standalone \texttt{EV/Sales} MdAPE remains wide (54.7\% vs.\ 58.2\% for \texttt{ETNIC-3}, $p_{\text{MC}}{=}0.39$; vs.\ 64.2\% for \texttt{OpenAI-3-L}, $p_{\text{MC}}{=}0.058$), and standalone \texttt{P/B} $R^2_{\text{OOS}}$ (43.5\% vs.\ 40.3\%, $p_{\text{MC}}{=}0.35$) is statistically inconclusive.
+
+Combining text peer medians with structured accounting fundamentals (size, profitability, growth, leverage, R\&D intensity, missingness indicators, and SIC-2 dummies fit via ridge regression with $\lambda{=}10$ on non-test firms, \texttt{train+val}, $N{=}1{,}985$, using full-gallery peer medians in a transductive evaluation; Section~\ref{sec:discussion}) improves predictive accuracy further. On the held-out \texttt{test} cohort ($N{=}227$), \texttt{Fundamentals only} reaches 48.8\% $R^2_{\text{OOS}}$ (63.3\% MdAPE); adding \texttt{ETNIC-3} lifts it to 54.3\% (57.8\% MdAPE) and adding \texttt{OpenAI-3-L} to 53.7\% (58.8\% MdAPE), whereas \texttt{Fundamentals + CompanySim} reaches 58.9\% $R^2_{\text{OOS}}$ and 53.5\% MdAPE. This yields significant gains over \texttt{Fundamentals only} ($+10.1$\,pp $R^2_{\text{OOS}}$, $p_{\text{MC}}{=}0.0002$; and a significant $-9.9$\,pp MdAPE reduction, $p_{\text{MC}}{=}0.0042$), as well as higher $R^2_{\text{OOS}}$ than \texttt{Fundamentals + ETNIC-3} ($+4.6$\,pp, $p_{\text{MC}}{=}0.025$) and \texttt{Fundamentals + OpenAI-3-L} ($+5.2$\,pp, $p_{\text{MC}}{=}0.0070$); MdAPE differences against \texttt{Fundamentals + ETNIC-3} ($-4.3$\,pp, $p_{\text{MC}}{=}0.185$) and \texttt{Fundamentals + OpenAI-3-L} ($-5.3$\,pp, $p_{\text{MC}}{=}0.100$) are not statistically significant. On \texttt{P/B} ($N{=}251$), \texttt{Fundamentals + CompanySim} adds $+4.4$\,pp over \texttt{Fundamentals only} (52.2\% vs.\ 47.8\%, $p_{\text{MC}}{=}0.013$) while tying \texttt{Fundamentals + ETNIC-3} (52.2\%). Operating-fundamental homogeneity across five SEC XBRL ratios (Appendix Figure~\ref{fig:val_fund}b and Table~\ref{tab:app_fundamentals}) shows \texttt{CompanySim-Qwen} leading all five ratios at 1,024d, including \texttt{Operating Margin} (48.0\% vs.\ 16.8\% for \texttt{ETNIC-3}) and \texttt{R\&D/Sales} (76.3\% vs.\ 46.3\%).
+
+\paragraph{Dual-audited M\&A fairness opinions.}
+Across all 120 held-out fairness-opinion targets, \texttt{CompanySim} reaches 28.3\% NDCG@10, beating \texttt{ETNIC-3} by $+7.1$\,pp ($t{=}3.69$, $p{=}0.00035$) and \texttt{OpenAI-3-L} by $+9.3$\,pp ($t{=}4.87$, $p < 10^{-5}$), while \texttt{CompanySim-Qwen} reaches 30.4\% ($+9.2$\,pp vs.\ \texttt{ETNIC-3}). Restricting to the 106 \texttt{ETNIC-3}-covered targets yields 30.8\% versus 24.0\% ($+6.7$\,pp, $p{=}0.0018$), and restricting to the 95 joint \texttt{TNIC-3}/\texttt{ETNIC-3} targets yields 30.7\% versus 25.1\% ($+5.6$\,pp, $p{=}0.013$).
+
+Because our five-filing manual spot-check uncovered extraction omissions and SPAC mismatches (Section~\ref{sec:res_external}), we performed a complete independent dual-audit of all 120 held-out test targets from raw SEC EDGAR filing text using \texttt{GPT-4.1}, explicitly separating trading comparables from precedent transactions and flagging de-SPAC shells and multi-subgroup tables. Against the independent audit, the original \texttt{Gemma-4} labels achieve 86.1\% precision, 88.5\% recall, edge F1 $= 87.3\%$, edge Jaccard $= 77.5\%$ (sparse-matrix Cohen's $\kappa{=}0.873$), and 99.3\% (1,253/1,262) verbatim presence in source filings. The audit identified 52 multi-subgroup filings, 17 SPAC/de-SPAC query--label mismatches, and 2 precedent-transaction-only filings. Twelve of the 120 targets have zero audited in-corpus trading comparables (2 precedent-transaction-only, 5 SPAC shells, and 5 non-SPAC filings), leaving 108 valid trading-comparable targets; excluding the remaining 12 SPAC/de-SPAC targets yields 96 clean non-SPAC targets. Correcting extraction omissions and removing shell mismatches widens CompanySim's margin: on the 96 dual-audited non-SPAC targets, \texttt{CompanySim} rises to 33.1\% versus 24.2\% for \texttt{ETNIC-3} ($+9.0$\,pp, $t{=}3.81$, $p{=}0.00025$) and 22.2\% for \texttt{OpenAI-3-L} ($+10.9$\,pp, $p < 10^{-5}$), while \texttt{CompanySim-Qwen} reaches 35.6\% ($+11.5$\,pp). Equally, on the 92 \texttt{ETNIC-3}-covered audited non-SPAC targets, \texttt{CompanySim} leads by $+8.1$\,pp (33.3\% vs.\ 25.2\%, $p{=}0.00097$; \texttt{CompanySim-Qwen} 35.3\%). Most fairness-opinion edges are also absent from DEF~14A proxies (73.9\% across the full corpus; 76.4\% in test).
+
+\paragraph{Institutional Form~13F co-holdings with two-way cluster inference.}
+On full-sample Form~13F co-holdings ($N{=}398$), \texttt{CompanySim} reaches 56.7\% NDCG@10, beating \texttt{ETNIC-3} by $+6.0$\,pp ($t{=}9.58$, $p < 10^{-18}$) and \texttt{OpenAI-3-L} by $+7.1$\,pp ($t{=}10.81$, $p < 10^{-23}$). Excluding broad managers holding more than 250 corpus stocks (a proxy filter for active management) retains the margin: \texttt{CompanySim} scores 30.3\% versus 25.2\% for \texttt{ETNIC-3} ($+5.2$\,pp, $t{=}7.61$, $p < 10^{-12}$) and 23.4\% for \texttt{OpenAI-3-L} ($+7.0$\,pp). Because firm-level $t$-tests ignore shared institutional investors across firms, we run a 500-draw two-way firm $\times$ manager-quarter cluster bootstrap across all 10,924 manager-quarters (9,429 at $\le 250$; resampling focal firms and manager-quarter columns independently without grouping repeated managers across the two quarters): the lead over \texttt{ETNIC-3} remains highly significant with zero sign reversals ($z{=}9.59$, 95\% CI [$+4.7$, $+7.1$] full; $z{=}7.59$, 95\% CI [$+3.5$, $+6.1$] breadth $\le 250$). Even substituting the two-way cluster $p_{\text{MC}}{=}0.0040$ into the primary Holm--Bonferroni family leaves all four primary endpoints significant at $\alpha{=}0.05$.
+
+\paragraph{Consolidated comparison with OpenAI APIs and identifier-removal diagnostic.}
+Across all four market endpoints on raw 10-Ks, \texttt{CompanySim} (1,024d) significantly outperforms \texttt{OpenAI-3-L} at both 1,024d and 3,072d (Table~\ref{tab:sigtests}, all $p \le 0.0004$). Encoding scrubbed Gemma-4 profiles lifts \texttt{OpenAI-3-L} (FF5 24m to 18.2\%, \texttt{EV/Sales} $R^2_{\text{OOS}}$ to 44.7\%, M\&A to 25.2\%), showing that 10-K boilerplate hurts general-purpose APIs; nevertheless, \texttt{CompanySim} on raw 10-Ks beats canonicalized \texttt{OpenAI-3-L} on every market metric. Finally, matching anonymized 200-token profiles against each other (Table~\ref{tab:anon_gemma}, scored in our matched HP-overlap canonicalization pipeline) tests whether gains rely on explicit entity names. On M\&A ($N{=}120$) and \texttt{EV/Sales} Pearson $r^2$, anonymized \texttt{CompanySim} retains strong leads over anonymized \texttt{Base-N} ($+6.6$\,pp M\&A; $+4.9$\,pp \texttt{EV/Sales}), consistent with business-model semantics. On FF5 returns, however, moving from raw 10-Ks to short scrubbed profiles shrinks the lift over \texttt{Base-N} from $+3.2$\,pp to $+0.5$\,pp (untested, while \texttt{Base-N} rises from 15.9\% to 17.0\%), and anonymized \texttt{P/B} (34.8\%) sits slightly below raw \texttt{ETNIC-3} (35.1\%). Because profile canonicalization simultaneously shortens texts (6,000 characters to 200 tokens) and strips identifiers, we cannot separate loss of long-filing operational detail from removal of entity/geography cues on FF5 returns.
+
+\begin{table}[!tbp]
+  \centering
+  \caption{\textbf{Statistical significance suite (1,024d).} Return, valuation, and retrieval rows use uniform 10,000-draw inference; Fama--MacBeth rows use Newey--West HAC(3) over 60 months; 13F two-way cluster uses 500 firm $\times$ manager-quarter draws. All four primary comparisons (\texttt{CompanySim} vs.\ \texttt{ETNIC-3}, marked $^\dagger$) pass Holm--Bonferroni correction at $\alpha{=}0.05$; all other rows are exploratory. Zero opposite draws out of 10,000 report finite Monte Carlo resolution $p_{\text{MC}}{=}0.0002$.}
+  \label{tab:sigtests}
+  \resizebox{\textwidth}{!}{%
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}lrrrrrr@{}}
+    \toprule
+    \textbf{Comparison (1,024d)} & \textbf{Sample} & \textbf{Model} & \textbf{Base} & \textbf{$\Delta$ [95\% CI]} & \textbf{Method} & \textbf{$p$-value} \\
+    \midrule
+    \multicolumn{7}{@{}l}{\emph{Primary Four Comparisons (\texttt{CompanySim} vs.\ \texttt{ETNIC-3}, Holm-adjusted $p$: $<10^{-17}$, $0.0006$, $0.0007$, $0.0092$)}} \\
+    FF5 24m Corr: \texttt{CompanySim} vs.\ \texttt{ETNIC-3}$^\dagger$ & 293, 24m & 19.7 & 16.8 & \textbf{+2.8} [$+2.2$, $+3.6$] & Blk-3 (0/10k) & $0.0002$ \\
+    EV/Sales $R^2_{\text{OOS}}$: \texttt{CompanySim} vs.\ \texttt{ETNIC-3}$^\dagger$ & 227 & 53.6 & 42.7 & \textbf{+10.9} [$+2.7$, $+19.4$] & Firm Boot (10k) & $0.0092$ \\
+    M\&A Test (All): \texttt{CompanySim} vs.\ \texttt{ETNIC-3}$^\dagger$ & 120 & 28.3 & 21.2 & \textbf{+7.1} [$+3.4$, $+10.9$] & Paired $t{=}3.69$ & $0.0003$ \\
+    13F Full NDCG@10: \texttt{CompanySim} vs.\ \texttt{ETNIC-3}$^\dagger$ & 398 & 56.7 & 50.7 & \textbf{+6.0} [$+4.8$, $+7.2$] & Paired $t{=}9.58$ & $< 10^{-18}$ \\
+    \midrule
+    \multicolumn{7}{@{}l}{\emph{Pre-2021 Peer-Label Replication (\texttt{CompanySim-Pre2021}, 0\% Post-2020 P1 Labels)}} \\
+    FF5 60m Corr: \texttt{Pre2021} vs.\ \texttt{ETNIC-3} & 293, 60m & 18.9 & 16.7 & \textbf{+2.1} [$+1.5$, $+2.7$] & Blk-3 (0/10k) & $0.0002$ \\
+    EV/Sales $R^2_{\text{OOS}}$: \texttt{Pre2021} vs.\ \texttt{ETNIC-3} & 227 & 52.2 & 42.7 & \textbf{+9.5} [$+1.0$, $+18.0$] & Firm Boot (10k) & $0.029$ \\
+    M\&A Test (All): \texttt{Pre2021} vs.\ \texttt{ETNIC-3} & 120 & 28.6 & 21.2 & \textbf{+7.3} [$+3.3$, $+11.4$] & Paired $t{=}3.54$ & $0.0006$ \\
+    FF5 60m Corr: \texttt{Pre2021} vs.\ \texttt{CompanySim} (check) & 293, 60m & 18.9 & 18.8 & $+0.1$ [$-0.2$, $+0.3$] & Blk-3 (10k) & $0.598$ \\
+    \midrule
+    \multicolumn{7}{@{}l}{\emph{Econometrics, Dual-Audited M\&A, Two-Way 13F Clustering, and Null Checks}} \\
+    FF5 60m Corr: \texttt{CompanySim} vs.\ \texttt{ETNIC-3} & 293, 60m & 18.8 & 16.7 & \textbf{+2.0} [$+1.5$, $+2.6$] & Blk-3 (0/10k) & $0.0002$ \\
+    FM 60m Full Ctrl (Direct Sub.\ Adj-$R^2$): \texttt{CompanySim} vs.\ \texttt{ETNIC-3} & 292, 60m & 8.5 & 7.3 & \textbf{+1.2} (CV5 $+1.1$) & NW $t{=}3.21$ & $0.0022$ \\
+    FM 60m Full Ctrl (Joint $\Delta\beta$): \texttt{CompanySim} $-$ \texttt{ETNIC-3} & 292, 60m & 0.340 & 0.216 & \textbf{+0.124} & NW $t{=}2.48$ & $0.016$ \\
+    EV/Sales Text+Fund $R^2_{\text{OOS}}$: \texttt{Fund+CompanySim} vs.\ \texttt{Fund Only} & 227 & 58.9 & 48.8 & \textbf{+10.1} [$+5.2$, $+15.0$] & Firm Boot (10k) & $0.0002$ \\
+    EV/Sales Text+Fund MdAPE$\downarrow$: \texttt{Fund+CompanySim} vs.\ \texttt{Fund Only} & 227 & 53.5 & 63.3 & \textbf{$-$9.9} [$-15.2$, $-3.6$] & Firm Boot (10k) & $0.0042$ \\
+    EV/Sales Text+Fund $R^2_{\text{OOS}}$: \texttt{Fund+CompanySim} vs.\ \texttt{Fund+ETNIC} & 227 & 58.9 & 54.3 & \textbf{+4.6} [$+0.6$, $+8.7$] & Firm Boot (10k) & $0.025$ \\
+    EV/Sales Standalone MdAPE$\downarrow$: \texttt{CompanySim} vs.\ \texttt{ETNIC-3} (null) & 227 & 54.7 & 58.2 & $-3.4$ [$-13.1$, $+4.0$] & Firm Boot (10k) & $0.394$ \\
+    P/B Standalone $R^2_{\text{OOS}}$: \texttt{CompanySim} vs.\ \texttt{ETNIC-3} (null) & 251 & 43.5 & 40.3 & $+3.1$ [$-3.4$, $+9.7$] & Firm Boot (10k) & $0.350$ \\
+    M\&A Dual-Audited Non-SPAC: \texttt{CompanySim} vs.\ \texttt{ETNIC-3} & 96 (92) & 33.1 & 24.2 & \textbf{+9.0} (ETNIC $+8.1$) & Paired $t{=}3.81$ & $0.0002$ \\
+    13F 2-Way Cluster (Full / $\le$250): \texttt{CompanySim} vs.\ \texttt{ETNIC-3} & 398, 10.9k & 56.7 & 50.7 & \textbf{+6.0} [$+4.7$, $+7.1$] & 2-Way $z{=}9.59$ & $0.004^*$ \\
+    \midrule
+    \multicolumn{7}{@{}l}{\emph{Taxonomy Trap Mechanism \& Commercial API Contrasts}} \\
+    Taxonomy Trap (Nemotron 600): \texttt{TaxoOnly-N} vs.\ \texttt{Base-N} (13F / x-SIC) & 398 / 335 & 48.4 / 9.9 & 52.4 / 12.1 & \textbf{$-$4.0} / \textbf{$-$2.2} & Paired $t$ & $<10^{-13}$ / $0.002$ \\
+    Hard-Neg.\ Isolation (Qwen 250): \texttt{RandNeg} vs.\ \texttt{TaxoOnly-Q} (Comp / FF5 60m) & 356 / 293 & 21.9 / 16.4 & 19.2 / 15.3 & \textbf{+2.8} / \textbf{+1.2} & $t$ / Blk-3 & $<10^{-7}$ / $0.0002$ \\
+    vs.\ OpenAI (FF5 60m / EV/S / M\&A / 13F): \texttt{CompanySim} vs.\ \texttt{OpenAI-3-L} & 120--398 & --- & --- & \textbf{+3.3 / +13.9 / +9.3 / +7.1} & 10k / $t$ & all $\le 0.0004$ \\
+    \bottomrule
+  \end{tabular}%
+  }
+  \vspace{2pt}
+  {\scriptsize $^*$500-draw two-way firm $\times$ manager-quarter cluster bootstrap has 0/500 sign reversals ($p_{\text{MC}}{=}2/501{=}0.0040$; breadth $\le 250$: $+5.2$\,pp, $z{=}7.59$, 95\% CI [$+3.5$, $+6.1$]). Replacing M\&A $N{=}120$ with $N{=}106$ ETNIC-covered ($p{=}0.0018$) gives Holm-adjusted $p{=}0.0035$.}
+\end{table}
+
+\begin{table}[!tbp]
+  \centering
+  \caption{\textbf{Identifier-removal diagnostic: anonymized 200-token profiles vs.\ raw 10-K inputs (all values in \%).} Evaluated in our matched HP-overlap canonicalization pipeline (squared Pearson $r^2$ for multiples; FF5 with $\ge 12$ paired months; \texttt{M\&A Test} evaluates all 120 held-out targets, where tie-breaking differs by 0.3--0.5\,pp from Table~\ref{tab:public_firms}). Best per column in \textbf{bold}.}
+  \label{tab:anon_gemma}
+  \resizebox{\textwidth}{!}{%
+  \setlength{\tabcolsep}{4.0pt}
+  \begin{tabular}{@{}lcccccccc@{}}
+    \toprule
+    \textbf{Input View \& Model} & \textbf{EW Corr} & \textbf{FF5 Corr} & \textbf{Raw Mo.\ $R^2$} & \textbf{EV/Sales $r^2$} & \textbf{EV/Sales} & \textbf{P/B $r^2$} & \textbf{M\&A Test} & \textbf{13F Full} \\
+    & \textbf{(N=392)} & \textbf{(N=364)} & \textbf{(24m)} & \textbf{(N=301)} & \textbf{MdAPE$\downarrow$} & \textbf{(N=325)} & \textbf{(N=120)} & \textbf{(N=486)} \\
+    \midrule
+    Raw 10-K: \texttt{ETNIC-3} & 24.7 & 16.6 & 11.5 & 40.8 & 60.9 & 35.1 & 21.2 & 50.4 \\
+    Raw 10-K: \texttt{Base-N} (1024d) & 24.5 & 15.9 & 11.6 & 41.6 & 59.3 & 33.0 & 20.2 & 52.2 \\
+    \midrule
+    Anon.\ Profile: \texttt{Base-N} (1024d) & 24.9 & 17.0 & 10.9 & 42.5 & 62.3 & 32.1 & 21.2 & 50.0 \\
+    Anon.\ Profile: \texttt{CompanySim} (1024d) & 26.8 & 17.5 & 12.3 & 47.4 & 58.1 & 34.8 & 27.8 & 53.0 \\
+    Anon.\ Profile: \texttt{CompanySim} (4096d) & 26.9 & 18.0 & 12.3 & 49.6 & \textbf{55.1} & 34.0 & \textbf{28.3} & 52.8 \\
+    \midrule
+    Raw 10-K: \texttt{CompanySim} (1024d) & 28.1 & 19.1 & 13.0 & \textbf{50.3} & 58.5 & \textbf{36.2} & 27.8 & 56.3 \\
+    Raw 10-K: \texttt{CompanySim} (4096d) & \textbf{28.3} & \textbf{19.3} & \textbf{13.7} & 48.3 & 56.1 & 34.5 & 28.1 & \textbf{56.5} \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+\subsection{External Benchmarks, M\&A Error Analysis, and Exploratory Maps}
+\label{sec:res_external}
+
+\paragraph{External public benchmarks.}
+Six-signal gains transfer to three external benchmark suites, with overlap audited (Table~\ref{tab:external_bench}). On \texttt{FinMTEB/WikiCompany2Industry-en}, \texttt{CompanySim} lifts V-Measure by $+15.7$\,pp at 1,024d (77.4\% vs.\ 61.8\%) and \texttt{CompanySim-Qwen} reaches 80.5\%; removing the 4.3\% of rows flagged by hash, prefix, or entity-name overlap leaves $+12.4$\,pp for \texttt{CompanySim} at 1,024d (76.2\% vs.\ 63.8\%, though high $k$-means variance appears at 4,096d). On \texttt{IndustryBench} (0.0\% overlap), \texttt{CompanySim} adds $+14.1$\,pp on NAICS-6 and $+11.8$\,pp on SIC-4, while \texttt{CompanySim-NoTaxo} falls $-6.4$\,pp behind \texttt{CompanySim} on NAICS-6 and $-6.3$\,pp on SIC-4. On held-out \texttt{S\&P~500} GICS constituents ($N{=}60$; 54 sub-industry-valid), \texttt{CompanySim} raises Sub-Industry 1-NN from 51.9\% to 68.5\% (and \texttt{CompanySim-Pre2021} reaches 72.2\%, matching \texttt{CompanySim-Qwen}).
+
+\begin{table}[!tbp]
+  \centering
+  \caption{\textbf{External standardized NLP and S\&P~500 GICS benchmarks at 1,024d (plus full-width OpenAI/compact baselines).} FinMTEB reports V-Measure $\pm$ std across 10 splits; IndustryBench reports graded NDCG@10; S\&P~500 reports 1-NN over all 416 firms (380 sub-valid; 317 in \texttt{train}) and held-out \texttt{test} (60 Sector / 54 Sub-Industry). Best per column in \textbf{bold}.}
+  \label{tab:external_bench}
+  \resizebox{\textwidth}{!}{%
+  \setlength{\tabcolsep}{3.6pt}
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    \textbf{Model (1,024d$^*$)} & \textbf{FinMTEB Wiki} & \textbf{IB NAICS-L6} & \textbf{IB SIC-L4} & \textbf{S\&P All} & \textbf{S\&P All} & \textbf{S\&P Test (60/54)} \\
+    & \textbf{(V-Meas.\ \%)} & \textbf{(NDCG@10)} & \textbf{(NDCG@10)} & \textbf{Sec 1-NN} & \textbf{Sub 1-NN} & \textbf{Sec / Sub 1-NN} \\
+    \midrule
+    \texttt{FinLang-Investopedia} (768d)$^*$ & $67.7 \pm 1.9$ & 26.0 & 21.2 & 61.1 & 27.4 & --- \\
+    \texttt{bge-m3} & $68.0 \pm 5.6$ & 33.2 & 25.0 & 71.4 & 37.4 & --- \\
+    \texttt{OpenAI-3-S} (1536d)$^*$ & $71.6 \pm 6.1$ & 43.5 & 36.5 & 83.7 & 51.8 & 83.3 / 48.1 \\
+    \texttt{OpenAI-3-L} (1024d / 3072d) & $75.6 \pm 2.4$ / $75.6$ & 47.0 / 47.7 & 38.7 / 39.1 & 86.5 / 87.7 & 60.8 / 62.1 & 85.0 / 55.6 (59.3) \\
+    \midrule
+    \texttt{Base-Q} & $67.8 \pm 6.1$ & 49.1 & 41.7 & 88.0 & 58.9 & 91.7 / 63.0 \\
+    \texttt{Base-N} & $61.8 \pm 4.2$ & 36.1 & 30.0 & 86.3 & 58.4 & 85.0 / 51.9 \\
+    \texttt{TaxoOnly-Q@250} & $77.8 \pm 2.5$ & 53.7 & 45.4 & 88.7 & 70.8 & 88.3 / 74.1 \\
+    \texttt{TaxoOnly-N@600} & $77.3 \pm 0.8$ & \textbf{53.8} & \textbf{45.8} & 92.1 & \textbf{73.4} & \textbf{93.3} / \textbf{79.6} \\
+    \texttt{CompanySim-NoTaxo@600} & $69.6 \pm 5.5$ & 43.8 & 35.5 & 91.6 & 67.9 & 90.0 / 66.7 \\
+    \midrule
+    \texttt{CompanySim-Qwen} & $\mathbf{80.5 \pm 0.7}$ & 53.0 & 45.2 & 92.1 & 71.3 & \textbf{93.3} / 72.2 \\
+    \texttt{CompanySim-Pre2021} & $77.6 \pm 0.1$ & 50.4 & 42.2 & \textbf{92.8} & 71.3 & 91.7 / 72.2 \\
+    \textbf{\texttt{CompanySim}} & $77.4 \pm 0.7$ & 50.1 & 41.8 & \textbf{92.8} & 71.1 & 91.7 / 68.5 \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+\paragraph{M\&A spot-checks and exploratory market geometry.}
+Spot-checking five held-out DEFM14A filings against SEC EDGAR (full accession table in Appendix~\ref{app:cases}) explains why our full 120-target dual-audit widened CompanySim's lead: on cross-SIC targets such as \emph{Maxar Technologies} and \emph{Covanta}, \texttt{CompanySim} recovers 3/5 and 4/5 adviser peers versus 1/5 and 3/5 for \texttt{ETNIC-3}, whereas all four positive spot-checks exhibited automated omissions or linking ambiguities and blank-check SPACs (\emph{Queen's Gambit}) failed due to shell-vs.-target mismatch. For exploratory market geometry, Figure~\ref{fig:umap_sp100} shows our out-of-time 2025--2026 S\&P~100 map (where spin-offs \emph{GE Vernova} and \emph{SanDisk} land directly in industrial machinery and semiconductors), and Appendix Figure~\ref{fig:umap_dax40} presents the companion native-German DAX~40 map (placed in the Appendix because 29/40 Wikidata IDs appear in P3 \texttt{train}), where querying German DAX descriptions against English S\&P~100 10-Ks lifts transatlantic sector 1-NN from 77.5\% (\texttt{Base-N}) to 87.5\% (35/40).
+
+\subsection{Out-of-Corpus Private Equity Applications}
+\label{sec:res_pe}
+
+Private equity valuation under ASC~820 and the IPEV guidelines \citep{ipev2022guidelines,bourveau2023public} maps unlisted businesses to liquid public trading comparables, a setting where static 2020 text networks (\texttt{TNIC-3}, \texttt{ETNIC-3}) have 0\% coverage. We evaluate CompanySim on three verified public workflows (Table~\ref{tab:pe_bench}; Figure~\ref{fig:pe_apps}).
+
+\begin{figure}[!tbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig8_pe_applications.pdf}
+  \caption{\textbf{Verified out-of-corpus private equity applications at 1,024d (0\% 2020-corpus overlap; 0\% \texttt{ETNIC-3}/\texttt{TNIC-3} coverage).} \textbf{(a)}~Post-IPO peer recovery across 469 verified 2021--2025 first-time US IPOs (108 with DEF~14A peers; 59 clean explicit-PE-backed). \textbf{(b)}~Post-IPO 2021--2025 FF5 return comovement on identical common support ($N{=}254$; \texttt{SIC-4} $N{=}234$). \textbf{(c)}~German-language descriptions of 77 DBAG and INDUS portfolio holdings scored under our author-defined sector-to-SIC-2 mapping ($N{=}73$). \textbf{(d)}~Blinded four-criterion LLM evaluation (\texttt{GPT-4.1-mini}, randomized A/B/C/D order, 1--5 scale) across all 77 holdings.}
+  \label{fig:pe_apps}
+\end{figure}
+
+\begin{table}[!tbp]
+  \centering
+  \caption{\textbf{Verified private equity applications at 1,024d.} Left block scores pre-IPO Form~424B4 descriptions across 469 verified 2021--2025 first-time US IPOs: post-IPO DEF~14A peer recovery ($N{=}108$, 23.0\% of cohort; 59 clean explicit-PE; 102 cross-SIC; 66.9\% cross-SIC edges), identical common-support post-IPO FF5/EW peer-portfolio return correlations (Feb~2021--Dec~2025 in-sample ridge FF5 residuals, $\ge 18$ firm months and $\ge 12$ overlapping months; $N{=}254$; \texttt{SIC-4} $N{=}234$), and earliest available \texttt{EV/Sales} within three fiscal years ($N{=}116$; \texttt{SIC-4} $N{=}93$). Right block evaluates German-language descriptions of 77 DBAG and INDUS portfolio companies on author-defined sector-to-SIC-2 accuracy ($N{=}73$) and blinded four-criterion LLM judge score (\texttt{GPT-4.1-mini}, $N{=}77$, 1--5 scale). Best per column in \textbf{bold}.}
+  \label{tab:pe_bench}
+  \resizebox{\textwidth}{!}{%
+  \setlength{\tabcolsep}{3.1pt}
+  \begin{tabular}{@{}lcccccc|ccc@{}}
+    \toprule
+    & \multicolumn{6}{c|}{\textbf{Verified 2021--2025 US First-Time IPOs (469 Total)}} & \multicolumn{3}{c}{\textbf{DBAG \& INDUS (77 DE Desc.)}} \\
+    \cmidrule(lr){2-7}\cmidrule(lr){8-10}
+    \textbf{Model / Baseline (1,024d$^*$)} & \textbf{Peer All} & \textbf{Clean PE} & \textbf{x-SIC} & \textbf{FF5 Corr} & \textbf{EW Corr} & \textbf{EV/S MdAPE$\downarrow$} & \textbf{Map 1-NN} & \textbf{Map P@5} & \textbf{LLM 4-Crit.} \\
+    & \textbf{(N=108)} & \textbf{(N=59)} & \textbf{(N=102)} & \textbf{(N=254$^*$)} & \textbf{(N=254$^*$)} & \textbf{(N=116$^*$)} & \textbf{(N=73)} & \textbf{(N=73)} & \textbf{(N=77, 1--5)} \\
+    \midrule
+    \texttt{TNIC-3} / \texttt{ETNIC-3} & \multicolumn{6}{c|}{\emph{0\% coverage (unlisted private firms absent from 2020 networks)}} & \multicolumn{3}{c}{\emph{0\% coverage (English 10-Ks only)}} \\
+    \texttt{SIC-4} (Top-10)$^*$ & 7.8 & 11.2 & 0.0 & 10.0 & 10.9 & 73.6 & --- & --- & --- \\
+    \texttt{BM25} (10-K) & 16.3 & 15.2 & 11.0 & 13.5 & 15.7 & 64.6 & --- & --- & --- \\
+    \texttt{bge-m3} & 9.9 & 8.7 & 5.6 & 10.2 & 12.7 & 61.1 & 61.6 & 63.0 & --- \\
+    \texttt{OpenAI-3-S} (1536d)$^*$ & 15.5 & 14.1 & 9.0 & 11.5 & 13.7 & \textbf{51.2} & 68.5 & 66.3 & --- \\
+    \texttt{OpenAI-3-L} (1024d / 3072d) & 15.6 / 15.9 & 14.5 / 14.8 & 10.1 / 10.4 & 14.0 / 14.3 & 16.1 / 16.7 & 57.6 / 60.5 & 69.9 / 69.9 & 66.0 / 65.2 & 3.20 \\
+    \midrule
+    \texttt{Base-Q} & 18.2 & 17.4 & 11.4 & 12.8 & 15.2 & 65.8 & 69.9 & 69.0 & --- \\
+    \texttt{TaxoOnly-Q@250} & 17.0 & 18.3 & 9.5 & 11.8 & 13.7 & 62.4 & 71.2 & 69.3 & --- \\
+    \texttt{Base-N} & 17.2 & 15.0 & 11.6 & 13.9 & 16.4 & 58.2 & 65.8 & 61.9 & 2.78 \\
+    \texttt{TaxoOnly-N@600} & 17.4 & 16.2 & 10.0 & 13.2 & 14.6 & 69.3 & \textbf{87.7} & 75.6 & --- \\
+    \texttt{CompanySim-NoTaxo@600} & \textbf{27.3} & 24.8 & \textbf{18.7} & 15.2 & 18.0 & 64.6 & 68.5 & 73.4 & --- \\
+    \midrule
+    \texttt{CompanySim-Qwen} & 26.6 & \textbf{25.6} & 17.1 & 14.6 & 17.4 & 67.4 & 69.9 & 71.8 & 3.35 \\
+    \texttt{CompanySim-Pre2021} & 25.9 & 24.8 & 16.2 & 15.7 & \textbf{18.4} & 60.3 & 78.1 & 74.5 & --- \\
+    \textbf{\texttt{CompanySim}} & 26.2 & 24.4 & 17.6 & \textbf{16.0} & \textbf{18.4} & 61.7 & 78.1 & \textbf{75.9} & \textbf{3.49} \\
+    \bottomrule
+  \end{tabular}%
+  }
+  \vspace{2pt}
+  {\scriptsize $^*$\texttt{SIC-4} covers $N{=}234$ IPOs on returns and $N{=}93$ on \texttt{EV/Sales}; all other models share identical common support ($N{=}254$ returns, $N{=}116$ \texttt{EV/Sales}). At 4,096d, \texttt{CompanySim} reaches 27.0\% IPO peers and 84.9\% / 75.9\% DBAG/INDUS mapped 1-NN / P@5.}
+\end{table}
+
+\paragraph{Verified 2021--2025 US first-time IPOs.}
+Auditing full SEC EDGAR submission histories across our initial 488 Form~424B4 issuers excluded 19 non-first-time offerings (5 issuers already public before 2021, such as \emph{Academy Sports \& Outdoors} and \emph{Allegro MicroSystems}, plus 14 follow-on or spin-off offerings after prior 10-K/10-Q filings), leaving 469 verified 2021--2025 first-time US IPOs absent by CIK from our FY2020 corpus. Subsequent DEF~14A compensation-peer labels exist for 108 issuers (a 23.0\% selection rate, 66.9\% cross-SIC edges). Among these 108 issuers, 77 match broad sponsor or \emph{``controlled company''} keywords; removing 18 \emph{``controlled company''}-only false positives (such as corporate spin-off \emph{Kenvue}) leaves 59 clean explicit-PE-backed exits (32 with named buyout sponsors).
+
+Querying our frozen 2020 gallery with pre-IPO Form~424B4 descriptions, \texttt{CompanySim} reaches 26.2\% NDCG@10 on all 108 verified IPOs, beating \texttt{Base-N} by $+9.0$\,pp ($t{=}5.12$, $p{=}1.3{\times}10^{-6}$), \texttt{BM25} by $+9.9$\,pp ($p < 10^{-8}$), \texttt{OpenAI-3-L} by $+10.6$\,pp ($t{=}5.90$, $p{=}4.3{\times}10^{-8}$), and \texttt{SIC-4} by $+18.3$\,pp ($p < 10^{-15}$). Performance holds for \texttt{CompanySim-Pre2021} (25.9\%), clean PE-backed exits ($N{=}59$: 24.4\% vs.\ 15.0\% \texttt{Base-N}, $p{=}0.0004$, and 14.5\% \texttt{OpenAI-3-L}, $p{=}2.8{\times}10^{-5}$), and blind teasers with company names and tickers masked (25.6\% vs.\ 17.3\% \texttt{Base-N} and 15.5\% \texttt{OpenAI-3-L}, both $p < 10^{-5}$). Because 2021--2025 first-time IPOs lack pre-2021 trading history, we compute in-sample ridge FF5 residuals over available Feb~2021--Dec~2025 monthly returns ($\ge 18$ firm months, $\ge 3$ valid peers, $\ge 12$ overlapping months, 10,000-draw circular block-3 bootstrap; Appendix~\ref{app:provenance}). On identical common-support post-IPO FF5 peer-portfolio correlations ($N{=}254$), \texttt{CompanySim} leads at 16.0\% (\texttt{Pre2021} 15.7\%), beating \texttt{Base-N} ($+2.1$\,pp, $p_{\text{MC}}{=}0.036$), \texttt{BM25} ($+2.5$\,pp, $p_{\text{MC}}{=}0.038$), \texttt{TaxoOnly-Q} ($+4.2$\,pp, $p_{\text{MC}}{=}0.0022$), and \texttt{SIC-4} ($+5.9$\,pp on $N{=}234$, $p_{\text{MC}}{=}0.0002$), while edging \texttt{OpenAI-3-L} ($+2.0$\,pp, $p_{\text{MC}}{=}0.091$). Using the earliest available annual \texttt{EV/Sales} observation within three fiscal years of the selected filing ($N{=}116$), uncalibrated text-only $R^2_{\text{OOS}}$ stays modest across all models (14.2\% for \texttt{CompanySim}, 18.2\% \texttt{Base-N}, 18.7\% \texttt{OpenAI-3-S}, $-7.5\%$ \texttt{bge-m3}). One plausible hypothesis is that newly listed growth issuers trade at valuation premiums relative to mature 2020 incumbents, pointing to the need to pair retrieved peers with financial-ratio calibration.
+
+\paragraph{German-language descriptions of 77 DBAG and INDUS portfolio holdings.}
+To evaluate cross-border private-to-public transfer, we encode German-language descriptions of 77 active portfolio companies held by two listed German private equity vehicles, DBAG (35 holdings, including non-German European investments such as Italy's \emph{Itelyum}) and INDUS Holding (42 holdings; median 1,040 characters). None of the 77 holdings appear in our SEC 10-K or Wikidata splits; 3/77 match company names in the German Handelsregister (P6).
+
+We evaluate US public comparables retrieved from our 5,724-firm gallery using two complementary protocols. First, because sector Precision@5 measures agreement with an author-defined mapping from eight portfolio-sector labels to eligible 2-digit SIC codes (Appendix Table~\ref{tab:app_pe_sic_map}), we conduct a blinded four-criterion LLM evaluation across all 77 holdings using \texttt{GPT-4.1-mini} (temperature 0, randomized A/B/C/D order) scoring \emph{product similarity}, \emph{business model \& value chain}, \emph{end markets}, and \emph{trading-comp suitability} on a 1--5 scale (Figure~\ref{fig:pe_apps}d). \texttt{CompanySim} leads on every criterion with an overall mean of 3.49/5.0, significantly outperforming \texttt{OpenAI-3-L} (3.20, $t{=}2.30$, $p{=}0.024$; 51.9\% strict wins vs.\ 27.3\% losses) and \texttt{Base-N} (2.78, $t{=}4.93$, $p{=}4.8{\times}10^{-6}$; 62.3\% vs.\ 20.8\% wins), while edging \texttt{CompanySim-Qwen} (3.35, $p{=}0.17$; \texttt{TaxoOnly-N} was not scored in this four-system rubric). Second, under the author-defined sector-to-SIC-2 mapping ($N{=}73$ mapped holdings), \texttt{CompanySim} achieves 75.9\% P@5 versus 66.0\% for \texttt{OpenAI-3-L} ($+9.9$\,pp, $p{=}0.0023$) and 61.9\% for \texttt{Base-N} ($+14.0$\,pp, $p{=}2.0{\times}10^{-5}$), remaining unchanged after company-name masking (76.2\%, $+10.1$\,pp vs.\ masked \texttt{OpenAI-3-L}, $p{=}0.0004$). Code-only \texttt{TaxoOnly-N} matches \texttt{CompanySim} on this coarse SIC-2 mapping (75.6\% P@5, 87.7\% 1-NN) precisely because it optimizes broad industry codes, yet drops by $-8.8$\,pp on verified IPO economic peers (17.4\% vs.\ 26.2\%). Peer-group financial coherence is mixed: \texttt{CompanySim} lowers mean peer $\log(\text{EV/Sales})$ IQR versus \texttt{Base-N} ($1.02$ vs.\ $1.18$, $p{=}0.016$), while intra-peer FF5 correlation differences versus \texttt{Base-N} are inconclusive ($p{=}0.18$). Eight qualitative cross-border examples appear in Appendix Table~\ref{tab:pe_dach_cases}.
+
+\paragraph{PE sponsor buyouts inside M\&A fairness opinions.}
+Separating the 120 held-out M\&A test filings by deal type yields 23 PE sponsor buyouts (e.g., \emph{Smartsheet}, \emph{Maxar}, \emph{RealPage}, \emph{Zuora}), 78 strategic mergers, 16 SPAC shells (all models $\le 6.4\%$), and 3 other deals. On \texttt{test}-only PE buyouts ($N{=}23$), \texttt{CompanySim-Qwen} reaches 38.9\% versus 27.0\% for \texttt{ETNIC-3} ($+11.9$\,pp, $p{=}0.018$), while \texttt{CompanySim}'s $+5.1$\,pp edge (32.2\% vs.\ 27.0\%) is underpowered at $N{=}23$ ($p{=}0.28$; pooling \texttt{val+test} buyouts, $N{=}43$, gives $+6.7$\,pp, $p{=}0.035$). On \texttt{test}-only strategic mergers ($N{=}78$), both \texttt{CompanySim} (31.9\%, $p{=}0.0022$) and \texttt{CompanySim-Qwen} (32.8\%, $p{=}0.0015$) outperform \texttt{ETNIC-3} (24.0\%).
+
+% ==============================================================================
+\section{Discussion, Limitations, and Release}
+\label{sec:discussion}
+
+\paragraph{Choosing among \texttt{CompanySim}, \texttt{CompanySim-Qwen}, and \texttt{CompanySim-NoTaxo}.}
+Because our two backbones differ in pretraining corpora, prompts, learning rates, and use one random seed per configuration, we treat them as a practical system comparison rather than a pure architectural ablation. \texttt{CompanySim} is the strongest all-purpose default across long filings, cross-SIC peers, German--English retrieval, 512d indexing, return comovement, Form~13F co-holdings, and private SME classification. \texttt{CompanySim-Qwen} is preferable when permissive Apache-2.0 licensing is required, or for workflows emphasizing unseen M\&A screening and operating-margin/R\&D grouping. When an application targets only public-equity peer retrieval without private-SME taxonomy search, \texttt{CompanySim-NoTaxo} offers modestly higher in-distribution compensation-peer and 13F scores at the cost of a $-12.8$\,pp drop on German SMEs.
+
+\paragraph{Compute cost, on-premise privacy, and index footprint.}
+Each 600-step adapter trained in 4.1--6.2 hours on a single A100-80GB GPU, and full-corpus encoding ran in under 20 minutes on one RTX~A5000 (24\,GB). For comparison, scoring our 11.9M evaluation tokens through OpenAI's API cost \$1.55 on \texttt{text-embedding-3-large} and \$0.24 on \texttt{text-embedding-3-small}. Hosting CompanySim locally keeps confidential M\&A teasers and private-equity data rooms on-premise while delivering higher retrieval and market accuracy. At 512 dimensions, storing 10 million company vectors in FP16 requires 10.2\,GB of raw memory (an eightfold reduction from 81.9\,GB).
+
+\paragraph{Limitations.}
+Four limitations remain after our temporal, dual-audit, and mechanism robustness checks:
+\begin{enumerate}
+  \item \textbf{Retrospective pretraining window, auxiliary-pillar vintage, and single-seed runs.} Although \texttt{CompanySim-Pre2021} removes 100\% of post-2020 compensation-peer (P1) labels and reproduces all four market gains over \texttt{ETNIC-3}, the frozen 8B backbones were pretrained in 2025--2026 \citep{glasserman2023assessing}, auxiliary pillars P2--P6 remain from post-2020 snapshots (with P2/P5 negatives re-mined under pre-2021 exclusions), and FY2020 Form~10-Ks filed in early 2021 overlap the start of the return panel. Each configuration also uses one random seed (seed~42); multi-seed variance runs and prospective post-release panels remain important next steps.
+  \item \textbf{LLM-annotated and LLM-audited labels.} Three auxiliary benchmarks rely on language models rather than independent human experts: Pillar~6 NACE-4 labels are 99.8\% model-annotated over statutory German texts, our 120-target M\&A dual-audit pairs \texttt{GPT-4.1} against \texttt{Gemma-4} with a shared entity-resolution pipeline (beyond our five manual SEC filing audits), and the 77-firm DBAG/INDUS four-criterion rubric uses \texttt{GPT-4.1-mini} (without scoring \texttt{TaxoOnly-N}). Practitioner-annotated validation subsamples are needed to establish expert-validated benchmark reliability.
+  \item \textbf{Public-data market econometrics.} Yahoo Finance retains 3,682 of 5,724 filers without delisting returns, tilting the return panel toward surviving larger firms (\$644M vs.\ \$231M median assets). SEC XBRL facts reflect latest-reported restatements rather than point-in-time as-filed numbers; full-gallery peer medians in Text+Fundamentals ridge evaluation include test-firm multiples in the candidate pool (not strictly inductive without cross-fitting); and Form~13F bulk files are not deduplicated across amendments.
+  \item \textbf{IPO selection and language scope.} Only 108 of 469 verified IPOs (23.0\%) disclose subsequent DEF~14A peer groups, tilting peer evaluation toward larger surviving issuers. Explicit cross-lingual supervision currently covers German and English only.
+\end{enumerate}
+
+\paragraph{Artifacts, release, and licensing.}
+Alongside this preprint, we prepare three open artifact sets for public release: (1)~LoRA adapter weights: \texttt{CompanySim} (built on \texttt{nvidia/\allowbreak Nemotron-3-Embed-8B-BF16}, revision \texttt{13f9e0c9}) under the OpenMDW License Agreement, version 1.1 (OpenMDW-1.1), matching its base model, and \texttt{CompanySim-Qwen} (built on \texttt{Qwen3-\allowbreak Embedding-8B}) under Apache~2.0; (2)~all training, deterministic evaluation, and figure-generation code under Apache~2.0; and (3)~frozen split manifests with SHA-256 hashes, extracted factual compensation-peer and dual-audited 120-target M\&A CIK edge lists with SEC accession provenance, and rebuild scripts under each upstream source's access terms (Appendix~\ref{app:provenance}; full third-party filing texts and commercial vendor series are reconstructed locally rather than redistributed).
+
+% ==============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+Company comparability depends on the economic decision for which peers are selected. Industry classifications remain informative priors, yet more than half of board-selected compensation peers and M\&A fairness-opinion peers cross 4-digit SIC boundaries. Our results show that adapting open 8B embedding models jointly on disclosed peer relationships, multilingual and multi-view business descriptions, and industry classifications improves retrieval across public and private settings while avoiding the narrow-supervision failure mode we characterize as the Taxonomy Trap.
+
+The strongest evidence comes from transfer across independently constructed peer sets. \texttt{CompanySim} improves compensation-peer retrieval on held-out firms, recovers more independently dual-audited M\&A fairness-opinion peers than \texttt{ETNIC-3} and \texttt{OpenAI-3-L}, and retrieves peers with stronger 24-month and 60-month factor-adjusted return comovement and two-way clustered institutional ownership overlap. Restricting compensation-peer training to pre-2021 proxies reproduces all four market gains over \texttt{ETNIC-3}, and controlled ablations show that the negative-sampling strategy accounts for a major share of code-only economic-peer, return, and ownership declines, while persistent cross-lingual and cross-format drops are consistent with task forgetting.
+
+Our valuation results support a disciplined economic conclusion. Text-retrieved peers explain more cross-sectional variance in log \texttt{EV/Sales} and, when combined with structured fundamentals in our transductive full-gallery valuation test, cut held-out median percentage error significantly relative to fundamentals alone; standalone text-only median errors and Text+Fundamentals MdAPE gaps versus competing text networks remain inconclusive, and uncalibrated valuation on newly listed growth IPOs remains weak. Prospective post-release panels and practitioner-annotated private-company benchmarks are the clear next steps for evaluating learned company representations in live financial workflows.
+
+% ==============================================================================
+\FloatBarrier
+{\small
+\setlength{\bibsep}{2pt plus 1pt}
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+}
+
+% ==============================================================================
+\clearpage
+\appendix
+
+\section{Data Provenance, Forensic Audits, and Construction Details}
+\label{app:provenance}
+
+Table~\ref{tab:provenance} lists every public source used in CompanySim with its access and reuse notes. Tables~\ref{tab:app_p1_years}, \ref{tab:app_neg_rates}, and~\ref{tab:app_pe_sic_map} document the P1 proxy filing-year distribution, empirical same-2-digit negative rates, and the exact author-defined DBAG/INDUS sector-to-SIC-2 mapping.
+
+\begin{table}[!htbp]
+  \centering
+  \footnotesize
+  \begin{minipage}[t]{0.45\textwidth}
+    \centering
+    \caption{\textbf{Filing-year distribution of P1 DEF~14A training groups ($N{=}16{,}097$).} 88.4\% postdate 2022; \texttt{CompanySim-Pre2021} replaces P1 with 11,637 $\le$2020-12-30 groups.}
+    \label{tab:app_p1_years}
+    \setlength{\tabcolsep}{5pt}
+    \begin{tabular}{@{}lrr@{}}
+      \toprule
+      \textbf{DEF~14A Year} & \textbf{Groups} & \textbf{Share (\%)} \\
+      \midrule
+      2018 & 20 & 0.1 \\
+      2019 & 61 & 0.4 \\
+      2020 & 241 & 1.5 \\
+      2021 & 810 & 5.0 \\
+      2022 & 732 & 4.5 \\
+      2023 & 662 & 4.1 \\
+      2024 & 655 & 4.1 \\
+      2025 & 1,265 & 7.9 \\
+      2026 & 11,651 & 72.4 \\
+      \midrule
+      \textbf{Total ($\le$2020 / $>$2022)} & \textbf{16,097} & \textbf{2.0 / 88.4} \\
+      \bottomrule
+    \end{tabular}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.52\textwidth}
+    \centering
+    \caption{\textbf{Empirical same-2-digit sector negative rates in \texttt{train\_query\_groups.parquet}.} SEC pillars use frozen Qwen3 dense hard-negative mining with same-SIC-2 fallback.}
+    \label{tab:app_neg_rates}
+    \setlength{\tabcolsep}{3.5pt}
+    \begin{tabular}{@{}lrr@{}}
+      \toprule
+      \textbf{Training Pillar} & \textbf{Groups} & \textbf{Same-2d (\%)} \\
+      \midrule
+      P1: \texttt{def14a\_board\_peer} & 16,097 & 35.5 \\
+      P2: \texttt{multiview\_10k\_gemma} & 8,634 & 31.4 \\
+      P3: \texttt{crosslingual\_de\_en} & 12,624 & 1.6 \\
+      P4: \texttt{exionaics\_naics6} & 21,192 & 100.0 \\
+      P5: \texttt{sec\_sic4} & 8,388 & 31.6 \\
+      P6: \texttt{de\_hr\_nace4} & 15,202 & 100.0 \\
+      \midrule
+      \texttt{RandNeg} (P4--P6) & 44,782 & 0.0 \\
+      \bottomrule
+    \end{tabular}
+  \end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{5pt}
+  \caption{\textbf{Author-defined mapping from DBAG and INDUS portfolio-sector labels to eligible US 2-digit SIC codes ($N{=}73$ mapped of 77 holdings).} Four catch-all/unmapped holdings are excluded from sector Precision@5; all 77 holdings are scored in our blinded \texttt{GPT-4.1-mini} four-criterion evaluation (Section~\ref{sec:res_pe}).}
+  \label{tab:app_pe_sic_map}
+  \begin{tabularx}{\textwidth}{@{}llL@{}}
+    \toprule
+    \textbf{Portfolio Sector Label} & \textbf{Vehicle} & \textbf{Eligible US 2-Digit SIC Codes} \\
+    \midrule
+    IT-Services und Software & DBAG & 35, 36, 48, 73, 87 \\
+    Healthcare & DBAG & 28, 38, 50, 51, 80 \\
+    Industrie und IndustryTech & DBAG & 28, 30, 33, 34, 35, 36, 37, 38 \\
+    Umwelt, Energie und Infrastruktur & DBAG & 13, 15, 16, 17, 35, 36, 48, 49 \\
+    Business Services & DBAG & 26, 30, 42, 47, 50, 72, 73, 87 \\
+    Engineering & INDUS & 34, 35, 36, 37, 38, 87 \\
+    Infrastructure & INDUS & 15, 16, 17, 24, 32, 34, 35, 36, 48, 49 \\
+    Materials Solutions & INDUS & 28, 30, 32, 33, 34, 35, 38 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\paragraph{Split-closure manifests and post-hoc audits.}
+Frozen data files carry SHA-256 prefixes recorded in \texttt{split\_manifest.json}:
+\begin{itemize}
+  \item \texttt{train\_query\_groups.parquet} (\texttt{5845b17a...cead39}): 82,137 groups across 6 signals; \texttt{train\_query\_\allowbreak groups\_pre2021.parquet} (\texttt{cbffa810...c561dd}): 77,677 groups (11,637 $\le$2020-12-30 P1); \texttt{train\_query\_\allowbreak groups\_randneg.parquet} (\texttt{78db68a6...648f71}): 82,137 total groups, of which the 44,782 P4--P6 groups (0\% same-2-digit negatives) are used by \texttt{TaxoOnly-Q-RandNeg}.
+  \item \texttt{eval\_sec\_corpus.parquet} (\texttt{bdd9ec4e...978048}): 5,724 firms (4,317 train / 575 val / 832 test).
+  \item \texttt{eval\_def14a\_edges.parquet} (\texttt{ec193836...d37046}): 45,337 edges across 3,209 unique source CIKs (358 raw test queries; 356 with $\ge 1$ non-affiliate in-10-K peer; 335 cross-SIC; 288 cold-start).
+  \item \texttt{defm14a\_test120\_\allowbreak dual\_audit.parquet} (\texttt{76e44d04...52d9fc}): 120 held-out test M\&A targets with independent \texttt{GPT-4.1} trading-comparable dual-audit.
+  \item \texttt{eval\_exionaics.parquet} (\texttt{47933e8b...600099}): 14,140 firms (2,089 test rows; 2,087 scored queries with $\ge 1$ NAICS-6 match); \texttt{eval\_wikidata\_\allowbreak de\_en.parquet} (\texttt{4165e920...10d905}): 8,028 pairs (1,233 test); \texttt{eval\_de\_\allowbreak handelsregister.\allowbreak parquet} (\texttt{033c5f1f...57a29f}): 7,705 eval firms (3,049 val + 4,656 test rows; 4,619 scored queries with $\ge 1$ NACE-4 match in \texttt{val+test}).
+\end{itemize}
+Manifest checks confirm zero within-corpus split overlap across GLEIF group IDs and whitespace-/case-normalized text hashes. Two post-hoc audits identified localized edge cases: (i)~punctuation-stripped normalization flags 6/4,656 test rows (0.13\%) in P6; and (ii)~joining Wikipedia to SEC on CIK flagged 3 split-discordant rows (\texttt{Q621592} and \texttt{Q107074885} in Wiki \texttt{test} $\to$ SEC \texttt{train} \texttt{0001437107}; \texttt{Q3121014} in Wiki \texttt{train} $\to$ SEC \texttt{val} \texttt{0000104889}), so paired German--English evaluations use only the 116 deduplicated SEC-\texttt{test} CIKs.
+
+\paragraph{Financial benchmark and econometric specifications.}
+\begin{itemize}
+  \item \textbf{Returns and Fama--MacBeth (B1):} Monthly adjusted returns (Jan~2019--Dec~2025) from Yahoo Finance are winsorized monthly at $[1\%, 99\%]$. Of 5,724 filers, 3,682 retain $\ge 18$ post-2020 months (median assets \$643.8M retained vs.\ \$231.2M dropped). Pre-formation 2019--2020 excess returns are regressed on Kenneth French FF5 factors (ridge penalty 0.005 on slopes, betas clipped to $[-3, 4]$), then held fixed during 10,000-draw circular block bootstraps (block length~3 over 24m and 60m, $\ge 12$ overlapping post-2020 months). Top-10 peers exclude self and corporate affiliates. In monthly Fama--MacBeth relatedness regressions ($N{=}292$), focal FF5-residual return $e_{i,t}$ is regressed each month on equal-weighted top-10 peer residual returns plus standardized controls (\texttt{SIC-4+Size} peer return, $\log(\text{MCap})$, operating margin, revenue growth, leverage, and $\log(\text{EV/Sales})$, with cross-sectional median imputation for missing fundamentals); time-series inference uses Newey--West HAC standard errors with 2 lags (24m) and 3 lags (60m), and 5-fold cross-validated OOS $R^2$ partitions firms across 5 folds per month. For verified 2021--2025 first-time IPOs (which lack 2019--2020 trading history), monthly Yahoo Finance returns over Feb~2021--Dec~2025 ($T{=}59$ months, cross-sectionally winsorized at $[1\%, 99\%]$) are residualized in-sample per firm against FF5 factors using the same ridge penalty (0.005 on slopes, betas clipped to $[-3, 4]$) for issuers with $\ge 18$ valid months. We score the correlation between each IPO's FF5 residual series and its equal-weighted top-10 peer portfolio (requiring $\ge 3$ peers with $\ge 18$ months, $\ge 2$ active peers per portfolio month, and $\ge 12$ overlapping months; $N{=}254$ across all text models, $N{=}234$ for \texttt{SIC-4}) via 10,000-draw circular calendar-month block bootstraps (block length~3).
+  \item \textbf{Valuation multiples, pre-winsorization filters, and Text+Fundamentals ridge (B2):} Latest-reported FY2020 facts from SEC EDGAR \texttt{companyfacts.zip} (5,677 CIKs) are paired with end-2020 market cap. Enterprise value uses $\widehat{\text{EV}} = \text{MCap} + \text{LT Debt}_{2020} - \text{Cash}_{2020}$ (missing debt/cash imputed to 0). Prior to $[2\%, 98\%]$ cross-sectional winsorization, we require $\widehat{\text{EV}} > \$1\text{M}$, $\text{Revenue} > \$1\text{M}$, and $0.05 \le \text{EV/Sales} \le 100$ (2,410 valid firms), and $\text{Book Equity} > \$1\text{M}$, $\text{MCap} > \$1\text{M}$, and $0.05 \le \text{P/B} \le 50$ (2,504 valid firms). For Text+Fundamentals valuation, ridge regression ($\lambda{=}10.0$, unpenalized intercept) is fit on all non-test firms (\texttt{train+val}, $N{=}1{,}985$ for \texttt{EV/Sales}, $N{=}2{,}072$ for \texttt{P/B}) over 7 standardized fundamentals (non-test median imputation), 7 missingness indicators, SIC-2 dummies ($\ge 15$ non-test firms), and full-gallery top-10 peer log-multiple medians, then scored on held-out \texttt{test} firms ($N{=}227$ / $251$).
+  \item \textbf{Hoberg--Phillips networks (B3):} Official 2020 \texttt{TNIC-3} (3,598 focal CIKs; median degree 26) and \texttt{ETNIC-3} (4,496 CIKs; median degree 71) are mapped via public GVKEY--CIK crosswalks (5,270 of 5,724 mapped). Top-10 ranking avoids broad-neighborhood dilution (native-degree \texttt{TNIC-3}/\texttt{ETNIC-3} score lower on FF5).
+  \item \textbf{M\&A fairness opinions (B4):} Scanning 2018--2026 SEC merger filings yielded 849 retained target filings (6,728 links) and 830 in-corpus targets (5,413 links; 56.4\% cross-SIC corpus, 60.5\% test; 73.9\% novel non-DEF~14A corpus, 76.4\% test), split into 610 \texttt{train}, 100 \texttt{val}, and 120 \texttt{test} targets (106 ETNIC-covered, 95 joint TNIC/ETNIC). Full 120-target \texttt{GPT-4.1} dual-audit verified 99.3\% verbatim source presence, edge F1 $= 87.3\%$, Jaccard $= 77.5\%$ (sparse-matrix $\kappa{=}0.873$), 108 valid trading-comparable targets, and 96 clean non-SPAC targets.
+  \item \textbf{Form~13F co-holdings (B5):} SEC Form~13F bulk releases (\texttt{2020q4}--\texttt{2021q1}, excluding \texttt{PUTCALL}) yield 1.73M cells across 4,040 corpus issuers and 10,924 manager-quarters (9,429 at breadth $\le 250$), L2-normalized with TF-IDF weights.
+\end{itemize}
+
+\begin{table}[!htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3.8pt}
+  \caption{\textbf{Public data provenance and access/reuse notes.} Extracted factual CIK edge lists and split manifests are released; full third-party corporate filing texts and vendor series are reconstructed via local scripts under each source's access terms.}
+  \label{tab:provenance}
+  \begin{tabularx}{\textwidth}{@{}lllL@{}}
+    \toprule
+    \textbf{Dataset} & \textbf{Access / Terms} & \textbf{Scale} & \textbf{Role} \\
+    \midrule
+    SEC EDGAR 2020 10-K (\texttt{edgar-corpus}) & Public SEC EDGAR$^*$ & 5,724 CIKs (391 SIC-4) & Long EN corpus, P1/P2/P5, B1--B5 \\
+    SEC DEF~14A Proxy Statements & Public SEC EDGAR$^*$ & 3,209 CIKs (+Pre-2021) & P1 train (full \& $\le$2020) + eval \\
+    SEC DEFM14A / SC~14D-9 / PREM14A & Public SEC EDGAR$^*$ & 849 filings (120 dual-aud.) & M\&A fairness-opinion benchmark \\
+    SEC XBRL \texttt{companyfacts.zip} & Public SEC EDGAR$^*$ & 5,677 CIKs parsed & Multiples, fundamentals, Text+Fund \\
+    SEC Form~13F Bulk Data (20Q4--21Q1) & Public SEC EDGAR$^*$ & 1.73M cells, 4,040 CIKs & Institutional co-holdings (2-way clust.) \\
+    Kenneth French FF5 Monthly Factors & Academic Public & 2019--2025 monthly & 24m \& 60m FF5 factor residuals \\
+    GLEIF Golden Copy Level 1 + 2 & CC0 & 3.52M LEIs, 43.3k groups & Corporate-group closure \& masking \\
+    ExioNAICS (\texttt{Yvnminc/ExioNAICS}) & Apache 2.0 & 14,140 firms, 978 NAICS-6 & P4 short descriptions + eval \\
+    Wikidata / Wikipedia DE$\leftrightarrow$EN & CC0 / CC-BY-SA & 8,028 parallel firms & P3 German--English alignment + eval \\
+    German Handelsregister (text + LLM NACE) & Statutory text / LLM$^\dagger$ & 142,930 firms, 564 NACE-4 & P6 German SMEs (99.8\% LLM NACE) \\
+    Hoberg--Phillips \texttt{TNIC-3} \& \texttt{ETNIC-3} & Academic Open & 3,598 / 4,496 focal CIKs & Text-network baselines (2020) \\
+    Yahoo Finance Chart API (monthly) & Public Vendor API & 3,682 firms (2019--2025) & 24m/60m \& post-IPO returns \\
+    S\&P~500 GICS / FinMTEB / IndustryBench & Public / Apache / Open & 416 / 4,562 / 12,413 & External benchmarks \\
+    SEC 2025--2026 10-K \& DAX~40 DE Wiki & SEC EDGAR$^*$ / CC-BY-SA & 100 S\&P~100 + 40 DAX (DE) & Exploratory maps \& DE$\to$EN test \\
+    SEC 2021--2025 424B4 \& DEF~14A IPOs & Public SEC EDGAR$^*$ & 469 verified IPOs (108 peers) & Out-of-corpus IPO benchmark \\
+    DBAG \& INDUS Public German Portfolios & Public IR (non-redist.) & 77 holdings (DE desc.) & Cross-border PE comps + LLM eval \\
+    \bottomrule
+  \end{tabularx}
+  \vspace{2pt}
+  {\scriptsize $^*$Factual peer-list links, accession IDs, and numerical accounting facts are publicly disclosed on SEC EDGAR; full corporate filing narratives remain subject to issuer copyright and are fetched directly via SEC EDGAR fair-access scripts. $^\dagger$Statutory German business-purpose text paired with 99.8\% LLM-annotated NACE-4 labels (Section~\ref{sec:method_data}).}
+\end{table}
+
+\paragraph{Author Disclosure.}
+AI coding and writing assistants were used during software implementation, debugging, and language editing; the author designed the study, audited all data, code, experimental results, and references, and takes full responsibility for the manuscript.
+
+\FloatBarrier
+\section{Full Dimension Scaling, Fundamentals, and Validation Curves}
+\label{app:scaling}
+
+Table~\ref{tab:app_dim_scaling} reports full Matryoshka dimension scaling (512d, 1,024d, 4,096d) for \texttt{CompanySim} alongside \texttt{OpenAI-3-L}. Figure~\ref{fig:val_fund} shows validation checkpoint trajectories and common-support operating fundamentals (full breakdown in Table~\ref{tab:app_fundamentals}).
+
+\begin{table}[!htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3.6pt}
+  \caption{\textbf{Matryoshka dimension scaling across core retrieval and public capital markets (all values in \%).} Best per column in \textbf{bold}.}
+  \label{tab:app_dim_scaling}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lrcccccccc@{}}
+    \toprule
+    \textbf{Model} & \textbf{Dim} & \textbf{Comp.} & \textbf{x-SIC} & \textbf{P$\to$10-K} & \textbf{DE-Mask} & \textbf{FF5 24m / 60m} & \textbf{EV/S $R^2_{\text{OOS}}$} & \textbf{M\&A 120 / Aud.\ 96} & \textbf{13F Full / $\le$250} \\
+    \midrule
+    \texttt{CompanySim} & 512 & 35.4 & \textbf{21.8} & 29.9 & 26.7 & 19.0 / 18.7 & 52.9 & 27.2 / 32.5 & 56.4 / 29.8 \\
+    \texttt{CompanySim} & 1024 & \textbf{35.5} & 21.5 & 30.6 & 28.3 & \textbf{19.7} / 18.8 & \textbf{53.6} & 28.3 / \textbf{33.1} & 56.7 / 30.3 \\
+    \texttt{CompanySim} & 4096 & 35.4 & 21.2 & \textbf{31.3} & \textbf{30.1} & \textbf{19.7 / 19.1} & 50.4 & \textbf{28.4} / 33.0 & \textbf{57.0 / 30.6} \\
+    \midrule
+    \texttt{OpenAI-3-L} & 1024 & 18.6 & 10.5 & 18.9 & 17.3 & 15.9 / 15.5 & 39.7 & 19.0 / 22.2 & 49.6 / 23.4 \\
+    \texttt{OpenAI-3-L} & 3072 & 18.9 & 11.0 & 19.4 & 17.8 & 16.1 / 15.7 & 37.9 & 18.5 / 21.9 & 50.0 / 23.7 \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.97\textwidth]{figures/fig5_validation_and_fundamentals.pdf}
+  \caption{\textbf{(a)~Validation checkpoints on held-out compensation peers ($N{=}253$, 1,024d):} Six-signal training climbs to step~600, whereas \texttt{TaxoOnly-Q} declines monotonically. \textbf{(b)~Operating fundamentals homogeneity (SEC XBRL, common-support Pearson $r^2$, 1,024d):} \texttt{CompanySim-Qwen} leads all five ratios at 1,024d; \texttt{TaxoOnly-Q} also improves margin grouping relative to \texttt{Base-Q} (full breakdown in Table~\ref{tab:app_fundamentals}).}
+  \label{fig:val_fund}
+\end{figure}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{\textbf{Common-support SEC XBRL operating fundamentals homogeneity on held-out \texttt{test} firms (peer-median Pearson $r^2$ in \%, 1,024d unless noted).} Best per column in \textbf{bold}.}
+  \label{tab:app_fundamentals}
+  \resizebox{\textwidth}{!}{%
+  \setlength{\tabcolsep}{4.2pt}
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    \textbf{Model / Baseline} & \textbf{Gross Margin} & \textbf{Op.\ Margin} & \textbf{ROA} & \textbf{R\&D / Sales} & \textbf{Rev.\ Growth '21} \\
+    & \textbf{(N=126)} & \textbf{(N=247)} & \textbf{(N=421)} & \textbf{(N=126)} & \textbf{(N=331)} \\
+    \midrule
+    \texttt{SIC-4} (Top-10) & 37.3 & 1.5 & 23.1 & 13.8 & 10.0 \\
+    \texttt{SIC-4 + Size} & 33.6 & 11.3 & 17.5 & 14.1 & 14.1 \\
+    \texttt{BM25} (10-K) & 32.7 & 19.0 & 25.1 & 41.3 & 9.3 \\
+    \texttt{TNIC-3} & 51.0 & 11.6 & 22.1 & 27.2 & 16.0 \\
+    \texttt{ETNIC-3} & 47.8 & 16.8 & 33.6 & 46.3 & 17.2 \\
+    \texttt{OpenAI-3-S} (1536d) & 39.8 & 23.4 & 35.0 & 49.2 & 8.1 \\
+    \texttt{OpenAI-3-L} (1024d / 3072d) & 48.4 / 46.1 & 25.6 / 23.3 & 30.4 / 33.0 & 41.9 / 44.5 & 17.2 / 15.6 \\
+    \texttt{Base-Q} (1024d / 4096d) & 48.1 / 48.1 & 23.1 / 27.5 & 31.4 / 31.7 & 43.3 / 38.7 & 16.5 / \textbf{18.0} \\
+    \texttt{Base-N} (1024d / 4096d) & 50.0 / 50.2 & 23.3 / 23.6 & 31.6 / 35.3 & 53.0 / 52.7 & 13.6 / 11.5 \\
+    \texttt{TaxoOnly-Q} (1024d) & 50.4 & 25.0 & 31.8 & 56.8 & 12.5 \\
+    \texttt{CompanySim-Qwen} (1024d / 4096d) & \textbf{59.6} / 58.3 & \textbf{48.0} / 46.9 & 37.3 / \textbf{37.7} & 76.3 / \textbf{80.9} & 17.6 / 16.5 \\
+    \texttt{CompanySim} (512d / 1024d / 4096d) & 59.3 / 55.5 / 56.8 & 37.3 / 36.1 / 27.6 & 34.6 / 35.3 / 34.8 & 59.9 / 64.3 / 60.4 & 15.0 / 12.8 / 13.1 \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+\FloatBarrier
+\section{Case Studies and Exploratory Native-German DAX~40 Map}
+\label{app:cases}
+
+Table~\ref{tab:cases} details the five spot-checked held-out M\&A DEFM14A filings summarized in Section~\ref{sec:res_external}, distinguishing automated relevance labels from direct SEC EDGAR filing checks. Table~\ref{tab:pe_dach_cases} illustrates eight DBAG and INDUS portfolio holdings mapped directly from German descriptions to US public trading comparables. Figure~\ref{fig:umap_dax40} shows the exploratory native-German DAX~40 economic map (placed in the Appendix because 29 of 40 Wikidata IDs appear in P3 \texttt{train}), where \texttt{CompanySim} more than doubles unsupervised cosine silhouette over \texttt{Base-N} (0.264 vs.\ 0.111) and lifts GICS 1-NN from 57.5\% to 65.0\% (67.5\% at 512d).
+
+\begin{table}[!htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{4.0pt}
+  \caption{\textbf{Spot-checked held-out M\&A fairness-opinion case studies and failure mode (DEFM14A filings, 1,024d).} $\checkmark$ marks CIK matches to automated relevance labels (qrels); bracketed counts show top-5 hits against automated qrels. Left column distinguishes automated in-corpus qrels from direct SEC filing-audit counts (accession numbers in footnotes).}
+  \label{tab:cases}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.0cm}LL@{}}
+    \toprule
+    \textbf{Target (SIC) / Advisor / Qrels vs.\ Source} & \textbf{\texttt{CompanySim} Top-5} & \textbf{\texttt{ETNIC-3} Top-5} \\
+    \midrule
+    \textbf{Maxar Technologies} (3663)$^a$\newline J.P.\ Morgan (2023-03)\newline \emph{Auto: 7/9 (0 in 3663); Src: 8/9 (1 in 3663)} &
+    $\checkmark$\,Iridium Comm.\ (4899), Loral Space (3663), $\checkmark$\,Parsons Corp.\ (7373), Northrop Grumman (3812), $\checkmark$\,Kratos Defense (3760) \textbf{[3/5]} &
+    Northrop Grumman (3812), Intelsat (4899), $\checkmark$\,Viasat (4899), Aerojet Rocketdyne (3760), AeroVironment (3721) \textbf{[1/5]} \\
+    \midrule
+    \textbf{Covanta Holding} (4991)$^b$\newline BofA Securities (2021-09)\newline \emph{Auto: 8/9; Src: 9/9 (7 env./waste, 2 IPP)} &
+    $\checkmark$\,Republic Services (4953), Casella Waste (4953), $\checkmark$\,US Ecology (4953), $\checkmark$\,Waste Connections (4953), $\checkmark$\,Clean Harbors (4955) \textbf{[4/5]} &
+    Casella Waste (4953), $\checkmark$\,Waste Connections (4953), $\checkmark$\,Waste Management (4953), $\checkmark$\,Republic Services (4953), AES Corp.\ (4991) \textbf{[3/5]} \\
+    \midrule
+    \textbf{Smartsheet Inc.} (7372)$^c$\newline Qatalyst Partners (2024-11)\newline \emph{Auto: 8/12 (subgrp 1); Src: 12+6 peers} &
+    Anaplan$^\dagger$ (7372), $\checkmark$\,PagerDuty (7372), $\checkmark$\,Workiva (7372), Domo/Huckleberry$^\ddagger$ (7372), $\checkmark$\,Sprout Social (7372) \textbf{[3/5]} &
+    Domo/Huckleberry$^\ddagger$ (7372), Anaplan$^\dagger$ (7372), Appian (7372), Box$^*$ (7372), Vertex (7372) \textbf{[0/5$^*$]} \\
+    \midrule
+    \textbf{Comerica Inc.} (6021)$^d$\newline JPM / GS joint proxy (2025-11)\newline \emph{Auto: 12/35 in-corpus bank comps} &
+    TCF Financial$^\dagger$ (6021), $\checkmark$\,BOK Financial (6021), $\checkmark$\,M\&T Bank (6022), Citizens Fin.\ Grp.$^\mathsection$ (6022), $\checkmark$\,Regions Fin.\ (6021) \textbf{[3/5$^\mathsection$]} &
+    $\checkmark$\,SouthState Bank (6022), Bank of Hawaii (6022), Intl.\ Bancshares (6022), United Security Banc.\ (6021), Fifth Third$^\mathsection$ (6022) \textbf{[1/5$^\mathsection$]} \\
+    \midrule
+    \textbf{[Failure] Queen's Gambit} (6770)$^e$\newline Guggenheim (2022-03, values \emph{Swvl})\newline \emph{Auto: 6/11 in-corpus (query--label mismatch)} &
+    Decarbonization Plus II (6770), Spartan Acq.\ III (6770), Sunlight Fin.\ (6199), Switchback II (6770), Matterport (7372) \textbf{[0/5]} &
+    \emph{Not covered in 2020 \texttt{ETNIC-3}} (CIK absent from HP networks; scored 0 under all-query convention) \textbf{[N/A]} \\
+    \bottomrule
+  \end{tabularx}
+  \vspace{2pt}
+  {\scriptsize SEC DEFM14A accessions: $^a$\texttt{0001104659-23-033023} (omits \emph{Comtech Telecom}); $^b$\texttt{0001193125-21-264532} (omits \emph{Harsco/Enviri}); $^c$\texttt{0001628280-24-044846}; $^d$\texttt{0001193125-25-297173}; $^e$\texttt{0001193125-22-075550}. $^\dagger$Delisted after 2020 (\emph{Anaplan} 2022; \emph{TCF} 2021). $^\ddagger$\emph{Domo}, later \emph{Huckleberry.ai}. $^*$\emph{Box} appears in Qatalyst's second subgroup ($\ge 1/5$ under full filing). $^\mathsection$Goldman's table lists \emph{``Citizens Bank''} (ambiguous core key) and acquirer \emph{Fifth Third}.}
+\end{table}
+
+\begin{table}[!htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3.8pt}
+  \caption{\textbf{Cross-border DBAG and INDUS portfolio showcase (German-language descriptions $\to$ 5,724 English US SEC 10-Ks, 1,024d).} Eight active holdings from DBAG and INDUS with their German business focus, Top-3 US public trading comparables from \texttt{CompanySim}, implied Top-10 peer-median \texttt{EV/Sales} multiple, and Top-2 retrievals from \texttt{TaxoOnly-Q}. Note that \emph{Itelyum} is an Italian company held by DBAG.}
+  \label{tab:pe_dach_cases}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{3.3cm}L>{\raggedleft\arraybackslash}p{1.05cm}>{\raggedright\arraybackslash}p{3.1cm}@{}}
+    \toprule
+    \textbf{Portfolio Firm (Vehicle / Sector)} & \textbf{German Business Focus} & \textbf{\texttt{CompanySim} Top-3 US Public Comps (SIC-4)} & \textbf{EV/S Med.} & \textbf{\texttt{TaxoOnly-Q} Top-2} \\
+    \midrule
+    \textbf{operasan}\newline DBAG / Healthcare & Ambulante Dialyse- und Nierenzentren & DaVita (8090), Astrana Health (8742), Option Care Health (8082) & 1.7$\times$ & Outset Medical (3845), DaVita (8090) \\
+    \textbf{Polytech Health}\newline DBAG / Healthcare & Silikonimplantate f\"{u}r \"{a}sthetische Chirurgie & Establishment Labs (3842), STAAR Surgical (3851), Project Sage (3842) & 5.2$\times$ & Establishment Labs (3842), Project Sage (3842) \\
+    \textbf{Cloudflight}\newline DBAG / IT \& Software & Industrielle Cloud- und Digital-Transformation & Bentley Systems (7372), Grid Dynamics (7372), Dynatrace (7372) & 12.4$\times$ & Logiq (7389), QXO (5030) \\
+    \textbf{SignalFisher}\newline DBAG / IT \& Software & Cybersicherheit \& Managed Detection & SecureWorks (7372), Qualys (7372), Mandiant (3577) & 12.1$\times$ & Qualys (7372), Tenable Holdings (7372) \\
+    \textbf{Hausheld}\newline DBAG / Umwelt \& Infra. & Smart-Metering \& Stromnetz-Steuerung & Itron (3825), SolarEdge (3674), Enphase Energy (3674) & 9.0$\times$ & Badger Meter (3824), Schmitt Ind.\ (3823) \\
+    \textbf{Itelyum}\newline DBAG / Umwelt \& Infra. & Recycling gef\"{a}hrlicher Industrieabf\"{a}lle & Vertex Energy (2911), Clean Harbors (4955), Innospec (2800) & 1.8$\times$ & Deep Green Waste (4955), Quest Resource (4953) \\
+    \textbf{Advanced Flow Tech.}\newline INDUS / Engineering & Prozessventile \& Fluid-Steuerung & SPX FLOW (3540), Flowserve (3561), IDEX Corp (3561) & 3.0$\times$ & IDEX Corp (3561), Flowserve (3561) \\
+    \textbf{BETEK}\newline INDUS / Materials & Wolframkarbid-Verschlei\ss{}werkzeuge & Kennametal (3541), Materion (3460), Timken (3562) & 1.7$\times$ & Kennametal (3541), P\&F Ind.\ (3540) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig6_umap_dax40.pdf}
+  \caption{\textbf{Exploratory native-German economic map of the DAX~40 (\texttt{CompanySim}, 4,096d).} All 40 constituents are encoded from German Wikipedia descriptions (29 of 40 Wikidata IDs appear in P3 \texttt{train}), clustered via Ward linkage ($k{=}13$, silhouette 0.264 vs.\ 0.111 for \texttt{Base-N}; GICS NMI 0.651; intra- minus inter-sector cosine gap $+0.12$ vs.\ $+0.06$), and projected via cosine UMAP (raw trustworthiness@5 $= 0.934$, raw Spearman $\rho{=}0.625$; displayed layout $\rho{=}0.598$). Corner diamonds flag cross-GICS ties such as \emph{Daimler Truck} with \emph{Mercedes-Benz} and \emph{Volkswagen}, and \emph{Siemens Energy} linking \emph{Siemens} to utilities \emph{E.ON} and \emph{RWE}.}
+  \label{fig:umap_dax40}
+\end{figure}
+
+\FloatBarrier
+\section{Hyperparameters and Pre-Training Pilots}
+\label{app:pilots}
+
+\paragraph{Training hyperparameters and inference caps.}
+All adapted models used AdamW ($\beta_1{=}0.9$, $\beta_2{=}0.999$, weight decay 0.01, gradient clipping 1.0), cosine learning-rate decay with 8\% linear warmup, BF16 mixed precision with gradient checkpointing, $L_{\text{train}}{=}768$, effective batch size $B{=}128$ queries (16 chunks $\times$ 8 queries), one hard negative per query (256 in-batch passages), a length-sorted micro-batch budget of 12,288 tokens (4,096 tokens on the local RTX~A5000 run for \texttt{TaxoOnly-Q-RandNeg}, preserving exact mathematical GradCache equivalence), temperature $\tau{=}0.04$, seed~42, and LoRA ($r{=}16$, $\alpha{=}32$, dropout 0.05 on \texttt{q/k/v/o\_proj}). Peak LR was $1.5{\times}10^{-5}$ for Qwen3 runs and $1.0{\times}10^{-5}$ for Nemotron runs. Evaluation token caps were 1,024 for raw 10-Ks, 512 for profiles and Wikipedia, 384 for German Handelsregister, and 256 for ExioNAICS.
+
+\paragraph{Pre-training pilots.}
+Two pilots informed our design and roadmap:
+\begin{enumerate}
+  \item \textbf{Canonicalization ($N{=}3,900$ firms, base models, symmetric encoding):} Distilling raw 10-Ks into 200-token Gemma-4 profiles lifted 4-digit SIC NDCG@10 by $+10.2$\,pp on \texttt{bge-m3} (35.0\% to 45.2\%), $+4.6$\,pp on \texttt{Base-Q} (40.6\% to 45.2\%), and $+3.2$\,pp on \texttt{Base-N} (41.2\% to 44.3\%). Averaging raw and profile similarities outperformed either single view on base compensation-peer retrieval across all five tested configurations.
+  \item \textbf{Cross-encoder reranking (\texttt{Qwen3-Reranker-4B}, 300 queries $\times$ top-50):} Reranking \texttt{Base-Q} candidates on raw 10-Ks lifted compensation-peer NDCG@10 from 21.8\% to 26.0\% ($+4.1$\,pp) and MRR@10 from 41.8\% to 48.2\% ($+6.5$\,pp), whereas pure reranking on short profiles reduced NDCG@10 by $-0.7$\,pp (22.8\% to 22.1\%).
+\end{enumerate}
+
+\end{document}
