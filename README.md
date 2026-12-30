@@ -1,6 +1,11 @@
 # CompanySim: Beyond Industry Taxonomies with Open Embeddings for Comparable-Company Retrieval
 
-Official open-data code, split manifests, SEC edge lists, and verification results for the paper **"CompanySim: Beyond Industry Taxonomies with Open Embeddings for Comparable-Company Retrieval"** (Sebastian Erhardt, 2026).
+[![arXiv](https://img.shields.io/badge/arXiv-2612.46667-b31b1b.svg)](https://arxiv.org/abs/2612.46667)
+[![Hugging Face CompanySim](https://img.shields.io/badge/%F0%9F%A4%97%20Model-CompanySim-blue)](https://huggingface.co/SbstnErhrdt/CompanySim)
+[![Hugging Face CompanySim-Qwen](https://img.shields.io/badge/%F0%9F%A4%97%20Apache--2.0-CompanySim--Qwen-teal)](https://huggingface.co/SbstnErhrdt/CompanySim-Qwen)
+[![License](https://img.shields.io/badge/Code%20License-Apache%202.0-green.svg)](LICENSE)
+
+Official open-data code, split manifests, SEC edge lists, and verification results for the paper **"CompanySim: Beyond Industry Taxonomies with Open Embeddings for Comparable-Company Retrieval"** ([arXiv:2612.46667](https://arxiv.org/abs/2612.46667), Sebastian Erhardt, December 2026).
 
 CompanySim adapts open 8B-parameter embedding models (`Nemotron-3-Embed-8B-BF16` and `Qwen3-Embedding-8B`) to comparable-company retrieval using only public disclosures and open registries, combining six public supervision signals with Matryoshka Representation Learning (512d / 1,024d / 4,096d) and three-pass GradCache.
 
@@ -116,9 +121,12 @@ python -m companysim.train --config configs/stage2_taxonly_qwen3_randneg_600.yam
 
 ```bibtex
 @misc{erhardt2026companysim,
-  title  = {CompanySim: Beyond Industry Taxonomies with Open Embeddings for Comparable-Company Retrieval},
-  author = {Erhardt, Sebastian},
-  year   = {2026},
-  note   = {Preprint}
+  title         = {CompanySim: Beyond Industry Taxonomies with Open Embeddings for Comparable-Company Retrieval},
+  author        = {Erhardt, Sebastian},
+  year          = {2026},
+  eprint        = {2612.46667},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.IR},
+  url           = {https://arxiv.org/abs/2612.46667}
 }
 ```
